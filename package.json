@@ -10,7 +10,8 @@
     "check": "astro check",
     "verify": "node scripts/verify.mjs",
     "captures": "node scripts/captures.mjs",
-    "format": "prettier --write \"src/**/*.{ts,css,astro}\" \"scripts/*.{js,mjs}\" astro.config.mjs public/python-worker.js"
+    "format": "prettier --write \"src/**/*.{ts,css,astro}\" \"scripts/*.{js,mjs}\" astro.config.mjs public/python-worker.js",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "type": "module",
   "dependencies": {

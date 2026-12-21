@@ -1,0 +1,369 @@
+@import './style.css';
+@import '@fontsource/dm-mono/400.css';
+
+.narrow {
+  max-width: 890px;
+  margin: auto;
+}
+.crumb {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--sub);
+  margin: 29px 0;
+}
+.pagehead {
+  margin: 46px 0 32px;
+}
+.pagehead p,
+.overview p,
+.box p {
+  color: var(--sub);
+  margin: 14px 0 24px;
+  font-size: 17px;
+}
+.overview,
+.box,
+.line,
+.example,
+details,
+.stats {
+  padding: 26px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.overview {
+  background: linear-gradient(120deg, var(--paper), color-mix(in srgb, var(--tint) 62%, var(--paper)));
+  padding: 5%;
+}
+.dark .overview {
+  background: linear-gradient(120deg, var(--paper), var(--muted));
+}
+.overview h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin-top: 20px;
+}
+.overview img {
+  float: right;
+  width: 30%;
+}
+.module {
+  margin: 30px 0 14px;
+  color: var(--sub);
+}
+.line,
+.line a,
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.line {
+  padding: 0 12px 0 0;
+  margin-bottom: 9px;
+  border-radius: 13px;
+}
+.line .save,
+.lesson .save {
+  background: var(--muted);
+  border-color: var(--line);
+  color: var(--fg);
+  flex: none;
+}
+.line a {
+  padding: 14px 0 14px 17px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  flex: 1;
+}
+small {
+  font-size: 13px;
+  display: block;
+  color: var(--sub);
+  font-weight: 450;
+}
+.num {
+  font:
+    500 13px 'DM Mono',
+    monospace;
+  color: var(--blue);
+  background: var(--muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.line:not(.done) .num svg,
+.done .num span {
+  display: none;
+}
+.done .num,
+#quiz button[data-ok='true'][aria-pressed='true'] {
+  background: #d6f6ed;
+  color: #0b684b;
+}
+.stats {
+  margin: 10px 0;
+  padding: 16px 22px;
+}
+.stats strong {
+  flex: 1;
+}
+progress {
+  width: 26%;
+  accent-color: var(--blue);
+}
+.reading {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr) 196px;
+  gap: 4%;
+}
+aside {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: 92vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  font-size: 15px;
+}
+.compact .line,
+.compact .num {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.compact .num {
+  width: 22px;
+}
+.compact a {
+  padding: 5px 8px;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 500;
+  line-height: 1.35;
+  border-radius: 10px;
+}
+.compact a:hover,
+.compact a[aria-current] {
+  background: var(--muted);
+  color: var(--blue);
+}
+.compact .module {
+  margin: 18px 0 8px;
+  font-size: 11px;
+}
+.toc {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+.toc a {
+  display: block;
+  color: var(--sub);
+  margin-top: 13px;
+  font-size: 14px;
+}
+.toc a:hover {
+  color: var(--blue);
+}
+.lesson {
+  font-size: 17px;
+  line-height: 1.69;
+}
+.lesson h1 {
+  font-size: clamp(31px, 3.2vw, 48px);
+}
+.lesson h2 {
+  margin: 36px 0 14px;
+  font-size: 26px;
+}
+.lesson p {
+  margin-bottom: 14px;
+}
+.lesson ul,
+.lesson ol {
+  padding-left: 24px;
+  list-style: disc;
+}
+.lesson ol {
+  list-style: decimal;
+  padding: 20px 26px 20px 45px;
+}
+.lesson li + li {
+  margin-top: 7px;
+}
+.lesson li::marker,
+.lesson ul a,
+.lesson summary {
+  color: var(--blue);
+}
+.lesson li::marker {
+  font-weight: 600;
+}
+.lesson p code {
+  color: var(--blue);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.katex-display {
+  overflow: auto;
+  padding: 6px 0;
+}
+.lesson table {
+  display: block;
+  overflow: auto;
+}
+.lesson th,
+.lesson td {
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+.example {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 480px;
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.codebar {
+  background: #152241;
+  color: #e5eaff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 12px 20px;
+}
+.codebar button:hover {
+  color: white;
+  text-decoration: underline;
+}
+pre {
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 19px;
+  counter-reset: ln;
+}
+pre .line {
+  display: inline;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+pre .line:before {
+  display: inline-block;
+  width: 2.7em;
+  color: #a6b1c8;
+  content: counter(ln);
+  counter-increment: ln;
+  user-select: none;
+}
+.warning {
+  border-left: 4px solid #ecae42;
+  padding: 14px 18px;
+  background: var(--paper);
+}
+details {
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+details p,
+details img {
+  margin-top: 16px;
+}
+#quiz button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  padding: 14px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 9px 0;
+}
+#quiz button[aria-pressed='true'] {
+  background: #ffe3d4;
+  color: #9c3211;
+}
+.prevnext {
+  display: flex;
+  gap: 24px;
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-weight: 600;
+}
+.prevnext a:last-child {
+  text-align: right;
+  margin-left: auto;
+}
+@media (max-width: 1080px) {
+  .reading {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .reading {
+    display: block;
+  }
+  .reading aside {
+    display: none;
+  }
+  .lesson {
+    font-size: 16px;
+  }
+  .box {
+    padding: 18px;
+  }
+  .overview img {
+    display: none;
+  }
+  .crumb {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .stats {
+    font-size: 14px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .lesson ol {
+    padding: 16px 14px 16px 34px;
+  }
+  .lesson pre {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .line {
+    gap: 6px;
+  }
+  .line a {
+    font-size: 15px;
+    gap: 8px;
+    padding-left: 9px;
+  }
+  .pagehead {
+    margin: 24px 0;
+  }
+}
+
+.toc [aria-current] {
+  color: var(--blue);
+  font-weight: 680;
+}
+@media (min-width: 1081px) {
+  .mobile-toc {
+    display: none;
+  }
+}

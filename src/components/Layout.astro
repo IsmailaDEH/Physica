@@ -9,8 +9,8 @@ import Moon from 'lucide-astro/Moon'
 import Sun from 'lucide-astro/Sun'
 import Menu from 'lucide-astro/Menu'
 import Close from 'lucide-astro/X'
-import '../style.css'
-import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+import mono from '../fonts/dm-mono.woff2?url'
+import sans from '../fonts/dm-sans.woff2?url'
 const {
   title = 'Accueil',
   active = title,
@@ -34,6 +34,10 @@ const nav: [string, string, typeof House][] = [
     <meta name="theme-color" content="#172750" />
     <link rel="icon" href={root + 'atom.svg'} />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" />
+    {title !== 'Ma progression' && (
+      <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin="anonymous" />
+    )}
+    <slot name="head" />
     {import.meta.env.PROD && <link rel="manifest" href={root + 'manifest.webmanifest'} />}
     <script is:inline>
       document.documentElement.classList.toggle(
@@ -61,10 +65,10 @@ const nav: [string, string, typeof House][] = [
           ))}
         </nav>
         <div class="tools">
-          <button id="search" aria-label="Rechercher">
+          <button id="search" aria-label="Rechercher…" aria-keyshortcuts="Control+k Meta+k">
             <Search size={18} />
             <span>Rechercher…</span>
-            <kbd>Ctrl K</kbd>
+            <kbd aria-hidden="true">Ctrl K</kbd>
           </button>
           <button class="round" id="theme" aria-label="Mode sombre" aria-pressed="false">
             <Moon size={21} />

@@ -102,6 +102,11 @@ export function draw(canvas: HTMLCanvasElement | OffscreenCanvas, dark: boolean)
   mask.addColorStop(1, '#0000')
   c.fillStyle = mask
   c.fillRect(0, 0, 760, 440)
+  const left = c.createLinearGradient(0, 0, 130, 0)
+  left.addColorStop(0, '#0000')
+  left.addColorStop(1, '#000')
+  c.fillStyle = left
+  c.fillRect(0, 0, 760, 440)
   c.globalCompositeOperation = 'source-over'
   for (const [x, y, r] of [
     [center, peak, 7.5],

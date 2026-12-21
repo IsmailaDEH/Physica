@@ -24,8 +24,9 @@ const { t, saved } = Astro.props
         width="200"
         height="154"
         fetchpriority={t.id === 'a' ? 'high' : 'auto'}
+        decoding="async"
         alt=""
-        loading={t.id < 'd' ? 'eager' : 'lazy'}
+        loading={t.id === 'a' ? 'eager' : 'lazy'}
       />
     </div>
     <div class="cardtext">

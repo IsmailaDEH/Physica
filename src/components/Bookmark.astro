@@ -1,8 +1,11 @@
 ---
-import Icon from 'lucide-astro/Bookmark'
 const { id, name } = Astro.props
 ---
 
-<button class="round save" data-fav={id} data-name={name} aria-label={'Ajouter aux favoris · ' + name}>
-  <Icon size={18} />
-</button>
+<button
+  class="round save"
+  data-fav={id}
+  aria-pressed="false"
+  title="Ajouter aux favoris"
+  aria-label={'Ajouter aux favoris · ' + name}
+></button>

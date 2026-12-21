@@ -4,3 +4,4 @@ dist/
 public/runtime/
 public/vs/
 *.log
+reports/

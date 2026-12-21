@@ -1,4 +1,5 @@
 ---
+import styles from '../style.css?inline'
 import Layout from '../components/Layout.astro'
 import Card from '../components/Card.astro'
 import { tracks, lessons, categories, root } from '../catalog'
@@ -12,6 +13,7 @@ import Play from 'lucide-astro/Play'
 ---
 
 <Layout>
+  <style is:inline slot="head" set:html={styles}></style>
   <section id="hero">
     <div class="wave">
       <canvas id="surface" aria-hidden="true"></canvas>
@@ -88,8 +90,8 @@ import Play from 'lucide-astro/Play'
       ))}
     </div>
   </section>
-  <script src="../scripts/wave.ts"></script>
   <script>
+    import '../scripts/wave'
     const views = document.querySelectorAll<HTMLButtonElement>('.views button')
     function view(i: number) {
       views.forEach((v, n) => (v.ariaPressed = String(i === n)))
@@ -100,7 +102,7 @@ import Play from 'lucide-astro/Play'
       localStorage['physica.view'] = i
     }
     views.forEach((v, i) => (v.onclick = () => view(i)))
-    view(Number(localStorage['physica.view']) || 0)
+    if (localStorage['physica.view'] === '1') view(1)
     const filter = document.querySelector<HTMLButtonElement>('.filter')!,
       menu = document.getElementById('categories')!
     function toggle(show: boolean) {
@@ -146,6 +148,6 @@ import Play from 'lucide-astro/Play'
       })
     }
     window.addEventListener('hashchange', active)
-    active()
+    if (location.hash === '#parcours') active()
   </script>
 </Layout>

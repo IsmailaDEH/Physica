@@ -31,8 +31,9 @@ const urls = []
 for (const f of readdirSync('dist', { recursive: true, withFileTypes: true })) {
   if (!f.isFile() || f.name === 'sw.js' || /\.(ttf|woff)$/.test(f.name)) continue
   const file = f.parentPath + '/' + f.name
-  hash.update(file).update(readFileSync(file))
-  urls.push('./' + file.slice(5).replace(/index.html$/, ''))
+  const digest = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 24)
+  hash.update(file).update(digest)
+  urls.push(['./' + file.slice(5).replace(/index.html$/, ''), digest])
 }
 const sw = readFileSync('scripts/sw.js', 'utf8')
 const id = hash.update(sw).digest('hex').slice(0, 16)

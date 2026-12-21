@@ -1,4 +1,5 @@
 ---
+import '../reading.css'
 import Layout from '../components/Layout.astro'
 import { root } from '../catalog'
 ---
@@ -16,6 +17,9 @@ import { root } from '../catalog'
   <section class="box lab" id="py-lab">
     <div class="controls">
       <h2>Python scientifique</h2>
+      <button id="monaco" class="secondary" aria-pressed="false" aria-controls="editor">
+        Éditeur Monaco
+      </button>
       <button id="sample" class="secondary">
         Exemple
       </button>
@@ -28,8 +32,14 @@ import { root } from '../catalog'
       valeur. Chaque exécution démarre dans un espace de noms vide.
     </p>
     <div class="panes">
-      <div id="editor" aria-label="Éditeur Python">
-        <textarea spellcheck="false" aria-label="Code Python"></textarea>
+      <div id="editor">
+        <textarea
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          aria-label="Code Python"
+        ></textarea>
+        <div id="advanced" hidden></div>
       </div>
       <div class="output">
         <span class="mono">Résultat</span>
@@ -172,6 +182,13 @@ import { root } from '../catalog'
   .panes > div {
     min-width: 0;
   }
+  #monaco[aria-pressed='true'] {
+    background: var(--fg);
+    color: var(--paper);
+  }
+  #advanced {
+    height: 100%;
+  }
   #editor,
   textarea,
   .output {
@@ -241,7 +258,7 @@ import { root } from '../catalog'
       grid-template-columns: 1fr;
     }
     #editor,
-    textarea {
+    #editor > textarea {
       height: 350px;
     }
     .output {

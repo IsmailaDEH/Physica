@@ -1,7 +1,11 @@
 import { draw } from './mesh'
+
+// Keep ownership of the drawing buffer across resizes and colour changes.
+let canvas: OffscreenCanvas
 onmessage = ({ data }) => {
-  const canvas = new OffscreenCanvas(data.width, data.height)
+  canvas ??= data.canvas
+  canvas.width = data.width
+  canvas.height = data.height
   draw(canvas, data.dark)
-  const image = canvas.transferToImageBitmap()
-  self.postMessage(image, { transfer: [image] })
+  self.postMessage('ready')
 }

@@ -17,24 +17,35 @@ area.value =
   (location.hash === '#python' && sessionStorage['physica.example']) ||
   localStorage['physica.draft'] ||
   sample
-sessionStorage.removeItem('example')
+sessionStorage.removeItem('physica.example')
 area.oninput = () => (localStorage['physica.draft'] = area.value)
-let started = false
-function loadEditor() {
-  if (started) return
-  started = true
-  const script = document.createElement('script')
-  script.src = base + 'vs/loader.js'
-  script.onload = () => {
-    const amd = (window as any).require
-    amd.config({ paths: { vs: base + 'vs' } })
-    amd(['vs/editor/editor.main'], () => {
-      const m: typeof Monaco = (window as any).monaco
-      const theme = () => (document.documentElement.classList.contains('dark') ? 'vs-dark' : 'vs')
-      area.hidden = true
-      editor = m.editor.create(el('editor'), {
+const advanced = el('advanced')
+const toggleEditor = el('monaco') as HTMLButtonElement
+const theme = () => (document.documentElement.classList.contains('dark') ? 'vs-dark' : 'vs')
+function loadMonaco(): Promise<typeof Monaco> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = base + 'vs/loader.js'
+    script.onerror = reject
+    script.onload = () => {
+      const amd = (window as any).require
+      amd.config({ paths: { vs: base + 'vs' } })
+      amd(['vs/editor/editor.main'], () => resolve((window as any).monaco), reject)
+    }
+    document.head.append(script)
+  })
+}
+async function setEditor(enable: boolean, focus = false) {
+  if (toggleEditor.disabled) return
+  toggleEditor.disabled = true
+  if (enable && !editor) {
+    toggleEditor.textContent = 'Chargement…'
+    try {
+      const m = await loadMonaco()
+      editor = m.editor.create(advanced, {
         value: area.value,
         language: 'python',
+        ariaLabel: 'Code Python',
         automaticLayout: true,
         theme: theme(),
         fontSize: 14,
@@ -46,12 +57,33 @@ function loadEditor() {
         wordWrap: 'on',
         tabSize: 4,
       })
-      editor.onDidChangeModelContent(() => (localStorage['physica.draft'] = editor!.getValue()))
+      editor.onDidChangeModelContent(() => {
+        if (advanced.hidden) return
+        area.value = editor!.getValue()
+        localStorage['physica.draft'] = area.value
+      })
       window.addEventListener('themechange', () => m.editor.setTheme(theme()))
-    })
+    } catch {
+      toggleEditor.textContent = 'Réessayer Monaco'
+      toggleEditor.disabled = false
+      localStorage.removeItem('physica.monaco')
+      return
+    }
   }
-  document.head.append(script)
+  if (enable && editor && editor.getValue() !== area.value) editor.setValue(area.value)
+  area.hidden = enable
+  advanced.hidden = !enable
+  if (enable) editor?.layout()
+  toggleEditor.ariaPressed = String(enable)
+  toggleEditor.textContent = 'Éditeur Monaco'
+  toggleEditor.disabled = false
+  localStorage['physica.monaco'] = String(enable)
+  if (focus) {
+    if (enable) editor?.focus()
+    else area.focus()
+  }
 }
+toggleEditor.onclick = () => setEditor(!area.hidden, true)
 el('sample').onclick = () => {
   area.value = sample
   editor?.setValue(sample)
@@ -100,7 +132,7 @@ run.onclick = () => {
       }
     if (data.done) finish()
   }
-  worker.postMessage(editor?.getValue() ?? area.value)
+  worker.postMessage(area.value)
 }
 type Commit = { parents: number[]; msg: string; lane: number }
 let commits: Commit[], branches: Map<string, number>, active: string
@@ -159,7 +191,7 @@ function drawGit(message: string) {
     if (names.length)
       node('text', { x: x(i) - 30, y: y(i) - 27, fill: 'currentColor' }, names.join(', '))
   })
-  svg.parentElement!.scrollLeft = svg.parentElement!.scrollWidth
+  if (commits.length > 1) svg.parentElement!.scrollLeft = svg.parentElement!.scrollWidth
   el('gitlog').innerText = 'HEAD → ' + active + ' · ' + message
 }
 const historyOf = (i: number, seen = new Set<number>()) => {
@@ -278,9 +310,8 @@ el('commands')
   .querySelectorAll('button')
   .forEach((b) => (b.onclick = () => command(b.innerText)))
 el('resetgit').onclick = reset
-reset()
-const lattice = (el('lattice') as HTMLCanvasElement).getContext('2d')!
-const chart = (el('chart') as HTMLCanvasElement).getContext('2d')!
+let lattice: CanvasRenderingContext2D
+let chart: CanvasRenderingContext2D
 const temp = el('temp') as HTMLInputElement
 let timer: number | undefined,
   sweeps = 0
@@ -369,8 +400,10 @@ el('resetspin').onclick = init
 temp.oninput = () => (el('degrees').innerText = temp.value.replace('.', ','))
 let firstVisit = true
 window.addEventListener('themechange', () => {
-  values.pop()
-  paint()
+  if (!firstVisit) {
+    values.pop()
+    paint()
+  }
 })
 function tab() {
   const i = Math.max(0, ['#python', '#git', '#ising'].indexOf(location.hash))
@@ -381,8 +414,11 @@ function tab() {
       i === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'),
     )
   ;(el('related') as HTMLAnchorElement).href = base + 'parcours/' + 'cbg'[i] + '/'
-  if (!i) loadEditor()
+  if (!i && !editor && localStorage['physica.monaco'] === 'true') setEditor(true)
+  if (i === 1 && !commits) reset()
   if (i === 2 && firstVisit) {
+    lattice = (el('lattice') as HTMLCanvasElement).getContext('2d')!
+    chart = (el('chart') as HTMLCanvasElement).getContext('2d')!
     firstVisit = false
     init()
     for (let k = 1; k <= 140; k++) step(k === 140)

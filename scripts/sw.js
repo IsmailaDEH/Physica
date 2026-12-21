@@ -3,17 +3,26 @@ const key = prefix + version
 self.addEventListener('install', (event) =>
   event.waitUntil(
     (async () => {
+      // The digest belongs to the cache key only. Keep the network URL canonical.
+      const previous = (await caches.keys()).filter((name) => name.startsWith(prefix))
+      const stores = await Promise.all(previous.map((name) => caches.open(name)))
       const cache = await caches.open(key)
       const queue = urls.slice()
       async function fetchNext() {
         while (queue.length) {
-          const url = queue.shift()
-          const response = await fetch(url, { cache: 'no-cache' })
+          const [url, digest] = queue.shift()
+          const entry = url + '?rev=' + digest
+          let response
+          for (const store of stores) {
+            response = await store.match(entry, { ignoreVary: true })
+            if (response) break
+          }
+          if (!response) response = await fetch(url, { priority: 'low', cache: 'no-cache' })
           if (!response.ok) throw Error('Indisponible : ' + url)
-          await cache.put(url, response)
+          await cache.put(entry, response)
         }
       }
-      await Promise.all(Array.from({ length: 6 }, fetchNext))
+      await Promise.all(Array.from({ length: 4 }, fetchNext))
       await self.skipWaiting()
     })(),
   ),

@@ -99,14 +99,17 @@ function update() {
     fav = get('fav')
   const percent = Math.round((done.length / total) * 100)
   document.querySelectorAll<HTMLElement>('[data-progress]').forEach((n) => {
+    if (n.textContent === percent + ' %') return
     n.style.setProperty('--progress', percent + '%')
-    n.innerText = percent + ' %'
+    n.textContent = percent + ' %'
   })
   document.querySelectorAll<HTMLElement>('[data-fav]').forEach((n) => {
     const selected = fav.includes(n.dataset.fav!)
+    if (n.ariaPressed === String(selected)) return
     n.ariaPressed = String(selected)
-    n.title = selected ? 'Retirer des favoris' : 'Ajouter aux favoris'
-    n.setAttribute('aria-label', n.title + ' · ' + n.dataset.name)
+    const label = selected ? 'Retirer des favoris' : 'Ajouter aux favoris'
+    n.setAttribute('aria-label', n.getAttribute('aria-label')!.replace(n.title, label))
+    n.title = label
   })
   document
     .querySelectorAll<HTMLElement>('[data-saved]')
@@ -160,19 +163,19 @@ window.addEventListener('pageshow', (e) => {
 window.addEventListener('storage', update)
 update()
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  el('offline').innerText = 'Préparation du mode hors ligne…'
+  el('offline').textContent = 'Préparation du mode hors ligne…'
   const install = () =>
     navigator.serviceWorker
       .register(base + 'sw.js')
       .then(async (reg) => {
         reg.installing?.addEventListener('statechange', (e) => {
           if ((e.target as ServiceWorker).state === 'redundant' && !reg.active)
-            el('offline').innerText = 'Téléchargement incomplet. Rechargez en ligne.'
+            el('offline').textContent = 'Téléchargement incomplet. Rechargez en ligne.'
         })
         await navigator.serviceWorker.ready
-        el('offline').innerText = '✓ Disponible hors ligne'
+        el('offline').textContent = '✓ Disponible hors ligne'
       })
-      .catch(() => (el('offline').innerText = 'Mode hors ligne indisponible'))
+      .catch(() => (el('offline').textContent = 'Mode hors ligne indisponible'))
   // Give the first screen priority over the precache queue.
   const ready = () =>
     window.requestIdleCallback ? window.requestIdleCallback(install, { timeout: 1000 }) : install()

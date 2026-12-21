@@ -1,33 +1,37 @@
 const canvas = document.querySelector<HTMLCanvasElement>('#surface')!
-const ctx = canvas.getContext('2d')!
 const button = document.getElementById('motion')!
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 let playing = !motion.matches,
-  visible = true
+  visible = false,
+  rendered = false
+function onFrame() {
+  rendered = true
+  sync()
+}
 
 let worker: Worker | undefined
+let width = 0,
+  height = 0
 function draw() {
-  const dark = document.documentElement.classList.contains('dark')
-  const ratio = Math.min(2, window.devicePixelRatio || 1)
-  const width = Math.round(canvas.clientWidth * ratio),
-    height = Math.round(canvas.clientHeight * ratio)
   if (!width || !height) return
-  if (typeof OffscreenCanvas === 'undefined') {
+  const dark = document.documentElement.classList.contains('dark')
+  if (!canvas.transferControlToOffscreen) {
     import('./mesh').then((m) => {
       canvas.width = width
       canvas.height = height
       m.draw(canvas, dark)
+      onFrame()
     })
     return
   }
-  worker ??= new Worker(new URL('./mesh-worker.ts', import.meta.url), { type: 'module' })
-  worker.onmessage = ({ data }) => {
-    canvas.width = data.width
-    canvas.height = data.height
-    ctx.drawImage(data, 0, 0)
-    data.close()
+  if (!worker) {
+    worker = new Worker(new URL('./mesh-worker.ts', import.meta.url), { type: 'module' })
+    worker.onmessage = onFrame
+    const surface = canvas.transferControlToOffscreen()
+    worker.postMessage({ canvas: surface, width, height, dark }, [surface])
+  } else {
+    worker.postMessage({ width, height, dark })
   }
-  worker.postMessage({ width, height, dark })
 }
 // Keep continuous motion on the compositor, even during a Python computation.
 const tween = canvas.animate(
@@ -38,7 +42,7 @@ const tween = canvas.animate(
   { duration: 5000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' },
 )
 function sync() {
-  if (playing && visible) tween.play()
+  if (playing && visible && rendered) tween.play()
   else tween.pause()
   button.classList.toggle('paused', !playing)
   button.setAttribute('aria-label', playing ? 'Suspendre l’animation' : 'Animer l’onde')
@@ -51,7 +55,12 @@ motion.onchange = () => {
   playing = !motion.matches
   sync()
 }
-new ResizeObserver(draw).observe(canvas)
+new ResizeObserver(([entry]) => {
+  const ratio = Math.min(2, window.devicePixelRatio || 1)
+  width = Math.round(entry.contentRect.width * ratio)
+  height = Math.round(entry.contentRect.height * ratio)
+  draw()
+}).observe(canvas)
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting
   sync()

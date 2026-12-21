@@ -1,0 +1,56 @@
+name: Lighthouse sur GitHub Pages
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Publier Physica"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: physica-lighthouse
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: accueil, route: "" }
+          - { name: parcours, route: "parcours/a/" }
+          - { name: lecon, route: "cours/c3/" }
+          - { name: laboratoire, route: "laboratoire/" }
+          - { name: favoris, route: "favoris/" }
+          - { name: progression, route: "progression/" }
+    env:
+      SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      CHROME_PATH: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Vérifier la révision en ligne
+        run: test "$(curl -fsSL "${SITE}version.txt?sha=$GITHUB_SHA")" = "$GITHUB_SHA"
+      - run: npm ci --ignore-scripts
+      - name: Trois mesures à froid par profil
+        run: npm run lighthouse
+        env:
+          URL: ${{ env.SITE }}${{ matrix.route }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.name }}
+          path: reports/lighthouse/
+          retention-days: 14
+          if-no-files-found: warn

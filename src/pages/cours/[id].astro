@@ -1,4 +1,5 @@
 ---
+import '../../reading.css'
 import Layout from '../../components/Layout.astro'
 import Items from '../../components/Items.astro'
 import Bookmark from '../../components/Bookmark.astro'
@@ -174,19 +175,29 @@ const demo = l.run ? 'python' : track.id === 'b' ? 'git' : track.id === 'g' ? 'i
   </div>
   <script>
     const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc a')
-    const headings = document.querySelectorAll<HTMLElement>('.lesson h2')
+    const headings = [...document.querySelectorAll<HTMLElement>('.lesson h2')]
+    const desktop = matchMedia('(min-width: 1081px)')
+    let offsets: number[] = []
+    let current = -1
     function highlight() {
-      const active =
-        [...headings]
-          .reverse()
-          .find((h) => h.getBoundingClientRect().top <= Math.max(100, innerHeight / 3)) || headings[0]
-      tocLinks.forEach((link) => {
-        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location')
-        else link.removeAttribute('aria-current')
-      })
+      if (!desktop.matches) return
+      const threshold = scrollY + Math.max(100, innerHeight / 3)
+      let next = 0
+      while (offsets[next + 1] <= threshold) next++
+      if (next === current) return
+      tocLinks[current]?.removeAttribute('aria-current')
+      tocLinks[next].setAttribute('aria-current', 'location')
+      current = next
     }
-    highlight()
+    // Read geometry after layout, never on a scroll event or with the sidebar hidden.
+    function measure() {
+      if (!desktop.matches) return
+      offsets = headings.map((heading) => heading.getBoundingClientRect().top + scrollY)
+      highlight()
+    }
+    new ResizeObserver(measure).observe(document.querySelector('.lesson')!)
     window.addEventListener('scroll', highlight, { passive: true })
+    window.addEventListener('resize', highlight)
     const copy = document.querySelector<HTMLButtonElement>('.copy')!
     const code = document.querySelector('pre code')!.textContent!
     copy.onclick = async () => {
