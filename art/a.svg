@@ -1,0 +1,10 @@
+<svg viewBox="0 0 200 154" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="front" x2=".45" y2="1"><stop offset="0.0" stop-color="#4b4e89"/><stop offset="0.5" stop-color="#27285b"/><stop offset="1.0" stop-color="#131638"/></linearGradient><linearGradient id="side" x2=".45" y2="1"><stop offset="0.0" stop-color="#afc6ff"/><stop offset="0.5" stop-color="#7586ef"/><stop offset="1.0" stop-color="#373c95"/></linearGradient><linearGradient id="rim" x2=".45" y2="1"><stop offset="0.0" stop-color="#d3deff"/><stop offset="1.0" stop-color="#666be0"/></linearGradient><filter id="blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<ellipse cx="101" cy="134" rx="45" ry="7" filter="url(#blur)" fill="#363cbd" opacity=".28"/>
+<g fill="none" stroke="#363cbd" opacity=".45"><path d="M22 104h9m-4.5-4.5v9M168 47h8m-4-4v8"/><circle cx="158" cy="113" r="1.6"/><path d="M46 51h5m-2.5-2.5v5"/></g>
+<g transform="translate(102 77) rotate(-9) skewX(-5)">
+<rect x="-49" y="-35" width="104" height="81" rx="14" fill="url(#side)" stroke="#404682"/>
+<rect x="-54" y="-40" width="104" height="81" rx="14" fill="url(#rim)" stroke="#585daf"/>
+<rect x="-51" y="-37" width="98" height="75" rx="11" fill="url(#front)" stroke="#a9b5ff"/>
+<path d="M-50 -17H46" stroke="#babaff" stroke-opacity=".33"/>
+<circle cx="-39" cy="-27" r="3" fill="#ff9579"/><circle cx="-29" cy="-27" r="3" fill="#ffcf6d"/><circle cx="-19" cy="-27" r="3" fill="#7ae2ce"/>
+<path d="M-27 -3l14 12-14 12m24 0h24" fill="none" stroke="white" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

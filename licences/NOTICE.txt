@@ -1,0 +1,6 @@
+Physica distribue des logiciels tiers et des polices avec leurs licences respectives.
+Les noms et marques des produits cités appartiennent à leurs titulaires.
+Les illustrations de parcours D à S utilisent des pictogrammes Lucide adaptés.
+GSAP est disponible sous sa licence standard https://gsap.com/standard-license/
+Le code de Pyodide 0.27.7 est disponible sur https://github.com/pyodide/pyodide/tree/0.27.7
+Les paquets Python redistribués conservent leurs notices dans les fichiers .whl.
