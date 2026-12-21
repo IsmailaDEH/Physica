@@ -1,5 +1,7 @@
 # Physica
 
+[Ouvrir Physica](https://ismailadeh.github.io/Physica/) · [Laboratoire](https://ismailadeh.github.io/Physica/laboratoire/)
+
 Site de formation en français pour un Master 2 de physique fondamentale. Le catalogue va du terminal aux logiciels de recherche. Il comprend 19 parcours, 56 modules et 117 leçons, soit environ 28 h 21 de lecture et de pratique guidée selon les durées indicatives. Les ateliers spécialisés servent d’introduction aux logiciels cités. Ils ne couvrent pas intégralement leurs manuels.
 
 ## Première utilisation
@@ -56,12 +58,11 @@ URL=http://localhost:4545/Physica/ npm test
 
 ## Publication sur GitHub Pages
 
-Le workflow .github/workflows/pages.yml publie le site à chaque envoi sur la branche main. Le chemin de base est fourni par GitHub Pages et respecte la casse du nom du dépôt.
+Le dépôt [IsmailaDEH/Physica](https://github.com/IsmailaDEH/Physica) contient les sources sur `main`. GitHub Pages sert la racine de `gh-pages` en mode **Deploy from a branch**. Cette branche contient les fichiers statiques et le marqueur `.nojekyll` nécessaire aux ressources sous `_astro/`.
 
-1. Placer les sources à la racine d’un dépôt avec la branche main. Inclure .github, .gitignore, public/captures et package-lock.json.
-2. Choisir **Settings → Pages → Build and deployment → GitHub Actions**. Pour un hébergement gratuit standard, utiliser un dépôt public contenant uniquement des données diffusables.
-3. Pousser main ou lancer **Publier Physica** dans Actions. Le workflow récupère automatiquement le chemin Pages, installe les versions verrouillées, vérifie les types, construit et contrôle le site, puis déploie dist. Le jeton intégré de GitHub suffit.
-4. Attendre la fin du job deploy puis tester l’URL fournie par GitHub et ouvrir directement une leçon. Si le préfixe du dépôt change, refaire une compilation avec le préfixe correct.
+À chaque envoi sur `main`, [Publier Physica](https://github.com/IsmailaDEH/Physica/actions/workflows/pages.yml) vérifie et compile le projet avec le nom du dépôt comme chemin de base. Le job de publication synchronise les fichiers vérifiés sur `gh-pages`, demande la construction Pages puis compare [la version déployée](https://ismailadeh.github.io/Physica/version.txt) à l’identifiant du commit source. On peut aussi relancer le workflow depuis Actions.
+
+Pour publier une copie sous un autre nom, initialiser une branche `gh-pages` et la sélectionner dans **Settings → Pages → Deploy from a branch** avec le dossier racine. Le workflow utilise uniquement le jeton intégré de GitHub. Modifier les sources sur `main` car chaque publication remplace le contenu généré de `gh-pages`.
 
 ## Architecture et choix
 

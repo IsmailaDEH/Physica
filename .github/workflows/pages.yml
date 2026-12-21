@@ -5,39 +5,77 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: physica-publication
   cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      BASE_PATH: /${{ github.event.repository.name }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-      - uses: actions/configure-pages@v5
-        id: pages
       - run: npm ci
       - run: npm run check
       - run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - run: npm run verify
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v6
         with:
-          path: dist
-  deploy:
+          name: site
+          path: dist/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: publication
+      - uses: actions/download-artifact@v7
+        with:
+          name: site
+          path: dist
+      - name: Mettre à jour la branche publique
+        run: |
+          test -s dist/index.html && test -s dist/sw.js || exit 1
+          rsync -a --delete --exclude='.git/' dist/ publication/
+          cd publication
+          touch .nojekyll
+          echo "$GITHUB_SHA" > version.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publie Physica depuis $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+      # Les push effectués avec GITHUB_TOKEN ne déclenchent pas seuls un build Pages.
+      - name: Demander la publication de gh-pages et vérifier la version en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          for attempt in {1..36}; do
+            if [ "$(curl -fsSL --max-time 10 "${url%/}/version.txt?sha=$GITHUB_SHA")" = "$GITHUB_SHA" ]; then
+              echo "Site publié sur $url" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::La version publique ne correspond pas au commit attendu."
+          exit 1
