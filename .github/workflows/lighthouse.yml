@@ -30,7 +30,7 @@ jobs:
           - { name: progression, route: "progression/" }
     env:
       SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-      CHROME_PATH: /usr/bin/google-chrome
+      CHROME_VERSION: 159.0.8154.112
       CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
     steps:
       - uses: actions/checkout@v6
@@ -43,7 +43,14 @@ jobs:
       - name: Vérifier la révision en ligne
         run: test "$(curl -fsSL "${SITE}version.txt?sha=$GITHUB_SHA")" = "$GITHUB_SHA"
       - run: npm ci --ignore-scripts
-      - name: Trois mesures à froid par profil
+      - name: Installer la même version stable de Chrome for Testing sur chaque machine
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_VERSION/linux64/chrome-linux64.zip" -o chrome.zip
+          echo "6b10f4a9d82f26bff4c2ad4884f3ff955245de7cd8c9ec0745eee485fdd2f4eb  chrome.zip" | sha256sum --check
+          unzip -q chrome.zip
+          echo "CHROME_PATH=$RUNNER_TEMP/chrome-linux64/chrome" >> "$GITHUB_ENV"
+      - name: Vérifier chaque passage à froid en commençant par le mobile
         run: npm run lighthouse
         env:
           URL: ${{ env.SITE }}${{ matrix.route }}

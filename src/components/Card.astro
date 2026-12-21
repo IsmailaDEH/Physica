@@ -4,23 +4,19 @@ import { duration, root } from '../catalog'
 import Bookmark from './Bookmark.astro'
 interface Props {
   t: Track
-  saved?: boolean
+  deferArt?: boolean
 }
-const { t, saved } = Astro.props
+const { t, deferArt } = Astro.props
+const image = root + 'art/' + t.id + '.svg'
 ---
 
-<article
-  class="card"
-  data-category={t.category}
-  hidden={saved}
-  data-saved={saved ? t.id : undefined}
-  style={'--tint:' + t.tint + ';--ink:' + t.ink}
->
+<article class="card" data-category={t.category} style={'--tint:' + t.tint + ';--ink:' + t.ink}>
   <a href={t.href}>
     <div class="art">
       <span class="mono">Parcours {t.id}</span>
       <img
-        src={root + 'art/' + t.id + '.svg'}
+        src={deferArt ? undefined : image}
+        data-art={deferArt ? image : undefined}
         width="200"
         height="154"
         fetchpriority={t.id === 'a' ? 'high' : 'auto'}
@@ -28,6 +24,11 @@ const { t, saved } = Astro.props
         alt=""
         loading={t.id === 'a' ? 'eager' : 'lazy'}
       />
+      {deferArt && (
+        <noscript>
+          <img src={image} alt="" width="200" height="154" loading="lazy" />
+        </noscript>
+      )}
     </div>
     <div class="cardtext">
       <h3>{t.name}</h3>

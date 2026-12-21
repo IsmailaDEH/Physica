@@ -367,3 +367,11 @@ details img {
     display: none;
   }
 }
+.stats {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 24px;
+}
+.stats span {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

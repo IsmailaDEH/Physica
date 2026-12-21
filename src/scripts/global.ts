@@ -95,8 +95,18 @@ document.addEventListener('keydown', (e) => {
   }
 })
 function update() {
-  const done = get('done'),
-    fav = get('fav')
+  const fav = get('fav')
+  const done = get('done')
+  if (el('saved-lessons')) {
+    if (fav.length) {
+      import('./favorites').then(({ render }) => render(get('fav'), get('done')))
+    } else {
+      el('saved-tracks').replaceChildren()
+      el('saved-lessons').replaceChildren()
+      el('empty').hidden = false
+    }
+    return
+  }
   const percent = Math.round((done.length / total) * 100)
   document.querySelectorAll<HTMLElement>('[data-progress]').forEach((n) => {
     if (n.textContent === percent + ' %') return
@@ -112,14 +122,12 @@ function update() {
     n.title = label
   })
   document
-    .querySelectorAll<HTMLElement>('[data-saved]')
-    .forEach((n) => (n.hidden = !fav.includes(n.dataset.saved!)))
-  if (el('empty')) el('empty').hidden = !!fav.length
-  document
     .querySelectorAll<HTMLElement>('[data-lesson]')
     .forEach((n) => n.classList.toggle('done', done.includes(n.dataset.lesson!)))
   document.querySelectorAll<HTMLProgressElement>('progress[data-track]').forEach((n) => {
-    n.value = done.filter((id) => id.startsWith(n.dataset.track!)).length
+    const count = done.filter((id) => id.startsWith(n.dataset.track!)).length
+    if (count === n.value) return
+    n.value = count
     n.nextElementSibling!.textContent = n.value + ' / ' + n.max
   })
   const finish = el('finish')
@@ -146,22 +154,25 @@ function update() {
     }
   }
 }
-document.querySelectorAll<HTMLElement>('[data-fav],#finish').forEach(
-  (n) =>
-    (n.onclick = () => {
-      const key = n.dataset.fav ? 'fav' : 'done',
-        id = n.dataset.fav || n.dataset.id!
-      const old = get(key)
-      save(key, old.includes(id) ? old.filter((x) => x !== id) : [...old, id])
-      update()
-    }),
-)
+document.addEventListener('click', (event) => {
+  const n = (event.target as Element).closest<HTMLElement>('[data-fav], #finish')
+  if (!n) return
+  const key = n.dataset.fav ? 'fav' : 'done'
+  const id = n.dataset.fav || n.dataset.id!
+  const old = get(key)
+  save(key, old.includes(id) ? old.filter((x) => x !== id) : [...old, id])
+  update()
+})
 if (el('finish')) localStorage['physica.last'] = el('finish').dataset.id
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) update()
 })
-window.addEventListener('storage', update)
-update()
+window.addEventListener('storage', (event) => {
+  if (!event.key || ['physica.done', 'physica.fav', 'physica.last'].includes(event.key)) update()
+})
+// The static pages already contain the initial state for a first visit.
+if (localStorage['physica.done'] || localStorage['physica.fav'] || localStorage['physica.last'])
+  update()
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   el('offline').textContent = 'Préparation du mode hors ligne…'
   const install = () =>

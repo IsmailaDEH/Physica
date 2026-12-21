@@ -7,7 +7,7 @@ const html = files.filter((f) => f.endsWith('.html'))
 let n = 0
 for (const f of html) {
   const txt = readFileSync('dist/' + f, 'utf8')
-  for (const match of txt.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+  for (const match of txt.matchAll(/\b(?:src|href|data-art|srcset)="([^"]+)"/g)) {
     const url = new URL(match[1], new URL(f, root))
     if (url.origin !== root.origin) continue
     assert.ok(url.href.startsWith(root.href), f + ' : hors base ' + url)

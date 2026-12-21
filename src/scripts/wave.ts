@@ -10,11 +10,15 @@ function onFrame() {
 }
 
 let worker: Worker | undefined
+let lastFrame = ''
 let width = 0,
   height = 0
 function draw() {
-  if (!width || !height) return
+  if (!visible || !width || !height) return
   const dark = document.documentElement.classList.contains('dark')
+  const key = [width, height, dark].join(':')
+  if (lastFrame === key) return
+  lastFrame = key
   if (!canvas.transferControlToOffscreen) {
     import('./mesh').then((m) => {
       canvas.width = width
@@ -63,6 +67,7 @@ new ResizeObserver(([entry]) => {
 }).observe(canvas)
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting
+  if (visible) draw()
   sync()
 }).observe(canvas)
 window.addEventListener('themechange', draw)

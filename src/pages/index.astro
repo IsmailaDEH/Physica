@@ -1,5 +1,5 @@
 ---
-import styles from '../style.css?inline'
+import styles from '../home.css?inline'
 import Layout from '../components/Layout.astro'
 import Card from '../components/Card.astro'
 import { tracks, lessons, categories, root } from '../catalog'
@@ -86,12 +86,25 @@ import Play from 'lucide-astro/Play'
     </div>
     <div class="deck">
       {tracks.map((t) => (
-        <Card t={t} />
+        <Card t={t} deferArt={t.id !== 'a'} />
       ))}
     </div>
   </section>
   <script>
     import '../scripts/wave'
+    // Keep the decorative SVGs just one card ahead, also when the grid is filtered.
+    const art = new IntersectionObserver(
+      (entries, observer) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue
+          const img = target as HTMLImageElement
+          img.src = img.dataset.art!
+          observer.unobserve(img)
+        }
+      },
+      { rootMargin: '200px 0px' },
+    )
+    document.querySelectorAll('img[data-art]').forEach((img) => art.observe(img))
     const views = document.querySelectorAll<HTMLButtonElement>('.views button')
     function view(i: number) {
       views.forEach((v, n) => (v.ariaPressed = String(i === n)))

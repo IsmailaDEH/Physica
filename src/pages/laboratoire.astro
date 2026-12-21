@@ -1,6 +1,16 @@
 ---
 import '../reading.css'
 import Layout from '../components/Layout.astro'
+const sample = `import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-4, 4, 500)
+psi = np.exp(-x**2 / 2) / np.pi**0.25
+print("Norme² =", np.trapezoid(psi**2, x))
+plt.plot(x, psi**2, color="#3451de")
+plt.xlabel("x")
+plt.ylabel("Densité de probabilité")
+plt.show()`
 import { root } from '../catalog'
 ---
 
@@ -10,10 +20,13 @@ import { root } from '../catalog'
     <p>Modifiez les paramètres et observez le résultat dans votre navigateur.</p>
   </div>
   <div class="tabs flex gap-2 flex-wrap mb-5">
-    <a href="#python">Python</a>
+    <a href="#python" aria-current="page">
+      Python
+    </a>
     <a href="#git">Git</a>
     <a href="#ising">Ising 2D</a>
   </div>
+  <div role="status" id="lab-status"></div>
   <section class="box lab" id="py-lab">
     <div class="controls">
       <h2>Python scientifique</h2>
@@ -38,7 +51,7 @@ import { root } from '../catalog'
           autocapitalize="off"
           autocomplete="off"
           aria-label="Code Python"
-        ></textarea>
+        >{sample}</textarea>
         <div id="advanced" hidden></div>
       </div>
       <div class="output">

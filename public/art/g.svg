@@ -1,5 +1,5 @@
-<svg viewBox="0 0 200 154" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s" x2=".45" y2="1"><stop offset="0.0" stop-color="#72aafa"/><stop offset="1.0" stop-color="#26308e"/></linearGradient><linearGradient id="f" x2=".45" y2="1"><stop offset="0.0" stop-color="#72aafa"/><stop offset="1.0" stop-color="#4165cc"/></linearGradient><filter id="blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-<ellipse cx="101" cy="134" rx="45" ry="7" filter="url(#blur)" fill="#26308e" opacity=".28"/>
+<svg viewBox="0 0 200 154" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s" x2=".45" y2="1"><stop offset="0.0" stop-color="#72aafa"/><stop offset="1.0" stop-color="#26308e"/></linearGradient><linearGradient id="f" x2=".45" y2="1"><stop offset="0.0" stop-color="#72aafa"/><stop offset="1.0" stop-color="#4165cc"/></linearGradient><radialGradient id="shadow"><stop stop-color="#26308e" stop-opacity=".25"/><stop offset="1" stop-color="#26308e" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="101" cy="134" rx="60" ry="15" fill="url(#shadow)"/>
 <g fill="none" stroke="#26308e" opacity=".45"><path d="M22 104h9m-4.5-4.5v9M168 47h8m-4-4v8"/><circle cx="158" cy="113" r="1.6"/><path d="M46 51h5m-2.5-2.5v5"/></g>
 <g transform="translate(99 75) rotate(-10) skewX(-5)">
  <rect x="-40" y="-40" width="87" height="88" rx="22" fill="url(#s)"/><rect x="-44" y="-45" width="87" height="88" rx="22" fill="url(#f)" stroke="white" stroke-opacity=".5"/>

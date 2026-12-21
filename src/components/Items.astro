@@ -5,20 +5,17 @@ import Arrow from 'lucide-astro/ChevronRight'
 import Check from 'lucide-astro/Check'
 interface Props {
   t: Track
-  saved?: boolean
   compact?: boolean
   current?: string
 }
-const { t, saved, compact, current } = Astro.props
+const { t, compact, current } = Astro.props
 ---
 
 <div class:list={['items', { compact }]}>
   {t.items.map((l, i) => (
     <>
-      {!saved && (!i || t.items[i - 1].module !== l.module) && (
-        <div class="mono module">{l.module}</div>
-      )}
-      <div class="line" data-lesson={l.id} hidden={saved} data-saved={saved ? l.id : undefined}>
+      {(!i || t.items[i - 1].module !== l.module) && <div class="mono module">{l.module}</div>}
+      <div class="line" data-lesson={l.id}>
         <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>
           <span class="num">
             <Check size={16} />
@@ -26,12 +23,7 @@ const { t, saved, compact, current } = Astro.props
           </span>
           <div class="grow">
             {l.title}
-            {!compact && (
-              <small>
-                {saved ? t.name + ' · ' : ''}
-                {l.minutes} min
-              </small>
-            )}
+            {!compact && <small>{l.minutes} min</small>}
           </div>
           {!compact && <Arrow size={18} />}
         </a>

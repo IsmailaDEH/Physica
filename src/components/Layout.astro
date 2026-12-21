@@ -34,7 +34,7 @@ const nav: [string, string, typeof House][] = [
     <meta name="theme-color" content="#172750" />
     <link rel="icon" href={root + 'atom.svg'} />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" />
-    {title !== 'Ma progression' && (
+    {title !== 'Ma progression' && title !== 'Favoris' && (
       <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin="anonymous" />
     )}
     <slot name="head" />
@@ -65,7 +65,7 @@ const nav: [string, string, typeof House][] = [
           ))}
         </nav>
         <div class="tools">
-          <button id="search" aria-label="Rechercher…" aria-keyshortcuts="Control+k Meta+k">
+          <button id="search" aria-label="Rechercher… Ctrl K" aria-keyshortcuts="Control+k Meta+k">
             <Search size={18} />
             <span>Rechercher…</span>
             <kbd aria-hidden="true">Ctrl K</kbd>

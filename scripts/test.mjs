@@ -42,6 +42,7 @@ try {
   await $('.rows .save').first().click()
   await $('#theme').click()
   await go('favoris/')
+  await $('#saved-tracks .card').waitFor()
   assert.equal(await $('.card:visible').count(), 1)
   assert.ok(await $('html.dark').count())
   await page.keyboard.press('Control+k')
@@ -52,6 +53,16 @@ try {
   await $('#quiz button[data-ok=true]').click()
   await $('#finish').click()
   assert.match(await $('#finish').textContent(), /terminée · Annuler/)
+  await $('[data-fav="c3"]').click()
+  await go('favoris/')
+  await $('#saved-lessons .line.done').waitFor()
+  assert.equal(await $('#saved-lessons .line').count(), 1)
+  await $('#saved-lessons .save').click()
+  await $('#saved-lessons .line').waitFor({ state: 'detached' })
+  assert.equal(await $('#saved-tracks .card').count(), 1)
+  await go('progression/')
+  assert.equal(await $('progress[data-track="c"]').getAttribute('value'), '1')
+  await go('cours/c3/')
   await $('#demo').click()
   await $('#editor textarea').waitFor()
   const original = await $('#editor textarea').inputValue()
@@ -82,6 +93,11 @@ try {
   )
   console.log(await $('#result').textContent())
   await $('#plots img').waitFor()
+  assert.ok(
+    await page.evaluate(
+      () => !performance.getEntriesByType('resource').some((r) => /lab-(git|ising)\./.test(r.name)),
+    ),
+  )
   await $('[href="#git"]').click()
   for (const i of [0, 1, 2, 1, 3]) await $('#commands button').nth(i).click()
   assert.equal(await $('#tree circle').count(), 4)
@@ -111,8 +127,11 @@ try {
       'cours/c3/',
       'laboratoire/#ising',
       'progression/',
+      'favoris/',
     ]) {
       await go(path)
+      if (path === 'favoris/') await $('#saved-tracks .card').waitFor()
+      if (path === 'laboratoire/#ising') await $('#ising-lab').waitFor()
       assert.ok(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         path + ' ' + width,

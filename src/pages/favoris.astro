@@ -1,9 +1,21 @@
 ---
 import '../reading.css'
 import Layout from '../components/Layout.astro'
-import Items from '../components/Items.astro'
+import Bookmark from '../components/Bookmark.astro'
+import Arrow from 'lucide-astro/ChevronRight'
+import Check from 'lucide-astro/Check'
+import '../cards.css'
 import Card from '../components/Card.astro'
 import { tracks, root } from '../catalog'
+const catalogue = tracks.flatMap((t) =>
+  t.items.map((l, i) => ({
+    id: l.id,
+    title: l.title,
+    href: l.href,
+    position: String(i + 1).padStart(2, '0'),
+    info: t.name + ' · ' + l.minutes + ' min',
+  })),
+)
 ---
 
 <Layout title="Favoris">
@@ -11,16 +23,28 @@ import { tracks, root } from '../catalog'
     <h1>Favoris</h1>
     <p>Vos parcours et leçons enregistrés sur cet appareil.</p>
   </div>
-  <div class="deck">
+  <div class="deck" id="saved-tracks"></div>
+  <div class="mt-6 items" id="saved-lessons"></div>
+  <template id="track-template">
     {tracks.map((t) => (
-      <Card t={t} saved />
+      <Card t={t} />
     ))}
-  </div>
-  <div class="mt-6">
-    {tracks.map((t) => (
-      <Items t={t} saved />
-    ))}
-  </div>
+  </template>
+  <template id="lesson-template" data-catalogue={JSON.stringify(catalogue)}>
+    <div class="line">
+      <a>
+        <span class="num">
+          <Check size={16} />
+          <span></span>
+        </span>
+        <div class="grow">
+          <small></small>
+        </div>
+        <Arrow size={18} />
+      </a>
+      <Bookmark name="" id="" />
+    </div>
+  </template>
   <div id="empty" class="box">
     <h2>Votre sélection est vide</h2>
     <p>Utilisez le marque-page sur un parcours ou une leçon pour retrouver son contenu ici.</p>
