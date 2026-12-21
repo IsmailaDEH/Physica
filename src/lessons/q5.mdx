@@ -1,0 +1,21 @@
+---
+title: "lmfit, iminuit et uncertainties"
+module: "Analyse et diffusion"
+minutes: 14
+lang: "python"
+goal: "Relier ajustement, covariance et propagation d’erreurs."
+why: "Des paramètres corrélés peuvent réduire ou amplifier l’erreur d’un rapport."
+steps: ["Installez uncertainties puis définissez une covariance positive.", "Vérifiez la valeur centrale 2 et l’annulation de l’erreur de a−a."]
+action: "Annulez les deux termes hors diagonale et comparez la précision du rapport."
+error: "Une propagation au premier ordre devient peu fiable près d’un dénominateur nul."
+exercise: "Pourquoi a−a a-t-il une erreur nulle ?"
+solution: "Il s’agit exactement de la même variable aléatoire. La covariance annule les deux contributions de variance."
+correct: "Une matrice diagonale ignore les corrélations entre paramètres."
+wrong: "Les incertitudes s’additionnent toujours linéairement."
+code: "from uncertainties import correlated_values\na,b=correlated_values([10.,5.],\n    [[1.,.4],[.4,.25]])\nprint(a/b)\nprint(a-a)"
+url: "https://imagej.net/ https://scikit-image.org/ https://docs.opencv.org/"
+recap: "Gardez la covariance complète et testez la sensibilité aux corrélations. Examinez la validité de l’approximation linéaire avant de publier une incertitude."
+run: false
+---
+
+lmfit gère des paramètres nommés et contraintes. iminuit minimise une fonction de coût et estime des erreurs locales avec Hesse. Avec uncertainties, gardez la covariance de l’ajustement pour propager une fonction de plusieurs paramètres.

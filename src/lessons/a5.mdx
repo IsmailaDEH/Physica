@@ -1,0 +1,21 @@
+---
+title: "Paquets, VS Code et Vim"
+module: "Poste de recherche"
+minutes: 14
+lang: "bash"
+goal: "Installer un éditeur et ouvrir le bon dossier de projet."
+why: "Un même projet peut être modifié sur une machine graphique puis sur un serveur sans écran."
+steps: ["Choisissez les deux lignes Ubuntu ou la ligne Homebrew.", "Dans Vim, pressez i, entrez le titre du projet, puis Échap et :wq suivi d’Entrée."]
+action: "Relisez le fichier avec cat README.md. Ouvrez ensuite le dossier avec VS Code via Fichier → Ouvrir le dossier."
+error: "Quitter avec :q! abandonne les changements. Vérifiez le chemin de l’outil avec command -v vim."
+exercise: "Comment enregistrer sans fermer Vim ?"
+solution: "En mode normal, saisissez :w et validez. Le tampon reste ouvert."
+correct: "Le point de code . désigne le répertoire courant."
+wrong: "brew est la commande par défaut d’Ubuntu."
+code: "# Ubuntu\nsudo apt update\nsudo apt install vim\n# macOS avec Homebrew\nbrew install vim\n# Dans le projet\nvim README.md"
+url: "https://brew.sh/ https://code.visualstudio.com/docs"
+recap: "Choisissez un gestionnaire adapté au système. Dans Vim, i permet de saisir du texte, Échap revient au mode normal et :wq écrit puis ferme."
+run: false
+---
+
+Sur Ubuntu, `apt` consulte les dépôts de la distribution. Sur macOS, Homebrew fournit `brew`. Installez uniquement avec l’accord de l’administrateur. VS Code ouvre un dossier avec `code .` quand sa commande figure dans PATH. Vim démarre en mode normal.

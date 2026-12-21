@@ -1,0 +1,221 @@
+---
+import Layout from '../../components/Layout.astro'
+import Items from '../../components/Items.astro'
+import Bookmark from '../../components/Bookmark.astro'
+import { tracks, lessons, root } from '../../catalog'
+import 'katex/dist/katex.min.css'
+import Arrow from 'lucide-astro/ArrowRight'
+import Clock from 'lucide-astro/Clock'
+import { Code } from 'astro:components'
+export function getStaticPaths() {
+  return lessons.map((l, i) => ({ params: { id: l.id }, props: { l, i } }))
+}
+const { l, i } = Astro.props
+const track = tracks.find((t) => t.id === l.id[0])!
+const { Content } = l
+const toc = [
+  'Objectifs',
+  'En physique',
+  'Comprendre',
+  'Exemple guidé',
+  'Manipulation',
+  'Erreurs fréquentes',
+  'Exercice',
+  'Mini-quiz',
+  'Fiche récapitulative',
+  'Pour aller plus loin',
+]
+const readingTime = Math.max(
+  1,
+  Math.ceil(
+    [l.title, l.goal, l.why, ...l.steps, l.action, l.error, l.exercise, l.solution, l.recap]
+      .join(' ')
+      .split(/\s+/).length /
+      180 +
+      l.code.split('\n').length / 10,
+  ),
+)
+const quiz = i % 3 ? [l.wrong, l.correct] : [l.correct, l.wrong]
+const demo = l.run ? 'python' : track.id === 'b' ? 'git' : track.id === 'g' ? 'ising' : null
+---
+
+<Layout title={l.title} active="Parcours" description={l.why}>
+  <div class="crumb">
+    <a href={root}>Accueil</a> / <a href={root + '#parcours'}>Parcours</a> /{' '}
+    <a href={track.href}>{track.name}</a> / {l.id.toUpperCase()}
+  </div>
+  <div class="reading">
+    <aside>
+      <a class="font-bold" href={track.href}>
+        {track.name}
+      </a>
+      <Items t={track} compact current={l.id} />
+    </aside>
+    <article class="lesson min-w-0">
+      <div class="flex items-center justify-between mb-4">
+        <div class="mono">
+          {l.module} · {l.id}
+        </div>
+        <Bookmark id={l.id} name={l.title} />
+      </div>
+      <h1>{l.title}</h1>
+      <div class="meta">
+        <Clock size={16} /> Lecture ≈ {readingTime} min · {l.minutes} min avec pratique
+      </div>
+      <details class="mobile-toc mt-5">
+        <summary>Dans cette leçon</summary>
+        {toc.map((s, k) => (
+          <a class="block py-1" href={'#s' + k}>
+            {s}
+          </a>
+        ))}
+      </details>
+      <h2 id="s0">{toc[0]}</h2>
+      <p>{l.goal}</p>
+      <h2 id="s1">{toc[1]}</h2>
+      <p>{l.why}</p>
+      <h2 id="s2">{toc[2]}</h2>
+      <Content />
+      <h2 id="s3">{toc[3]}</h2>
+      <div class="example">
+        <div class="codebar">
+          <span class="mono">Atelier {l.id}</span>
+          <button class="copy">Copier</button>
+        </div>
+        <Code lang={l.lang as any} code={l.code} theme="github-dark" wrap={false} />
+        <ol>
+          {l.steps.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+      </div>
+      {demo && (
+        <a id="demo" class="secondary" href={root + 'laboratoire/#' + demo}>
+          {l.run
+            ? 'Ouvrir dans le laboratoire'
+            : demo === 'git'
+              ? 'Simuler un dépôt'
+              : 'Simuler le modèle d’Ising'}
+          <Arrow size={18} />
+        </a>
+      )}
+      {track.id === 'g' && (
+        <a class="secondary mt-2" href={root + 'laboratoire/#ising'}>
+          Ouvrir Ising 2D
+          <Arrow size={18} />
+        </a>
+      )}
+      <h2 id="s4">{toc[4]}</h2>
+      <p>{l.action}</p>
+      <details>
+        <summary>
+          {l.run ? 'Voir la capture du résultat' : 'Voir la capture de l’exemple guidé'}
+        </summary>
+        <a href={root + 'captures/' + l.id + '.png'}>
+          <img
+            class="mx-auto"
+            loading="lazy"
+            src={root + 'captures/' + l.id + '.png'}
+            alt={'Exemple annoté de l’atelier ' + l.id + ' · ' + l.steps.join(' ')}
+          />
+        </a>
+      </details>
+      <h2 id="s5">{toc[5]}</h2>
+      <p class="warning">{l.error}</p>
+      <h2 id="s6">{toc[6]}</h2>
+      <p>{l.exercise}</p>
+      <details>
+        <summary>Afficher le corrigé</summary>
+        <p>{l.solution}</p>
+      </details>
+      <h2 id="s7">{toc[7]}</h2>
+      <p>Quelle affirmation est exacte ?</p>
+      <div id="quiz">
+        {quiz.map((o) => (
+          <button data-ok={String(o === l.correct)}>{o}</button>
+        ))}
+      </div>
+      <p id="feedback" role="status"></p>
+      <h2 id="s8">{toc[8]}</h2>
+      <div class="box">{l.recap}</div>
+      <h2 id="s9">{toc[9]}</h2>
+      <ul>
+        {l.url.split(' ').map((u) => (
+          <li>
+            <a href={u}>{new URL(u).hostname} ↗</a>
+          </li>
+        ))}
+        <li>
+          <a href={track.href}>Programme du parcours {track.id.toUpperCase()}</a>
+        </li>
+      </ul>
+      <button id="finish" class="primary mt-8" data-id={l.id}>
+        Marquer comme terminée
+      </button>
+      <div class="prevnext">
+        {i > 0 && (
+          <a href={lessons[i - 1].href}>
+            <small>← Précédent</small>
+            {lessons[i - 1].title}
+          </a>
+        )}
+        <a href={lessons[i + 1]?.href || root + 'progression/'}>
+          <small>Suivant →</small>
+          {lessons[i + 1]?.title || 'Mon bilan'}
+        </a>
+      </div>
+    </article>
+    <aside class="toc">
+      <div class="mono">Dans cette leçon</div>
+      {toc.map((s, k) => (
+        <a href={'#s' + k}>{s}</a>
+      ))}
+    </aside>
+  </div>
+  <script>
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>('.toc a')
+    const headings = document.querySelectorAll<HTMLElement>('.lesson h2')
+    function highlight() {
+      const active =
+        [...headings]
+          .reverse()
+          .find((h) => h.getBoundingClientRect().top <= Math.max(100, innerHeight / 3)) || headings[0]
+      tocLinks.forEach((link) => {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+    highlight()
+    window.addEventListener('scroll', highlight, { passive: true })
+    const copy = document.querySelector<HTMLButtonElement>('.copy')!
+    const code = document.querySelector('pre code')!.textContent!
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code)
+        copy.innerText = 'Copié !'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(document.querySelector('pre code')!)
+        getSelection()?.removeAllRanges()
+        getSelection()?.addRange(range)
+        copy.innerText = 'Sélectionné'
+      }
+      setTimeout(() => (copy.innerText = 'Copier'), 2000)
+    }
+    document.getElementById('demo')?.addEventListener('click', () => {
+      if (document.getElementById('demo')?.getAttribute('href')?.endsWith('#python'))
+        sessionStorage['physica.example'] = code
+    })
+    const options = document.querySelectorAll<HTMLButtonElement>('#quiz button')
+    options.forEach(
+      (o) =>
+        (o.onclick = () => {
+          options.forEach((b) => (b.ariaPressed = String(o === b)))
+          document.getElementById('feedback')!.innerText =
+            o.dataset.ok === 'true'
+              ? 'Exact ! ' + document.querySelector('.lesson .box')!.textContent
+              : 'Pas tout à fait. Relisez l’exemple, puis réessayez.'
+        }),
+    )
+  </script>
+</Layout>

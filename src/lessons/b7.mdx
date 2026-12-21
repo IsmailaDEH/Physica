@@ -1,0 +1,21 @@
+---
+title: "Dépôts GitHub, clés SSH et forks"
+module: "GitHub en équipe"
+minutes: 16
+lang: "bash"
+goal: "Relier un dépôt local à un dépôt distant avec une clé dédiée."
+why: "Le laboratoire garde le contrôle du projet tandis que chaque stagiaire dispose d’un espace de contribution."
+steps: ["Choisissez un chemin encore libre, une phrase secrète et un agent SSH actif.", "Copiez le contenu .pub sur GitHub. Créez le fork avec Fork et adaptez moi/td avant le clonage."]
+action: "Depuis td, ajoutez le dépôt source avec git remote add upstream suivi de son URL, puis contrôlez git remote -v."
+error: "Le fichier sans extension contient la clé privée. Ne le copiez jamais dans un dépôt."
+exercise: "Comment récupérer les références du laboratoire sans modifier les fichiers locaux ?"
+solution: "git fetch upstream actualise les références distantes. Inspectez upstream/main avant toute intégration."
+correct: "La clé publique peut être déposée sur GitHub."
+wrong: "La clé privée doit figurer dans le README."
+code: "ssh-keygen -t ed25519 -C \"stage\" -f ~/.ssh/stage\ncat ~/.ssh/stage.pub\nssh-add ~/.ssh/stage\nssh -T git@github.com\ngit clone git@github.com:moi/td.git"
+url: "https://docs.github.com/fr/authentication https://docs.github.com/fr/pull-requests"
+recap: "Une clé privée reste sur votre machine. origin pointe généralement vers le fork et upstream vers le dépôt source. fetch récupère les références distantes."
+run: false
+---
+
+Un fork est une copie distante reliée au dépôt source. `origin` désigne habituellement votre copie, `upstream` celle du laboratoire. Sur GitHub, ajoutez uniquement la clé publique sous Settings → SSH and GPG keys. Vérifiez les empreintes officielles avant la première connexion.

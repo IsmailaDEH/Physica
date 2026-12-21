@@ -1,0 +1,21 @@
+---
+title: "Stim, Perceval, Pulser et simulateurs de circuits"
+module: "Modèles spécialisés"
+minutes: 15
+lang: "python"
+goal: "Choisir un simulateur adapté aux ressources physiques."
+why: "Le coût d’un calcul dépend autant des opérations autorisées que du nombre de qubits."
+steps: ["Avec Stim installé, préparez un état de Bell et comptez les différences.", "Vérifiez que les deux sorties coïncident à chaque tirage idéal."]
+action: "Insérez X 1 avant M et observez l’inversion de la parité."
+error: "Une porte T générique sort du formalisme stabilisateur pur. Vérifiez les opérations admises par le moteur."
+exercise: "Quel outil examiner pour un réseau d’atomes de Rydberg commandé par laser ?"
+solution: "Pulser encode positions et séquences d’impulsions pour les atomes neutres."
+correct: "Stim accepte H et CX."
+wrong: "Tous les circuits quantiques se simulent efficacement par stabilisateurs."
+code: "import stim\nc=stim.Circuit(\"H 0\\nCX 0 1\\nM 0 1\")\nsamples=c.compile_sampler().sample(shots=1000)\nprint((samples[:,0]!=samples[:,1]).sum())"
+url: "https://pyscf.org/ https://psicode.org/ https://sunnysuite.github.io/Sunny.jl/ https://spinw.org/"
+recap: "Choisissez d’abord la représentation physique, puis le moteur compatible. Testez une parité ou une probabilité connue avant d’augmenter le nombre de modes."
+run: false
+---
+
+Stim simule efficacement des circuits stabilisateurs. Qiskit, Cirq et Qibo gèrent des circuits à portes. PennyLane expose des gradients. Perceval de Quandela modélise des circuits photoniques, Strawberry Fields les variables continues et Pulser les impulsions sur atomes neutres.

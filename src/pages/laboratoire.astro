@@ -1,0 +1,255 @@
+---
+import Layout from '../components/Layout.astro'
+import { root } from '../catalog'
+---
+
+<Layout title="Laboratoire">
+  <div class="pagehead">
+    <h1>Laboratoire</h1>
+    <p>Modifiez les paramètres et observez le résultat dans votre navigateur.</p>
+  </div>
+  <div class="tabs flex gap-2 flex-wrap mb-5">
+    <a href="#python">Python</a>
+    <a href="#git">Git</a>
+    <a href="#ising">Ising 2D</a>
+  </div>
+  <section class="box lab" id="py-lab">
+    <div class="controls">
+      <h2>Python scientifique</h2>
+      <button id="sample" class="secondary">
+        Exemple
+      </button>
+      <button id="run" class="primary">
+        Exécuter ▷
+      </button>
+    </div>
+    <p>
+      Python 3.12 · NumPy, Matplotlib, SciPy, pandas, SQLite et SymPy. Utilisez print pour afficher une
+      valeur. Chaque exécution démarre dans un espace de noms vide.
+    </p>
+    <div class="panes">
+      <div id="editor" aria-label="Éditeur Python">
+        <textarea spellcheck="false" aria-label="Code Python"></textarea>
+      </div>
+      <div class="output">
+        <span class="mono">Résultat</span>
+        <pre id="result" aria-live="polite">En attente d’exécution.</pre>
+        <div id="plots"></div>
+      </div>
+    </div>
+  </section>
+  <section class="box lab" id="git-lab" hidden>
+    <div class="controls">
+      <h2>Graphe de commits</h2>
+      <button class="secondary" id="resetgit">
+        Réinitialiser
+      </button>
+    </div>
+    <p>
+      Simulation locale. Créez une branche, ajoutez des commits puis revenez sur main pour fusionner.
+      Chaque commit représente un changement déjà indexé. Les numéros remplacent les identifiants Git et
+      les anciennes versions restent visibles. Le simulateur ne modifie aucun fichier et ne traite pas
+      les conflits de contenu.
+    </p>
+    <div class="graph">
+      <svg id="tree" role="img" aria-label="Historique Git"></svg>
+    </div>
+    <form id="gitform" class="flex gap-2 my-4">
+      <input aria-label="Commande Git" value='git commit -m "Spectre"' required />
+      <button class="primary">Valider</button>
+    </form>
+    <div id="gitlog" role="status"></div>
+    <div class="controls mt-4" id="commands">
+      {[
+        'git switch -c essai',
+        'git commit -m "Test"',
+        'git switch main',
+        'git merge essai',
+        'git status',
+        'git log',
+        'git branch',
+        'git rebase main',
+        'git tag v1',
+        'git reset --soft HEAD~1',
+        'git reflog',
+        'git branch secours HEAD@{1}',
+        'git revert HEAD',
+      ].map((s) => (
+        <button>{s}</button>
+      ))}
+    </div>
+  </section>
+  <section class="box lab" id="ising-lab" hidden>
+    <div class="controls">
+      <h2>Modèle d’Ising 2D</h2>
+      <button class="secondary" id="resetspin">
+        Réinitialiser
+      </button>
+      <button class="primary" id="spin">
+        Démarrer
+      </button>
+    </div>
+    <p>
+      Réseau périodique 48 × 48 · Metropolis · J = k<sub>B</sub> = 1. Chaque balayage propose 2 304
+      retournements. Balayez la zone critique autour de T ≈ 2,27.
+    </p>
+    <div class="controls">
+      <label class="controls">
+        Température <input type="range" min=".2" max="5" step=".01" value="2.1" id="temp" />
+        <output id="degrees">2,10</output>
+      </label>
+      <label class="ml-auto">
+        Graine{' '}
+        <input
+          type="number"
+          value="42"
+          id="seed"
+          min="0"
+          max="4294967295"
+          class="w-24 rounded-lg border p-1"
+        />
+      </label>
+      <label>
+        <input id="ordered" type="checkbox" /> Départ ordonné
+      </label>
+    </div>
+    <div class="panes mt-6">
+      <div>
+        <canvas width="288" height="288" id="lattice" aria-label="Spins sur le réseau"></canvas>
+        <p>Bleu +1 · Ocre −1</p>
+      </div>
+      <div>
+        <div class="mono">Aimantation absolue |m|</div>
+        <canvas
+          id="chart"
+          width="520"
+          height="232"
+          aria-label="Courbe des 250 derniers balayages"
+        ></canvas>
+        <p id="values"></p>
+        <small>
+          À l’ouverture, 140 balayages ont déjà été calculés. Réinitialisez pour appliquer la graine et
+          le type de départ choisis, puis démarrez à partir du balayage zéro.
+        </small>
+      </div>
+    </div>
+  </section>
+  <div class="mt-6">
+    <a id="related" href={root + 'parcours/c/'}>
+      Ouvrir le parcours associé →
+    </a>
+  </div>
+  <script src="../scripts/lab.ts"></script>
+</Layout>
+<style>
+  .tabs a,
+  #commands button {
+    font-weight: 560;
+    background: var(--paper);
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    padding: 9px 18px;
+  }
+  .tabs a[aria-current] {
+    background: var(--blue);
+    color: var(--paper);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .controls h2 {
+    flex: 1;
+    font-size: 24px;
+  }
+  .panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .panes > div {
+    min-width: 0;
+  }
+  #editor,
+  textarea,
+  .output {
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  textarea,
+  .output {
+    overflow: auto;
+    width: 100%;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    font-size: 14px;
+  }
+  #result {
+    padding: 10px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .graph {
+    overflow: auto;
+    background: var(--bg);
+    border-radius: 16px;
+  }
+  #tree {
+    font:
+      13px 'DM Mono',
+      monospace;
+  }
+  #gitform input {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 10px;
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+    font:
+      14px 'DM Mono',
+      monospace;
+  }
+  #gitlog {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  #commands button {
+    font:
+      13px 'DM Mono',
+      monospace;
+    padding: 7px;
+    background: var(--bg);
+  }
+  canvas {
+    max-width: 100%;
+    border-radius: 10px;
+  }
+  #lattice {
+    image-rendering: pixelated;
+  }
+  input[type='range'] {
+    width: min(360px, 100%);
+    accent-color: var(--blue);
+  }
+  @media (max-width: 850px) {
+    .panes {
+      grid-template-columns: 1fr;
+    }
+    #editor,
+    textarea {
+      height: 350px;
+    }
+    .output {
+      height: auto;
+      min-height: 180px;
+    }
+    .controls h2 {
+      flex-basis: 100%;
+    }
+  }
+</style>

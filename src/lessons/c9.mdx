@@ -1,0 +1,21 @@
+---
+title: "pandas, statistiques et barres d’erreur"
+module: "Données et figures"
+minutes: 15
+lang: "python"
+goal: "Agréger des répétitions et afficher l’incertitude de la moyenne."
+why: "La dispersion des mesures et la précision d’une moyenne répondent à deux questions différentes."
+steps: ["Vérifiez les deux moyennes 4 et 6.", "Comparez les barres et les dispersions dans chaque groupe."]
+action: "Ajoutez une constante à toutes les énergies. Identifiez les quantités invariantes."
+error: "Un groupe d’un seul élément ne fournit pas d’écart-type empirique non biaisé en variance."
+exercise: "Quel effet produit un nombre de répétitions quadruplé à dispersion constante ?"
+solution: "L’erreur standard est divisée par deux sous indépendance."
+correct: "L’erreur standard dépend de l’effectif."
+wrong: "Ajouter une constante augmente la variance."
+code: "import pandas as pd\nimport matplotlib.pyplot as plt\nd=pd.DataFrame({\"T\":[1,1,1,2,2,2],\"E\":[3,4,5,4,6,8]})\ng=d.groupby(\"T\").E\nprint(g.mean(),g.sem())\nplt.errorbar([1,2],g.mean(),yerr=g.sem(),fmt=\"o\")\nplt.xlabel(\"T (K)\"); plt.ylabel(\"E (meV)\")"
+url: "https://pandas.pydata.org/docs/ https://matplotlib.org/stable/"
+recap: "Groupez les répétitions comparables. Indiquez si les barres représentent la dispersion s ou l’erreur standard s/√n et vérifiez l’indépendance."
+run: true
+---
+
+Regroupez les essais à température fixée. Pour des répétitions indépendantes, l’erreur standard vaut $s/\sqrt n$, avec $s$ estimé sur $n-1$ degrés de liberté. Indiquez la convention dans la légende.

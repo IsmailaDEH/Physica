@@ -1,0 +1,21 @@
+---
+title: "QuSpin, QuTiP et ARPACK"
+module: "Hamiltoniens de recherche"
+minutes: 15
+lang: "python"
+goal: "Diagonaliser un Hamiltonien creux de chaîne ouverte."
+why: "Un spectre complet devient vite trop coûteux lorsque seuls les niveaux bas sont utiles."
+steps: ["Préparez les sauts entre voisins sans relier les extrémités.", "Comparez le fondamental à la formule pour une chaîne ouverte."]
+action: "Doublez n. Vérifiez le rapprochement du bord de bande −2 et calculez le résidu du premier mode."
+error: "SM sélectionne les plus petits modules, SA les plus petites valeurs algébriques."
+exercise: "Quel élément ajouter pour fermer la chaîne ?"
+solution: "Ajoutez −1 aux positions (0,n−1) et (n−1,0) en respectant l’hermiticité."
+correct: "La matrice ouverte a 2(n−1) coefficients non nuls."
+wrong: "Un solveur creux doit calculer tous les modes."
+code: "import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import eigsh\nn=80\nH=diags([-1.,-1.],[-1,1],shape=(n,n))\ne,v=eigsh(H,k=3,which=\"SA\")\nprint(e, -2*np.cos(np.pi/(n+1)))"
+url: "https://docs.scipy.org/doc/scipy/reference/sparse.linalg.html https://quspin.github.io/QuSpin/ https://qutip.readthedocs.io/"
+recap: "Une base adaptée aux symétries réduit la dimension. Pour quelques niveaux bas d’une matrice hermitienne creuse, essayez eigsh et vérifiez chaque résidu."
+run: true
+---
+
+QuSpin construit des bases de spins avec secteurs de symétrie. QuTiP facilite l’évolution des états et observables. Pour un seul mobile, deux diagonales de saut suffisent. `eigsh` de SciPy sparse appelle ARPACK pour extraire quelques valeurs propres hermitiennes.

@@ -1,0 +1,21 @@
+---
+title: "DFT, LAMMPS et calcul de trajectoires"
+module: "Choisir un solveur"
+minutes: 14
+lang: "text"
+goal: "Choisir entre structure électronique et dynamique classique."
+why: "Une vibration de réseau peut être étudiée à plusieurs niveaux de modélisation."
+steps: ["Choisissez un cristal et documentez sa structure de départ.", "Comparez le minimum d’énergie en fonction du volume pour les deux approches."]
+action: "Tracez les deux courbes après soustraction de leur minimum individuel."
+error: "Les zéros absolus dépendent du modèle et des pseudopotentiels."
+exercise: "Comment comparer des supercellules de tailles différentes ?"
+solution: "Utilisez volume et énergie relative par atome avec la même composition."
+correct: "Le potentiel conditionne la dynamique classique."
+wrong: "Une trajectoire classique calcule directement le gap électronique."
+code: "Question A : largeur de bande → DFT\nQuestion B : diffusion longue → dynamique\nTémoin commun : paramètre de maille"
+url: "https://www.comsol.com/ https://optics.ansys.com/ https://www.paraview.org/"
+recap: "Sélectionnez le modèle en fonction de l’observable visée. Comparez des quantités normalisées à composition et géométrie contrôlées."
+run: false
+---
+
+Quantum ESPRESSO et VASP résolvent des équations de Kohn-Sham avec une base d’ondes planes et des données atomiques adaptées. LAMMPS intègre les trajectoires selon un potentiel choisi. Une trajectoire classique ne fournit généralement pas les niveaux électroniques.

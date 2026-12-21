@@ -1,0 +1,21 @@
+---
+title: "Wannier90, Phonopy et Kwant"
+module: "Du cristal aux bandes"
+minutes: 16
+lang: "text"
+goal: "Distinguer interpolation électronique, vibrations et transport."
+why: "Ces trois analyses partent de données physiques différentes et ont leurs propres tests de convergence."
+steps: ["Pour une chaîne à un canal, choisissez t=1 et comparez les extrêmes à ±2.", "Placez l’énergie dans la bande et prévoyez la transmission d’un fil sans défaut avec contacts identiques."]
+action: "Esquissez la dispersion électronique et, séparément, la branche acoustique qui s’annule au centre de zone."
+error: "Une énergie électronique négative est ordinaire. Une fréquence phononique imaginaire demande une vérification de stabilité et de convergence."
+exercise: "Combien de canaux propagatifs à E=3 pour ce fil ?"
+solution: "Aucun. L’énergie sort de la bande permise et la transmission est nulle."
+correct: "Les forces alimentent le calcul phononique."
+wrong: "Phonopy déduit les phonons de la seule densité électronique tabulée."
+code: "Sauts de Wannier → bandes interpolées\nForces sur supercellules → phonons\nRégion + contacts → transmission T(E)\nFil idéal : E(k) = -2 t cos(k a)"
+url: "https://www.wannier.org/ https://phonopy.github.io/phonopy/ https://kwant-project.org/"
+recap: "Choisissez le calcul à partir de l’objet disponible. Des bandes permettent une interpolation localisée, des forces donnent les vibrations et un système connecté permet d’étudier le transport."
+run: false
+---
+
+Wannier90 construit une représentation localisée de bandes. Phonopy déduit des constantes de force à partir de déplacements et de forces ou de données équivalentes. Kwant assemble une région diffusante et des contacts puis calcule une matrice de diffusion.

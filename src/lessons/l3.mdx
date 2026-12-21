@@ -1,0 +1,21 @@
+---
+title: "COMSOL, Lumerical et ParaView"
+module: "Choisir un solveur"
+minutes: 13
+lang: "text"
+goal: "Comparer deux approches de propagation optique."
+why: "La taille de maille doit résoudre la plus courte longueur d’onde dans la matière."
+steps: ["Créez une lame homogène entre deux régions d’air et des bords absorbants.", "Normalisez les flux par un calcul sans lame."]
+action: "Comparez R+T à un pour une lame sans absorption en régime établi, puis raffinez la grille."
+error: "Une fenêtre temporelle trop courte tronque les réflexions multiples."
+exercise: "Pourquoi comparer deux maillages ?"
+solution: "La conservation peut être satisfaite malgré une phase erronée. Vérifiez aussi l’évolution de T sous raffinement."
+correct: "L’indice réduit ici la longueur d’onde."
+wrong: "Une grille convergée est indépendante de la géométrie."
+code: "λ vide = 1 500 nm\nn = 1,5\nλ milieu = 1 000 nm\nPremier essai : pas de 50 nm\nContrôle : pas de 25 nm"
+url: "https://www.comsol.com/ https://optics.ansys.com/ https://www.paraview.org/"
+recap: "Comparez réflexion et transmission après normalisation par une référence. Raffinez la résolution et contrôlez l’influence des frontières et de la durée."
+run: false
+---
+
+Dans COMSOL, étudiez en fréquence une lame diélectrique par éléments finis. Avec Lumerical FDTD, injectez une impulsion et mesurez le flux en temps. Un export sur grille compatible VTK permet de comparer les champs dans ParaView.

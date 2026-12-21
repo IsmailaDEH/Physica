@@ -1,0 +1,21 @@
+---
+title: "Solve, Integrate et Series"
+module: "Notebooks et expressions"
+minutes: 12
+lang: "wolfram"
+goal: "Contrôler un résultat exact et son développement limité."
+why: "Les approximations de petits angles donnent une échelle d’erreur exploitable."
+steps: ["Comparez les deux racines puis l’intégrale à Sqrt[Pi/a].", "Évaluez le polynôme à 0,1 radian."]
+action: "Calculez N[Sin[1/10]-(Normal[s] /. x -> 1/10),15] pour isoler l’erreur."
+error: "Un signe égal simple affecte une valeur. Une équation s’écrit avec ==."
+exercise: "Quel est le premier terme omis non nul ?"
+solution: "Le sinus est impair. Le terme suivant vaut −x⁷/5040."
+correct: "Series développe autour du point choisi."
+wrong: "Normal ajoute des termes d’ordre supérieur."
+code: "Solve[x^2 == a, x]\nIntegrate[Exp[-a x^2], {x,-Infinity,Infinity},\n Assumptions -> a > 0]\ns = Series[Sin[x], {x,0,5}]\nNormal[s] /. x -> 1/10"
+url: "https://reference.wolfram.com/language/ https://www.wolfram.com/language/elementary-introduction/"
+recap: "Une équation s’écrit avec ==. Précisez les hypothèses, conservez le terme d’ordre et substituez les valeurs avec une règle avant de chiffrer l’erreur."
+run: false
+---
+
+Solve retourne des règles de remplacement. Integrate profite des hypothèses sur les paramètres. Series conserve un terme d’ordre que Normal retire pour extraire le polynôme.

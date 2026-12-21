@@ -1,0 +1,21 @@
+---
+title: "Générateurs et intégration Monte-Carlo"
+module: "Échantillonnage"
+minutes: 14
+lang: "python"
+goal: "Estimer π avec une incertitude statistique."
+why: "Une moyenne aléatoire reste utilisable quand une grille multidimensionnelle devient trop grande."
+steps: ["Initialisez une graine documentée.", "Comptez les succès, convertissez la proportion et son incertitude avec le même facteur quatre."]
+action: "Essayez 40 000 points puis changez la graine. Comparez les fluctuations de l’estimateur."
+error: "Réinitialiser la même graine dans chaque itération reproduit le même tirage."
+exercise: "Quel coût pour réduire l’incertitude d’un facteur dix ?"
+solution: "Il faut multiplier le nombre de points indépendants par cent."
+correct: "La graine permet de rejouer une suite dans le même environnement."
+wrong: "Doubler le nombre de points divise l’erreur type par deux."
+code: "import numpy as np\nrng=np.random.default_rng(42)\nx,y=rng.random((2,10000))\np=np.mean(x*x+y*y<=1)\nprint(4*p,4*np.sqrt(p*(1-p)/len(x)))"
+url: "https://numpy.org/doc/stable/reference/random/ https://docs.scipy.org/doc/scipy/reference/stats.html"
+recap: "Une intégrale devient une moyenne de tirages convenablement pondérés. Sous indépendance et variance finie, l’erreur type décroît comme l’inverse de la racine de N."
+run: true
+---
+
+Dans le carré unité, la probabilité d’être dans le quart de disque vaut $\pi/4$. Chaque essai est une Bernoulli de variance $p(1-p)$. L’écart-type de la moyenne décroît en $N^{-1/2}$ pour des tirages indépendants.

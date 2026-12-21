@@ -1,0 +1,151 @@
+---
+import Layout from '../components/Layout.astro'
+import Card from '../components/Card.astro'
+import { tracks, lessons, categories, root } from '../catalog'
+import Arrow from 'lucide-astro/ArrowRight'
+import Grid from 'lucide-astro/LayoutGrid'
+import List from 'lucide-astro/List'
+import Filter from 'lucide-astro/SlidersHorizontal'
+import Down from 'lucide-astro/ChevronDown'
+import Pause from 'lucide-astro/Pause'
+import Play from 'lucide-astro/Play'
+---
+
+<Layout>
+  <section id="hero">
+    <div class="wave">
+      <canvas id="surface" aria-hidden="true"></canvas>
+    </div>
+    <div class="intro">
+      <div class="mono">
+        <i></i> Master 2 · Physique fondamentale
+      </div>
+      <h1>
+        La physique,
+        <br />
+        <span>par le code.</span>
+      </h1>
+      <p>Du terminal aux simulations quantiques, maîtrisez les outils numériques du physicien.</p>
+      <div class="start flex items-center">
+        <a
+          id="resume"
+          class="primary"
+          data-order={lessons.map((l) => l.id).join(',')}
+          href={root + 'cours/a1/'}
+        >
+          <span>Commencer</span>
+          <Arrow size={18} />
+        </a>
+        <a class="meter" href={root + 'progression/'}>
+          <span data-progress>0 %</span> Ma progression
+        </a>
+      </div>
+    </div>
+    <button class="round" id="motion" aria-label="Suspendre l’animation">
+      <Pause size={15} />
+      <Play size={15} />
+    </button>
+  </section>
+  <section id="parcours">
+    <div class="sectionbar flex items-center justify-between flex-wrap gap-4">
+      <h2>
+        Parcours de formation <span id="amount">{tracks.length}</span>
+      </h2>
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <button
+            class="filter"
+            aria-label="Filtrer les parcours"
+            aria-expanded="false"
+            aria-controls="categories"
+          >
+            <Filter size={16} />
+            <span>Filtrer</span>
+            <Down size={16} />
+          </button>
+          <div id="categories" hidden>
+            {['Tous les parcours', ...categories].map((c, i) => (
+              <button aria-pressed={!i} data-value={i ? c : ''}>
+                {c}
+              </button>
+            ))}
+            <button class="phone-layout border-t">Vue en liste</button>
+          </div>
+        </div>
+        <div class="views">
+          <button aria-label="Vue en grille" aria-pressed="true">
+            <Grid size={18} />
+          </button>
+          <button aria-label="Vue en liste" aria-pressed="false">
+            <List size={20} />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="deck">
+      {tracks.map((t) => (
+        <Card t={t} />
+      ))}
+    </div>
+  </section>
+  <script src="../scripts/wave.ts"></script>
+  <script>
+    const views = document.querySelectorAll<HTMLButtonElement>('.views button')
+    function view(i: number) {
+      views.forEach((v, n) => (v.ariaPressed = String(i === n)))
+      document.querySelector('.deck')!.classList.toggle('rows', !!i)
+      document.querySelector<HTMLElement>('.phone-layout')!.innerText = i
+        ? 'Vue en grille'
+        : 'Vue en liste'
+      localStorage['physica.view'] = i
+    }
+    views.forEach((v, i) => (v.onclick = () => view(i)))
+    view(Number(localStorage['physica.view']) || 0)
+    const filter = document.querySelector<HTMLButtonElement>('.filter')!,
+      menu = document.getElementById('categories')!
+    function toggle(show: boolean) {
+      filter.ariaExpanded = String(show)
+      menu.hidden = !show
+    }
+    filter.onclick = () => toggle(menu.hidden)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggle(false)
+    })
+    document.addEventListener('click', (e) => {
+      if (!filter.contains(e.target as Node)) toggle(false)
+    })
+    const phoneLayout = menu.querySelector<HTMLButtonElement>('.phone-layout')!
+    phoneLayout.onclick = () => view(localStorage['physica.view'] === '1' ? 0 : 1)
+    const options = menu.querySelectorAll<HTMLButtonElement>('button[data-value]')
+    options.forEach(
+      (b) =>
+        (b.onclick = () => {
+          options.forEach((x) => (x.ariaPressed = String(x === b)))
+          filter.querySelector('span')!.textContent = b.dataset.value || 'Filtrer'
+          let n = 0
+          document.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+            c.hidden = !!b.dataset.value && c.dataset.category !== b.dataset.value
+            if (!c.hidden) n++
+          })
+          document.getElementById('amount')!.textContent = String(n)
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            import('gsap').then(({ gsap }) =>
+              gsap.fromTo(
+                '.deck .card:not([hidden])',
+                { opacity: 0.5, y: 8 },
+                { opacity: 1, y: 0, duration: 0.28, clearProps: 'transform,opacity' },
+              ),
+            )
+          }
+        }),
+    )
+    function active() {
+      document.querySelectorAll('#menu a').forEach((a, i) => {
+        if (i === (location.hash === '#parcours' ? 1 : 0)) a.setAttribute('aria-current', 'page')
+        else a.removeAttribute('aria-current')
+      })
+    }
+    window.addEventListener('hashchange', active)
+    active()
+  </script>
+</Layout>

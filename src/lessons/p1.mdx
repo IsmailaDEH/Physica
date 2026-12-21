@@ -1,0 +1,21 @@
+---
+title: "MadGraph, Pythia, Geant4 et ROOT"
+module: "Particules et champs"
+minutes: 13
+lang: "text"
+goal: "Identifier ce que représente chaque événement simulé."
+why: "Une section efficace théorique et un comptage reconstruit sont reliés par plusieurs étapes probabilistes."
+steps: ["Inspectez le processus et la charge totale de part et d’autre.", "Fixez explicitement faisceaux et énergie avant toute génération numérique."]
+action: "Pour 2 pb et 100 pb⁻¹, tracez le comptage attendu en fonction d’une efficacité de 0 à 1."
+error: "Des événements pondérés demandent une somme de poids et une variance adaptée. Le nombre de lignes ne suffit pas."
+exercise: "Quel nombre attendu à 75 % d’efficacité ?"
+solution: "100 × 2 × 0,75 donne 150 événements en moyenne."
+correct: "La luminosité intégrée multiplie la section efficace."
+wrong: "Geant4 réalise l’ajustement statistique final."
+code: "Dans la console MadGraph5 :\nimport model sm\ngenerate e+ e- > mu+ mu-\noutput paire_mu"
+url: "https://madgraph.physics.illinois.edu/ https://pythia.org/ https://geant4.web.cern.ch/ https://root.cern/"
+recap: "De la collision au comptage, distinguez processus dur, hadronisation, transport et reconstruction. Vérifiez les unités de luminosité et les poids statistiques."
+run: false
+---
+
+MadGraph produit le processus dur. Pythia ajoute douche partonique et hadronisation. Geant4 suit la traversée de matière. ROOT agrège les observables reconstruites. Pour une luminosité intégrée L et une efficacité ε, $N=L\sigma\varepsilon$ dans un modèle simple.

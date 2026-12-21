@@ -1,0 +1,21 @@
+---
+title: "Stash, tags et sauvegarde"
+module: "Récupération"
+minutes: 13
+lang: "bash"
+goal: "Mettre une expérience en attente et étiqueter une version de rapport."
+why: "Une demande de correction urgente peut arriver en plein ajustement."
+steps: ["Sur une copie modifiée, vérifiez qu’une nouvelle entrée existe.", "Étiquetez HEAD avant de réappliquer les changements."]
+action: "Inspectez git show rapport-v1 puis contrôlez git stash list après apply."
+error: "apply laisse une entrée. Ne la supprimez avec git stash drop qu’après contrôle."
+exercise: "Comment envoyer uniquement l’étiquette vers origin ?"
+solution: "git push origin rapport-v1 publie la référence nommée."
+correct: "Un tag peut repérer la version d’une figure."
+wrong: "Un tag capture les modifications non validées."
+code: "git stash push -u -m \"Fit en cours\"\ngit stash list\ngit tag -a rapport-v1 -m \"Figures validées\"\ngit stash apply\ngit status"
+url: "https://git-scm.com/docs/git-reflog https://git-scm.com/docs/git-reset"
+recap: "Le stash range le travail en cours. Un tag annoté repère un instantané validé. Vérifiez séparément le contenu des deux avant de publier."
+run: false
+---
+
+Le stash range provisoirement les changements suivis. Avec `-u`, il prend aussi les fichiers non suivis hors exclusions. Un tag annoté donne un nom stable au commit de référence.

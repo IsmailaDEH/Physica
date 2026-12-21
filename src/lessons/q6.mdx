@@ -1,0 +1,21 @@
+---
+title: "JupyterLab, Marimo, Quarto, Streamlit et Dash"
+module: "Analyse et diffusion"
+minutes: 14
+lang: "python"
+goal: "Choisir un support interactif pour partager une analyse."
+why: "Un collègue peut vouloir modifier un seuil sans ouvrir le code."
+steps: ["Installez Streamlit et lancez streamlit run app.py en local.", "Au seuil 5, vérifiez le compteur de deux points."]
+action: "Passez à 8 puis à 9. Documentez la convention d’inclusion dans un rapport Quarto."
+error: "Un tableau de bord Python demande généralement un processus serveur. Une exportation HTML statique ne conserve pas tous les callbacks."
+exercise: "Quel support choisir pour une archive PDF sans interaction ?"
+solution: "Un rapport Quarto rendu avec les paramètres, figures et versions convient à une archive."
+correct: "Streamlit peut réexécuter le script après un changement."
+wrong: "Un PDF rend les callbacks Python exécutables."
+code: "import streamlit as st\nseuil=st.slider(\"Seuil\",0,10,5)\nvaleurs=[2,4,6,8]\nst.metric(\"Points retenus\",sum(x>=seuil for x in valeurs))"
+url: "https://imagej.net/ https://scikit-image.org/ https://docs.opencv.org/"
+recap: "Choisissez entre exploration, document reproductible et application interactive. Conservez une version statique avec paramètres et dépendances pour l’archivage."
+run: false
+---
+
+JupyterLab offre un environnement de notebooks. Marimo suit les dépendances des cellules. Quarto transforme un document en rapport. Streamlit réexécute le script lors des interactions, tandis que Dash relie les changements à des callbacks explicites.

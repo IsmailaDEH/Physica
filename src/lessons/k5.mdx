@@ -1,0 +1,21 @@
+---
+title: "IA responsable et tests de révision"
+module: "Automatiser et contrôler"
+minutes: 15
+lang: "python"
+goal: "Auditer une fonction proposée par un assistant."
+why: "Un code syntaxiquement correct peut utiliser une convention de Fourier ou d’incertitude erronée."
+steps: ["Dérivez la variance empirique de 1 et 3 à la main.", "Vérifiez aussi le cas constant puis demandez une explication sans fournir de données privées."]
+action: "Remplacez ddof=1 par 0 pour simuler une erreur de convention. Contrôlez que le test échoue."
+error: "Deux assistants peuvent reproduire la même erreur. Une réponse confiante ne valide pas une règle physique."
+exercise: "Quel cas limite manque ?"
+solution: "Pour moins de deux points, le dénominateur de la variance empirique s’annule. Levez explicitement ValueError."
+correct: "Le test utilise une référence calculée indépendamment."
+wrong: "Une réponse sans erreur de syntaxe garantit la méthode."
+code: "import numpy as np\ndef sem(x):\n    return np.std(x,ddof=1)/np.sqrt(len(x))\nassert np.isclose(sem([1,3]),1)\nprint(sem([4,4,4]))"
+url: "https://docs.docker.com/get-started/ https://docs.github.com/fr/actions"
+recap: "Établissez une référence indépendante, utilisez des données synthétiques autorisées et vérifiez conventions, limites et sources avant de retenir une suggestion."
+run: true
+---
+
+Ne transmettez que des exemples synthétiques autorisés. Exigez hypothèses, dimensions et tests limites. Écrivez un test indépendant avant de lire la solution. Documentez l’assistance selon les règles de votre équipe et vérifiez chaque citation à la source.

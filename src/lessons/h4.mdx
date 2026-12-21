@@ -1,0 +1,21 @@
+---
+title: "Diagonalisation exacte, réseaux de tenseurs et DMRG"
+module: "Systèmes à plusieurs corps"
+minutes: 15
+lang: "python"
+goal: "Quantifier la compression d’un état par une décomposition de Schmidt."
+why: "Pour L spins, le vecteur complet exige $2^L$ amplitudes."
+steps: ["Choisissez la base 00, 01, 10, 11.", "Calculez le poids perdu par une troncature de rang 1 sur cet état de Bell."]
+action: "Remplacez psi par l’état 00 et comparez les poids."
+error: "Une énergie stable ne garantit pas la convergence des corrélations à longue distance. Augmentez le rang et comparez avec la diagonalisation exacte sur une petite chaîne."
+exercise: "Quelle dimension de lien permet de garder cet état de Bell ?"
+solution: "Il y a deux valeurs singulières non nulles. Il faut au moins deux états de lien."
+correct: "Le rang de Schmidt mesure la dimension de lien minimale à cette coupure."
+wrong: "Tout état de Bell se factorise en deux vecteurs."
+code: "import numpy as np\npsi=np.array([1,0,0,1])/np.sqrt(2)\ns=np.linalg.svd(psi.reshape(2,2),compute_uv=False)\nprint(s**2, sum(s[1:]**2))"
+url: "https://tensornetwork.org/mps/ https://qutip.readthedocs.io/"
+recap: "Le spectre de Schmidt révèle le coût d’une coupure. Augmentez la dimension de lien et surveillez le poids perdu ainsi que les observables d’intérêt."
+run: true
+---
+
+Coupez une chaîne en deux et reformez les amplitudes en matrice. Une SVD donne les poids de Schmidt après élévation au carré. Un état en produit matriciel (MPS) limite le rang de chaque coupure. DMRG optimise localement les tenseurs lors de balayages successifs.

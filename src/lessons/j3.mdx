@@ -1,0 +1,21 @@
+---
+title: "Beamer et TikZ pour la soutenance"
+module: "Composer en LaTeX"
+minutes: 16
+lang: "latex"
+goal: "Résumer un résultat en une diapositive vectorielle."
+why: "Une figure lisible et un titre qui énonce le résultat orientent la discussion du jury."
+steps: ["Compilez avec pdfLaTeX.", "Présentez le schéma qualitatif en précisant que la droite ne représente pas des mesures."]
+action: "Remplacez la pente et écrivez la susceptibilité correspondante dans le titre en unités réduites."
+error: "Une figure expérimentale exige unités, légende et incertitudes. Évitez les transparents illisibles au fond de la salle."
+exercise: "Quelle pente lit-on sur cette construction en unités du repère ?"
+solution: "Deux unités verticales pour quatre horizontales donnent 0,5."
+correct: "TikZ conserve des traits vectoriels dans le PDF."
+wrong: "Beamer impose de convertir les schémas en PNG."
+code: "\\documentclass{beamer}\n\\usepackage{tikz}\n\\begin{document}\n\\begin{frame}{La réponse croît avec le champ}\n\\begin{tikzpicture}\n\\draw[->] (0,0)--(5,0) node[right] {$B$};\n\\draw[->] (0,0)--(0,3) node[above] {$M$};\n\\draw[blue,thick] (0,0)--(4,2);\n\\end{tikzpicture}\n\\end{frame}\n\\end{document}"
+url: "https://www.overleaf.com/learn https://ctan.org/"
+recap: "Une diapositive porte une conclusion explicite. Utilisez TikZ pour les schémas, annotez les axes et indiquez si les données sont qualitatives ou mesurées."
+run: false
+---
+
+Beamer organise les vues en frames. TikZ dessine dans un repère local avec des nœuds et chemins. Annoncez la question, montrez la preuve et concluez avec la limite de validité.

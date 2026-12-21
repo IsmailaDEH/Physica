@@ -1,0 +1,21 @@
+---
+title: "Fichiers et permissions"
+module: "Premiers pas"
+minutes: 14
+lang: "bash"
+goal: "Copier, renommer et réserver l’écriture à l’auteur."
+why: "Le fichier brut doit rester intact lors de la soustraction du bruit de fond."
+steps: ["Dans un nouveau dossier, écrivez deux entiers puis copiez le fichier.", "Décomposez 640 en rw-, r-- et ---. Vérifiez les neuf caractères de net.txt."]
+action: "Ajoutez 16 avec echo 16 >> net.txt. Affichez les différences avec diff brut.txt net.txt."
+error: "Une redirection simple > tronque une cible existante. Vérifiez le nom avant de valider."
+exercise: "Comment limiter la lecture du fichier net à vous seul tout en gardant l’écriture ?"
+solution: "chmod 600 net.txt donne 4 + 2 au propriétaire et zéro aux deux autres classes."
+correct: "Le mode 640 permet au groupe de lire."
+wrong: "Le mode 640 autorise tout le monde à écrire."
+code: "mkdir essai && cd essai\nprintf '12\\n14\\n' > brut.txt\ncp -i brut.txt copie.txt\nmv copie.txt net.txt\nchmod 640 net.txt\nls -l"
+url: "https://ubuntu.com/tutorials/command-line-for-beginners https://support.apple.com/guide/terminal/welcome/mac"
+recap: "cp duplique, mv déplace, chmod règle les droits. Contrôlez avec ls -l et gardez une copie séparée des mesures d’origine."
+run: false
+---
+
+`cp` duplique les octets et `mv` change le nom ou la position. Dans `ls -l`, les trois triplets de droits concernent propriétaire, groupe et autres. Lecture vaut 4, écriture 2, exécution 1. Pour un répertoire, exécuter autorise la traversée.

@@ -1,0 +1,21 @@
+---
+title: "Actions, Pages et portfolio"
+module: "Publier son travail"
+minutes: 15
+lang: "yaml"
+goal: "Publier une page de résultats vérifiée."
+why: "Une page statique rend accessibles un CV et quelques figures reproductibles sans serveur dédié."
+steps: ["Enregistrez ce fichier dans .github/workflows/test.yml. Poussez les sources autorisées et consultez Actions.", "Dans Settings → Pages, sélectionnez Deploy from a branch, main et /docs."]
+action: "Ajoutez une seconde page projet et vérifiez son lien relatif depuis le portfolio."
+error: "Ce test contrôle la présence du fichier. Le déploiement depuis une branche reste indépendant de son succès."
+exercise: "Comment empêcher une publication si les tests échouent ?"
+solution: "Choisissez GitHub Actions comme source Pages et faites dépendre le job de déploiement du job de test avec needs."
+correct: "Pages sert des fichiers statiques."
+wrong: "Pages exécute directement un serveur Python."
+code: "name: Vérifier\non: [push]\njobs:\n  page:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: test -s docs/index.html"
+url: "https://docs.github.com/fr/repositories https://git-lfs.com/"
+recap: "Actions vérifie la construction. Pages distribue les fichiers statiques. Testez les chemins relatifs sous le nom réel du dépôt."
+run: false
+---
+
+Dans un dépôt de démonstration public, créez `docs/index.html` avec le titre, une figure légendée et un lien vers les sources. GitHub Actions exécute les étapes YAML dans un environnement temporaire. Pages peut publier directement le répertoire docs.

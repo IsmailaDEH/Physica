@@ -1,0 +1,21 @@
+---
+title: "OpenMP et MPI"
+module: "Accélération"
+minutes: 14
+lang: "c"
+goal: "Distinguer mémoire partagée et processus distribués."
+why: "Une somme globale doit inclure exactement une contribution de chaque élément."
+steps: ["Compilez avec gcc -fopenmp somme.c -o somme.", "Comparez OMP_NUM_THREADS=1 ./somme et OMP_NUM_THREADS=4 ./somme."]
+action: "Écrivez le découpage MPI sur papier pour quatre rangs de 250 entiers. Vérifiez les bornes incluses."
+error: "Un accumulateur partagé sans synchronisation crée une course aux données."
+exercise: "Quel total attendre ?"
+solution: "1000 × 1001 / 2 = 500 500. Un rang ne doit pas compter la borne de son voisin."
+correct: "Une réduction combine des résultats locaux."
+wrong: "Un processus MPI voit automatiquement les variables des autres."
+code: "#include <stdio.h>\nint main(void){\n  long s=0;\n  #pragma omp parallel for reduction(+:s)\n  for(int i=1;i<=1000;i++) s+=i;\n  printf(\"%ld\\n\",s);\n}"
+url: "https://docs.jax.dev/ https://docs.cupy.dev/ https://cython.readthedocs.io/"
+recap: "OpenMP partage la mémoire entre threads. MPI distribue les données entre rangs. Vérifiez les bornes de chaque partition et la réduction finale."
+run: false
+---
+
+OpenMP répartit les itérations sur des threads. La clause reduction accumule des sommes privées puis les combine. MPI emploie des processus avec espaces mémoire séparés. Découpez les données par rang et combinez les sommes locales avec MPI_Reduce et MPI_SUM.

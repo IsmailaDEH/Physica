@@ -1,0 +1,21 @@
+---
+title: "Arduino, Raspberry Pi et oscilloscope"
+module: "Acquisition"
+minutes: 14
+lang: "text"
+goal: "Dimensionner la cadence d’une chaîne de mesure."
+why: "Une acquisition lente peut créer une fausse fréquence de battement."
+steps: ["Calculez les fréquences de Nyquist des deux acquisitions.", "Prévoyez le pic replié à 100 Hz dans A et le pic correct dans B."]
+action: "Simulez les deux cadences dans l’exemple de Fourier du parcours Python. Comparez les grilles fréquentielles."
+error: "Une entrée GPIO numérique ne constitue pas un convertisseur analogique. Consultez les spécifications de tension et d’isolation avant tout câblage."
+exercise: "Quelle résolution en fréquence donne cette durée ?"
+solution: "Le pas vaut 1/0,1 s = 10 Hz dans les deux cas."
+correct: "La cadence détermine la limite de Nyquist."
+wrong: "Un échantillonnage à 1 kHz suffit pour 900 Hz sans filtrage."
+code: "Sinusoïde : 900 Hz\nAcquisition A : 1 000 Hz\nAcquisition B : 10 000 Hz\nDurée : 100 ms"
+url: "https://www.originlab.com/ https://www.qtiplot.com/ https://www.wavemetrics.com/ https://gnuplot.info/"
+recap: "Choisissez une cadence adaptée à la bande du signal et une durée adaptée à la résolution. Un filtrage analogique adapté limite le repliement."
+run: false
+---
+
+Un microcontrôleur Arduino peut cadencer un convertisseur. Un Raspberry Pi peut enregistrer le flux et les métadonnées. L’oscilloscope montre le signal temporel tandis qu’un analyseur de spectre révèle les harmoniques. Testez le raisonnement sur un signal synthétique.

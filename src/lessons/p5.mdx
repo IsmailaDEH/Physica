@@ -1,0 +1,21 @@
+---
+title: "Zemax, Lumerical, Meep et MPB"
+module: "Optique et milieux continus"
+minutes: 14
+lang: "text"
+goal: "Choisir entre rayons, évolution des champs et modes propres."
+why: "Une lentille macroscopique et un cristal photonique n’opèrent pas à la même échelle."
+steps: ["Calculez le pas spatial et le nombre de points dans une région d’indice 3.", "Doublez la résolution et suivez le déplacement du pic de transmission."]
+action: "Esquissez la première zone de Brillouin à une dimension et placez les bords ±π/a."
+error: "Un creux de transmission pour une incidence ne démontre pas une bande interdite complète."
+exercise: "Quel pas spatial pour 32 pixels par période ?"
+solution: "450/32 = 14,0625 nm. La longueur d’onde interne de 500 nm couvre environ 36 points."
+correct: "MPB traite un problème aux valeurs propres."
+wrong: "Le tracé de rayons résout systématiquement la diffraction."
+code: "Période a = 450 nm\nLongueur d’onde = 1 500 nm\nFréquence réduite = 0,3\nRésolution initiale = 32 pixels par période"
+url: "https://meep.readthedocs.io/ https://mpb.readthedocs.io/ https://www.ansys.com/products/optics"
+recap: "Le rapport des échelles guide le choix entre rayons et champs. Séparez étude à fréquence donnée, évolution temporelle et recherche de modes propres périodiques."
+run: false
+---
+
+Zemax OpticStudio trace des rayons pour l’imagerie. Meep et Lumerical FDTD discrétisent les champs dans le temps. MPB cherche les modes propres de structures périodiques à vecteur de Bloch fixé. Les fréquences réduites sont souvent données en $a/\lambda$.

@@ -1,0 +1,21 @@
+---
+title: "Fonctions, tableaux et unités"
+module: "Calcul vectoriel"
+minutes: 13
+lang: "python"
+goal: "Convertir plusieurs longueurs d’onde en énergies."
+why: "Un spectromètre donne des nanomètres tandis que le modèle prédit des eV."
+steps: ["Stockez trois longueurs d’onde positives.", "Divisez la constante en eV·nm par le tableau et lisez les énergies en eV."]
+action: "Dans le laboratoire, remplacez x par np.linspace(400,800,5). Comparez les valeurs extrêmes."
+error: "Une liste Python ne prend pas en charge cette division. Zéro donne une divergence."
+exercise: "Comment extraire les énergies au-dessus de 2 eV ?"
+solution: "Posez E = energie(x) puis print(E[E > 2]). Sur le tableau initial, les deux premières passent le seuil."
+correct: "Le produit Eλ est constant dans ce modèle."
+wrong: "Doubler λ double E."
+code: "import numpy as np\ndef energie(nm):\n    return 1239.84 / nm\nx = np.array([400., 600., 800.])\nprint(energie(x))"
+url: "https://numpy.org/doc/stable/ https://docs.python.org/fr/3/tutorial/"
+recap: "Un tableau de longueurs d’onde positives donne un tableau d’énergies de même forme. Avec λ en nm, utilisez hc ≈ 1 239,84 eV·nm."
+run: true
+---
+
+`def` définit une fonction. Sa valeur de retour peut être un tableau NumPy. Le calcul $E=hc/\lambda$ agit élément par élément si les unités de $hc$ sont cohérentes. Le premier indice vaut zéro.

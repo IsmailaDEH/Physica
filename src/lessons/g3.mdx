@@ -1,0 +1,21 @@
+---
+title: "Ising 2D pas à pas"
+module: "Modèle d’Ising"
+minutes: 14
+lang: "python"
+goal: "Déduire le coût énergétique du retournement d’un spin."
+why: "La compétition entre alignement local et agitation thermique produit une transition collective."
+steps: ["Placez tous les spins à +1 avec J=1.", "Repérez les quatre voisins périodiques du coin et obtenez ΔE=8."]
+action: "Sur le simulateur Ising, démarrez à T=1 puis passez à T=4. Observez les domaines et la chute de la valeur absolue de l’aimantation."
+error: "Parcourir toutes les liaisons depuis chaque site double l’énergie totale si on oublie le facteur 1/2."
+exercise: "Quel est le coût avec deux voisins positifs et deux négatifs ?"
+solution: "La somme locale est nulle. Le retournement est accepté avec probabilité un."
+correct: "La variation d’énergie peut se calculer localement."
+wrong: "Tout retournement coûte 8 J."
+code: "import numpy as np\ns=np.ones((8,8),int)\ni=j=0\nvoisins=s[-1,0]+s[1,0]+s[0,-1]+s[0,1]\ndE=2*s[i,j]*voisins\nprint(dE,np.exp(-dE/2))"
+url: "https://alps.comp-phys.org/"
+recap: "Pour un spin choisi au hasard, additionnez ses quatre voisins puis calculez ΔE. Toutes les diminutions sont acceptées. Pour ΔE positif, comparez un uniforme à exp(−ΔE/T)."
+run: true
+---
+
+Pour $E=-J\sum_{\langle i,j\rangle}s_i s_j$, seules quatre liaisons changent. Chacune passe de $-Js_i s_j$ à $+Js_i s_j$. Ainsi $\Delta E=2Js_i\sum_j s_j$. À champ nul, retournez toujours si le coût est négatif et sinon avec probabilité $\exp(-\Delta E/T)$ pour $k_B=1$.

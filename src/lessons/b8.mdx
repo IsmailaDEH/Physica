@@ -1,0 +1,21 @@
+---
+title: "Issues, Projects et pull requests"
+module: "GitHub en équipe"
+minutes: 15
+lang: "bash"
+goal: "Proposer une correction examinable en équipe."
+why: "Une divergence d’unités doit être documentée depuis son signalement jusqu’au test de régression."
+steps: ["Reliez l’issue à la colonne En cours.", "Ouvrez Compare & pull request, choisissez la base puis décrivez le test et indiquez Closes #12 pour l’issue 12 du même dépôt."]
+action: "Examinez Files changed et demandez une relecture. Après fusion sur la branche par défaut, vérifiez le statut de l’issue."
+error: "Une PR vers le mauvais fork peut ne jamais atteindre l’équipe."
+exercise: "Comment mettre à jour une PR après une remarque ?"
+solution: "Créez un commit sur sa branche source et poussez avec git push. La PR reflète la nouvelle pointe."
+correct: "Une PR peut recevoir plusieurs commits."
+wrong: "Une PR doit être recréée après chaque correction."
+code: "git switch -c fix/unites\n# corriger le calcul et le test\ngit add modele.py test_modele.py\ngit commit -m \"Convertit les ms en s avant intégration\"\ngit push -u origin fix/unites"
+url: "https://docs.github.com/fr/authentication https://docs.github.com/fr/pull-requests"
+recap: "Reliez l’issue à une branche et à une PR courte. Indiquez la motivation, les tests effectués, les différences de résultats et la branche cible."
+run: false
+---
+
+Dans Issues, ouvrez une anomalie avec paramètres, résultat attendu et observation. Ajoutez-la à un tableau Projects. Une pull request propose le diff de votre branche vers la branche cible et conserve les commentaires de relecture.

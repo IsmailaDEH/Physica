@@ -1,0 +1,21 @@
+---
+title: "Astropy, Healpy, CAMB et CLASS"
+module: "Cosmologie et inférence"
+minutes: 14
+lang: "python"
+goal: "Comparer une distance cosmologique et une discrétisation du ciel."
+why: "Un spectre angulaire théorique doit être comparé à une carte de résolution connue."
+steps: ["Sur une installation locale, obtenez la distance comobile à z=1 en Mpc.", "Vérifiez les 49 152 pixels du ciel complet."]
+action: "Doublez nside puis calculez la surface moyenne 4π/Npix en stéradians."
+error: "Confondre Cℓ et Dℓ introduit un facteur ℓ(ℓ+1)/(2π) dans le spectre de température."
+exercise: "Quel est le facteur de croissance du nombre de pixels ?"
+solution: "La dépendance quadratique donne un facteur quatre."
+correct: "Les pixels HEALPix ont même aire."
+wrong: "La distance physique est toujours égale à la distance comobile."
+code: "from astropy.cosmology import Planck18\nimport healpy as hp\nprint(Planck18.comoving_distance(1))\nprint(hp.nside2npix(64))"
+url: "https://docs.astropy.org/ https://healpy.readthedocs.io/ https://camb.readthedocs.io/ https://class-code.net/"
+recap: "Notez modèle cosmologique, nature des distances, résolution angulaire et convention des spectres. Vérifiez ces choix avant de comparer deux codes."
+run: false
+---
+
+Astropy porte les unités et les modèles de fond. Healpy manipule des cartes HEALPix à $12N_\mathrm{side}^2$ pixels. CAMB et CLASS calculent des spectres cosmologiques. Pour les confronter, alignez les paramètres, unités, normalisations et traitements de lentillage.

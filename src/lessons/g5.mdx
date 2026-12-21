@@ -1,0 +1,21 @@
+---
+title: "Bootstrap et jackknife par blocs"
+module: "Incertitudes et extensions"
+minutes: 16
+lang: "python"
+goal: "Propager l’incertitude d’une statistique non linéaire."
+why: "Une susceptibilité dépend de plusieurs moments estimés sur les mêmes mesures."
+steps: ["Traitez les 40 valeurs comme des moyennes de blocs indépendants.", "Recalculez la statistique à chaque tirage ou suppression."]
+action: "Remplacez le carré par la moyenne seule. Comparez les deux erreurs à l’écart-type empirique divisé par √40."
+error: "Près d’une dérivée nulle, la linéarisation du jackknife peut être médiocre."
+exercise: "Pourquoi tirer les paires de moments ensemble ?"
+solution: "La covariance intervient dans la variance finale. Des tirages séparés la détruiraient."
+correct: "Une réplique jackknife omet un bloc."
+wrong: "Le bootstrap sélectionne toujours chaque bloc une fois."
+code: "import numpy as np\nr=np.random.default_rng(2)\nb=r.normal(size=40)\nboot=[r.choice(b,40).mean()**2 for _ in range(500)]\njack=np.array([np.delete(b,i).mean()**2 for i in range(40)])\nprint(np.std(boot),np.sqrt(39*np.var(jack)))"
+url: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html https://alps.comp-phys.org/"
+recap: "Estimez le temps de corrélation avant de choisir vos blocs. Rééchantillonnez les blocs complets et recalculez la statistique à chaque réplique."
+run: true
+---
+
+Découpez une chaîne équilibrée en blocs bien plus longs que son temps de corrélation. Le bootstrap tire des blocs avec remise. Le jackknife retire un bloc à la fois et multiplie la somme des écarts quadratiques à la moyenne des répliques par $(B-1)/B$.

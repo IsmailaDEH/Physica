@@ -1,0 +1,21 @@
+---
+title: "Sous-graphes et diagramme de phase"
+module: "Construire une figure"
+minutes: 16
+lang: "python"
+goal: "Associer une carte de couleurs à une coupe quantitative."
+why: "Une carte montre où l’ordre disparaît, une coupe précise la transition."
+steps: ["Construisez le tableau de forme 101 × 201 par diffusion des dimensions.", "Lisez la frontière sur la carte puis le zéro de la coupe à g=0,5."]
+action: "Passez à m[0] et repérez le seuil à T=1."
+error: "Un axe inversé échange facilement le sens physique des lignes et colonnes."
+exercise: "À quelle température disparaît l’ordre pour g=0,8 ?"
+solution: "Le radicand change de signe à T=1,8. Vérifiez m[80]."
+correct: "La couleur représente l’amplitude."
+wrong: "La frontière est indépendante de g."
+code: "import numpy as np, matplotlib.pyplot as plt\nT,g=np.linspace(0,2,201),np.linspace(0,1,101)\nm=np.sqrt(np.maximum(1+g[:,None]-T,0))\nf,(a,b)=plt.subplots(2,1,sharex=True)\nim=a.pcolormesh(T,g,m,cmap=\"viridis\")\nf.colorbar(im,ax=[a,b],label=\"Ordre\")\na.set_ylabel(\"g\")\nb.plot(T,m[50]); b.set(xlabel=\"T\",ylabel=\"m\")"
+url: "https://matplotlib.org/stable/users/explain/ https://matplotlib.org/stable/gallery/"
+recap: "Vérifiez forme et orientation du tableau. Une carte et une coupe partageant l’abscisse permettent de contrôler le seuil critique."
+run: true
+---
+
+Dans un modèle de Landau réduit, minimiser $F=(T-1)m^2/2+m^4/4$ à champ nul donne une amplitude $\sqrt{\max(1-T,0)}$. Déplaçons la température critique avec un paramètre g. Une palette séquentielle comme viridis encode les valeurs positives.

@@ -1,0 +1,21 @@
+---
+title: "Algorithmes d’amas et Monte-Carlo quantique"
+module: "Incertitudes et extensions"
+minutes: 14
+lang: "python"
+goal: "Comparer une mise à jour collective à une extension quantique."
+why: "Le ralentissement critique motive des changements de configuration à grande échelle."
+steps: ["Évaluez les probabilités de liaison pour J=1.", "Comparez la croissance d’un amas à froid et à chaud."]
+action: "Dessinez quatre sites alignés et tirez trois nombres uniformes pour décider de chaque liaison à T=1."
+error: "Un amas n’a pas un coût fixe. Comparez les autocorrélations à temps de calcul égal."
+exercise: "Que vaut la probabilité de liaison à température infinie ?"
+solution: "L’exponentielle tend vers un. La probabilité tend donc vers zéro."
+correct: "Wolff peut retourner plusieurs spins à la fois."
+wrong: "Tout modèle quantique possède des poids positifs."
+code: "import numpy as np\nT=np.array([1.,2.269,4.])\nprint(1-np.exp(-2/T))"
+url: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html https://alps.comp-phys.org/"
+recap: "Wolff modifie collectivement les spins alignés. Dans les formulations quantiques, identifiez les configurations, les poids et leur signe avant d’appliquer un tirage classique."
+run: true
+---
+
+Pour Ising ferromagnétique sans champ, Wolff choisit un spin aléatoire, ajoute récursivement chaque voisin aligné avec probabilité $1-e^{-2J/T}$ puis retourne l’amas. En Monte-Carlo quantique, la trace de $e^{-\beta H}$ peut être découpée en tranches de temps imaginaire. Des poids négatifs empêchent une interprétation probabiliste directe.

@@ -1,0 +1,21 @@
+---
+title: "Lindblad et systèmes ouverts"
+module: "Systèmes à plusieurs corps"
+minutes: 14
+lang: "python"
+goal: "Contrôler la trace pendant une relaxation."
+why: "Un qubit couplé à un bain perd de l’énergie tout en gardant une probabilité totale unité."
+steps: ["Identifiez la transition de 1 vers 0.", "Comparez la population excitée à exp(−1) au premier ordre en pas."]
+action: "Testez un pas supérieur à un sur une seule itération et recherchez une population négative."
+error: "Euler explicite ne préserve pas nécessairement la positivité. Pour L complexe, utilisez le transposé conjugué."
+exercise: "Quelle population initiale reste stable sous ce saut ?"
+solution: "L’état 0 est annulé par L. Une population entièrement dans 0 est stationnaire."
+correct: "La trace du dissipateur est nulle."
+wrong: "La relaxation doit réduire la trace."
+code: "import numpy as np\nL=np.array([[0.,1.],[0.,0.]])\nr=np.diag([0.,1.]); A=L.T@L\nfor _ in range(100):\n    r+=.01*(L@r@L.T-(A@r+r@A)/2)\nprint(r,np.trace(r))"
+url: "https://tensornetwork.org/mps/ https://qutip.readthedocs.io/"
+recap: "Les termes de gain et de perte du dissipateur préservent ensemble la trace. Vérifiez aussi l’hermiticité et la positivité de la matrice densité."
+run: true
+---
+
+Avec un opérateur de saut L, le dissipateur vaut $L\rho L^\dagger-\{L^\dagger L,\rho\}/2$. Le premier terme transfère la population et les deux autres garantissent la conservation de la trace. Prenons H nul.

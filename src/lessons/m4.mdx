@@ -1,0 +1,21 @@
+---
+title: "Fortran moderne et aperçu de Rust"
+module: "Langages de calcul"
+minutes: 15
+lang: "fortran-free-form"
+goal: "Exprimer un calcul de norme en double précision."
+why: "Un vecteur contigu favorise les parcours séquentiels du processeur."
+steps: ["Compilez norme.f90 avec gfortran -Wall -fcheck=all norme.f90.", "Comparez la sortie à 5."]
+action: "Dans une fonction main Rust, comparez avec let v=[3.0_f64,4.0]; println!(\"{}\",v.iter().map(|x| x*x).sum::<f64>().sqrt()); puis compilez avec rustc."
+error: "Le premier indice Fortran varie le plus vite dans une matrice contiguë. Parcourez-le dans la boucle interne."
+exercise: "Comment calculer le carré de la norme sans racine ?"
+solution: "sum(v*v) donne 25. Pour un vecteur réel, dot_product(v,v) donne le même résultat."
+correct: "real64 précise la représentation demandée."
+wrong: "implicit none déclare automatiquement les variables."
+code: "program norme\n use iso_fortran_env, only: real64\n implicit none\n real(real64) :: v(2)\n v=[3.0_real64,4.0_real64]\n print *, sqrt(sum(v*v))\nend program"
+url: "https://docs.sciml.ai/ https://plutojl.org/"
+recap: "Déclarez explicitement la précision, vérifiez les bornes et adaptez l’ordre des boucles au rangement des éléments en mémoire."
+run: false
+---
+
+Fortran moderne distingue les précisions via iso_fortran_env. `implicit none` impose les déclarations. En Rust, le type f64 et un itérateur empruntant les éléments offrent une autre formulation avec contrôle des durées de vie.

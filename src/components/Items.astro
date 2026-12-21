@@ -1,0 +1,42 @@
+---
+import type { Track } from '../catalog'
+import Bookmark from './Bookmark.astro'
+import Arrow from 'lucide-astro/ChevronRight'
+import Check from 'lucide-astro/Check'
+interface Props {
+  t: Track
+  saved?: boolean
+  compact?: boolean
+  current?: string
+}
+const { t, saved, compact, current } = Astro.props
+---
+
+<div class:list={['items', { compact }]}>
+  {t.items.map((l, i) => (
+    <>
+      {!saved && (!i || t.items[i - 1].module !== l.module) && (
+        <div class="mono module">{l.module}</div>
+      )}
+      <div class="line" data-lesson={l.id} hidden={saved} data-saved={saved ? l.id : undefined}>
+        <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>
+          <span class="num">
+            <Check size={16} />
+            <span>{String(i + 1).padStart(2, '0')}</span>
+          </span>
+          <div class="grow">
+            {l.title}
+            {!compact && (
+              <small>
+                {saved ? t.name + ' · ' : ''}
+                {l.minutes} min
+              </small>
+            )}
+          </div>
+          {!compact && <Arrow size={18} />}
+        </a>
+        {!compact && <Bookmark name={l.title} id={l.id} />}
+      </div>
+    </>
+  ))}
+</div>

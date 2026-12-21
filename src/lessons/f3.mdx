@@ -1,0 +1,21 @@
+---
+title: "DSolve, NDSolve et Manipulate"
+module: "Modèles interactifs"
+minutes: 13
+lang: "wolfram"
+goal: "Comparer trajectoire exacte et interpolation numérique."
+why: "L’oscillateur harmonique fournit une référence de phase."
+steps: ["Résolvez avec les mêmes conditions initiales.", "Tracez l’écart puis doublez la fréquence au curseur."]
+action: "Resserrez AccuracyGoal et PrecisionGoal dans NDSolve. Comparez l’ordre de grandeur des écarts."
+error: "L’extrapolation de la fonction interpolée hors domaine peut être trompeuse."
+exercise: "Quelle condition initiale donnerait un sinus ?"
+solution: "Fixez y[0]==0 et y'[0]==1."
+correct: "La solution exacte initiale vaut Cos[t]."
+wrong: "Le curseur modifie les règles a et b déjà définies."
+code: "eq={y''[t]+y[t]==0,y[0]==1,y'[0]==0};\na=First@DSolve[eq,y[t],t];\nb=First@NDSolve[eq,y,{t,0,10}];\nPlot[Evaluate[(y[t]/.a)-(y[t]/.b)],{t,0,10}]\nManipulate[Plot[Cos[w t],{t,0,10}],{w,1,3}]"
+url: "https://reference.wolfram.com/language/ref/NDSolve.html https://reference.wolfram.com/language/ref/Manipulate.html"
+recap: "DSolve donne une expression et NDSolve une interpolation. Comparez les solutions sur le domaine commun avant d’explorer les paramètres avec Manipulate."
+run: false
+---
+
+DSolve renvoie des règles symboliques. NDSolve construit des fonctions interpolées limitées à l’intervalle demandé. Le curseur de Manipulate réévalue l’expression lorsque le paramètre varie.

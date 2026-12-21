@@ -1,0 +1,21 @@
+---
+title: "Animation d’une onde"
+module: "Diffusion"
+minutes: 16
+lang: "python"
+goal: "Mettre à jour un artiste au fil du temps."
+why: "Une onde progressive permet de vérifier visuellement le signe de la vitesse de phase."
+steps: ["Sur le poste local avec Pillow, créez un seul artiste.", "Ouvrez le GIF et suivez le premier maximum vers la droite."]
+action: "Changez le signe devant i et comparez la propagation."
+error: "Conservez une référence à ani pendant toute l’animation."
+exercise: "Comment faire durer 60 images six secondes ?"
+solution: "Choisissez interval=100 en ms et enregistrez avec fps=10 via le nom du writer."
+correct: "La ligne est réutilisée à chaque image."
+wrong: "Chaque image nécessite une nouvelle figure."
+code: "import matplotlib.pyplot as plt, numpy as np\nfrom matplotlib.animation import FuncAnimation\nx=np.linspace(0,10,200)\nf,a=plt.subplots()\nline,=a.plot(x,np.cos(x))\ndef frame(i):\n    line.set_ydata(np.cos(x-i*.1))\n    return line,\nani=FuncAnimation(f,frame,frames=60,interval=50)\nani.save(\"onde.gif\",writer=\"pillow\")"
+url: "https://matplotlib.org/stable/api/animation_api.html https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html"
+recap: "Construisez une fois les axes et les artistes, modifiez les données à chaque image puis fixez explicitement la cadence de l’export."
+run: false
+---
+
+Conservez une ligne et modifiez ses ordonnées. `FuncAnimation` appelle la fonction de mise à jour pour chaque image. À phase fixée dans $\cos(x-t)$, x augmente avec t.

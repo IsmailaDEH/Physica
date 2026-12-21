@@ -1,0 +1,21 @@
+---
+title: "Schrödinger et Crank-Nicolson"
+module: "Dynamique numérique"
+minutes: 14
+lang: "python"
+goal: "Propager une fonction d’onde avec conservation de la norme."
+why: "Une dérive de probabilité peut être purement numérique."
+steps: ["Fixez h à 0,1 et résolvez le système linéaire à chaque pas.", "Comparez la probabilité de retour à cos²(10)."]
+action: "Réduisez h de moitié à durée constante et comparez l’erreur de phase."
+error: "Une norme conservée ne suffit pas à valider les fréquences."
+exercise: "Comment accélérer la propagation pour une grande matrice fixe ?"
+solution: "Factorisez une fois A sous forme creuse puis réutilisez les facteurs pour chaque second membre."
+correct: "Le schéma est d’ordre deux en temps."
+wrong: "La conservation de norme supprime l’erreur de phase."
+code: "import numpy as np\nH=np.array([[0,1],[1,0]])\nA=np.eye(2)+.05j*H\nu=np.array([1.,0.])\nfor _ in range(100):\n    u=np.linalg.solve(A,A.conj().T@u)\nprint(np.linalg.norm(u),abs(u[0])**2)"
+url: "https://docs.scipy.org/doc/scipy/reference/integrate.html https://numpy.org/doc/stable/"
+recap: "Résolvez un système linéaire à chaque pas et réutilisez sa factorisation si H est fixe. Contrôlez séparément la norme et la phase."
+run: true
+---
+
+Pour $i\dot\psi=H\psi$ et un Hamiltonien hermitien constant, le point milieu donne $(I+i h H/2)\psi_{n+1}=(I-i h H/2)\psi_n$. Les deux facteurs sont adjoints et commutent. Leur quotient est unitaire en arithmétique exacte.

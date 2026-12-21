@@ -1,0 +1,21 @@
+---
+title: "Algèbre linéaire et diagonalisation"
+module: "Calcul vectoriel"
+minutes: 13
+lang: "python"
+goal: "Extraire les niveaux d’un système à deux sites."
+why: "Un couplage réel lève la dégénérescence entre deux orbitales identiques."
+steps: ["Construisez les deux termes de saut symétriques.", "Vérifiez les niveaux −2 et 2 et un résidu proche de zéro."]
+action: "Ajoutez 3*np.eye(2) à H puis relancez. Les vecteurs restent propres et les niveaux deviennent 1 et 5."
+error: "L’opérateur * multiplie terme à terme. @ réalise le produit matriciel."
+exercise: "Comment vérifier l’orthonormalité ?"
+solution: "Utilisez np.allclose(V.conj().T @ V, np.eye(2)). La conjugaison couvre le cas complexe."
+correct: "Les vecteurs propres de eigh sont en colonnes."
+wrong: "Le signe d’un vecteur propre fixe son énergie."
+code: "import numpy as np\nH = np.array([[0., -2], [-2, 0]])\nE, V = np.linalg.eigh(H)\nprint(E, V)\nprint(np.linalg.norm(H@V - V*E))"
+url: "https://numpy.org/doc/stable/ https://docs.python.org/fr/3/tutorial/"
+recap: "Pour H hermitien, utilisez eigh. Contrôlez les résidus et l’orthonormalité avec la transposée conjuguée. Une phase globale ne change aucune probabilité."
+run: true
+---
+
+Pour $H=H^\dagger$, `eigh` donne les valeurs propres réelles croissantes et les vecteurs en colonnes. Vérifiez le résidu $Hv-Ev$ plutôt que le signe des composantes, arbitraire à une phase près.

@@ -1,0 +1,21 @@
+---
+title: "Portes et amplitudes"
+module: "Circuits et mesures"
+minutes: 12
+lang: "python"
+goal: "Simuler une porte de Hadamard puis une mesure."
+why: "Une mesure transforme les amplitudes complexes en fréquences observées."
+steps: ["Vérifiez que les poids somment à un.", "Comparez les deux effectifs à 500."]
+action: "Appliquez H une deuxième fois avant le tirage. Observez le retour à zéro."
+error: "Mesurer entre les deux portes détruit l’interférence recherchée."
+exercise: "Pourquoi le second résultat devient-il déterministe ?"
+solution: "H multipliée par elle-même donne l’identité. Les amplitudes opposées s’annulent."
+correct: "Une amplitude peut être négative."
+wrong: "Une probabilité peut être négative."
+code: "import numpy as np\nH=np.array([[1,1],[1,-1]])/np.sqrt(2)\nv=H@np.array([1,0])\nprint(v,np.random.default_rng(42).multinomial(1000,abs(v)**2))"
+url: "https://quantum.cloud.ibm.com/learning/ https://quantumai.google/cirq"
+recap: "Les portes transforment les amplitudes. La mesure utilise leurs modules carrés. Distinguez état exact, probabilités et fréquences de tirs."
+run: true
+---
+
+La porte H envoie zéro sur une superposition équilibrée. La règle de Born donne $p_i=\vert c_i\vert^2$. Simuler les tirs ajoute des fluctuations statistiques au vecteur exact.

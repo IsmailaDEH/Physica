@@ -1,0 +1,21 @@
+---
+title: "Runge-Kutta d’ordre quatre"
+module: "Dynamique numérique"
+minutes: 13
+lang: "python"
+goal: "Assembler les quatre pentes d’un pas RK4."
+why: "Un intégrateur explicite de référence aide à valider un solveur adaptatif."
+steps: ["Partez de 1 et intégrez jusqu’à t=1.", "Comparez à la valeur analytique e⁻¹."]
+action: "Effectuez 20 pas de 0,05 et calculez le rapport des erreurs."
+error: "Confondre pente et incrément introduit un facteur h supplémentaire."
+exercise: "Combien d’évaluations pour 20 pas classiques ?"
+solution: "Quatre par pas donnent 80 appels à f."
+correct: "L’ordre global attendu est quatre."
+wrong: "Le schéma est inconditionnellement stable."
+code: "from math import exp\nf=lambda y:-y\ny,h=1,.1\nfor _ in range(10):\n    a=f(y); b=f(y+h*a/2)\n    c=f(y+h*b/2); d=f(y+h*c)\n    y+=h*(a+2*b+2*c+d)/6\nprint(y-exp(-1))"
+url: "https://docs.scipy.org/doc/scipy/reference/integrate.html https://numpy.org/doc/stable/"
+recap: "RK4 combine quatre pentes. Diviser le pas par deux réduit idéalement l’erreur globale d’un facteur seize lorsque le calcul a atteint son régime asymptotique."
+run: true
+---
+
+Pour une dynamique autonome, évaluez deux pentes intermédiaires à mi-pas. La quadrature pondérée combine les quatre évaluations avec les poids 1, 2, 2, 1 divisés par 6. Sur un intervalle fixé, l’erreur globale est en $h^4$ sous hypothèses de régularité et stabilité.

@@ -1,0 +1,21 @@
+---
+title: "Un premier rapport sur Overleaf"
+module: "Composer en LaTeX"
+minutes: 16
+lang: "latex"
+goal: "Compiler sections, équations, labels et renvois."
+why: "Une numérotation automatique reste correcte après déplacement d’un développement."
+steps: ["Enregistrez le texte dans main.tex.", "Compilez deux fois pour résoudre la référence."]
+action: "Ajoutez une équation numérotée plus haut et vérifiez le nouveau numéro affiché."
+error: "Un label dupliqué rend les références ambiguës. Corrigez la première erreur du journal en priorité."
+exercise: "Comment importer une figure PDF à largeur de ligne ?"
+solution: "Utilisez \\includegraphics[width=\\linewidth]{spectre.pdf} dans un environnement figure, puis une légende et un label."
+correct: "Un label relie un identifiant à un numéro."
+wrong: "eqref exige de saisir le numéro à la main."
+code: "\\documentclass{article}\n\\usepackage[T1]{fontenc}\n\\usepackage[french]{babel}\n\\usepackage{amsmath,graphicx}\n\\begin{document}\n\\section{Modèle}\n\\begin{equation}\\label{eq:onde}\n E=\\hbar\\omega\n\\end{equation}\nOn utilise \\eqref{eq:onde}.\n\\end{document}"
+url: "https://www.overleaf.com/learn https://ctan.org/"
+recap: "Séparez le préambule du corps du document. Utilisez des labels stables et compilez jusqu’à résolution des renvois."
+run: false
+---
+
+Créez un projet vierge sur Overleaf ou compilez localement avec `latexmk -pdf main.tex`. Le préambule charge les extensions. Le corps sépare méthode, résultats et discussion. Définissez chaque symbole avec son unité dès sa première apparition.

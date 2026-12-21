@@ -1,0 +1,21 @@
+---
+title: "Seaborn et Plotly"
+module: "Bibliothèques spécialisées"
+minutes: 15
+lang: "python"
+goal: "Comparer exploration statistique et figure interactive sur votre poste."
+why: "Un nuage de points peut révéler un lot mal calibré lors du survol."
+steps: ["Utilisez le lot pour colorer les points.", "Ouvrez le fichier HTML et survolez la tension 4."]
+action: "Changez le lot central puis régénérez le fichier et comparez les infobulles."
+error: "Un export HTML peut inclure toutes les données du graphique, même les informations au survol."
+exercise: "Comment distinguer les lots sans couleur ?"
+solution: "Ajoutez style=\"lot\" à scatterplot pour utiliser des marqueurs différents."
+correct: "Plotly peut produire un HTML autonome."
+wrong: "Une image PNG conserve les infobulles."
+code: "import pandas as pd, seaborn as sns\nimport plotly.express as px\nd=pd.DataFrame(dict(t=[1,2,3],V=[2,4,6],lot=list(\"ABA\")))\nsns.scatterplot(data=d,x=\"t\",y=\"V\",hue=\"lot\")\nfig=px.scatter(d,x=\"t\",y=\"V\",hover_name=\"lot\")\nfig.write_html(\"mesure.html\")"
+url: "https://seaborn.pydata.org/ https://plotly.com/python/"
+recap: "Choisissez les colonnes affichées et vérifiez aussi celles placées dans les infobulles. Livrez une vue statique légendée et une exploration HTML si elle est utile."
+run: false
+---
+
+Seaborn relie les colonnes d’un tableau à des attributs graphiques. Plotly Express ajoute une info-bulle et des interactions. Installez pandas, seaborn et plotly localement avant cet exemple.

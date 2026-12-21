@@ -1,0 +1,30 @@
+---
+import Layout from '../components/Layout.astro'
+import Items from '../components/Items.astro'
+import Card from '../components/Card.astro'
+import { tracks, root } from '../catalog'
+---
+
+<Layout title="Favoris">
+  <div class="pagehead">
+    <h1>Favoris</h1>
+    <p>Vos parcours et leçons enregistrés sur cet appareil.</p>
+  </div>
+  <div class="deck">
+    {tracks.map((t) => (
+      <Card t={t} saved />
+    ))}
+  </div>
+  <div class="mt-6">
+    {tracks.map((t) => (
+      <Items t={t} saved />
+    ))}
+  </div>
+  <div id="empty" class="box">
+    <h2>Votre sélection est vide</h2>
+    <p>Utilisez le marque-page sur un parcours ou une leçon pour retrouver son contenu ici.</p>
+    <a class="primary" href={root + '#parcours'}>
+      Explorer les parcours
+    </a>
+  </div>
+</Layout>

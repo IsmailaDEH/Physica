@@ -1,0 +1,21 @@
+---
+title: "ImageJ, Fiji, scikit-image et OpenCV"
+module: "Analyse et diffusion"
+minutes: 14
+lang: "python"
+goal: "Segmenter une tache et convertir une aire en unité physique."
+why: "Le seuillage influence directement la taille estimée des objets."
+steps: ["Installez scikit-image et créez un rectangle de 600 pixels.", "Multipliez l’aire par le carré du pas spatial en µm."]
+action: "Dans Fiji, tracez la même sélection rectangulaire et appliquez Analyze → Measure après calibration."
+error: "Une distance se multiplie par le pas et une surface par son carré."
+exercise: "Quelle aire attendue ?"
+solution: "600 × 0,25² donne 37,5 µm²."
+correct: "La calibration spatiale intervient au carré pour une aire."
+wrong: "Deux pixels diagonaux sont toujours disjoints quelle que soit la connexité."
+code: "import numpy as np\nfrom skimage.measure import label,regionprops\nim=np.zeros((80,80)); im[20:40,30:60]=1\nregions=regionprops(label(im>.5))\nprint(regions[0].area*.25**2)"
+url: "https://imagej.net/ https://scikit-image.org/ https://docs.opencv.org/"
+recap: "Vérifiez profondeur de l’image, ordre des canaux et calibration. Documentez le seuil et la règle de connexité qui définissent les régions mesurées."
+run: false
+---
+
+Dans Fiji, fixez l’échelle puis ajustez un seuil. Reproduisez le masque avec scikit-image et étiquetez les régions connexes. OpenCV lit généralement les couleurs en BGR, contrairement à la convention RGB de nombreuses bibliothèques.

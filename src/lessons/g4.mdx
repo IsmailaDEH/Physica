@@ -1,0 +1,21 @@
+---
+title: "Thermalisation et autocorrélation"
+module: "Modèle d’Ising"
+minutes: 16
+lang: "python"
+goal: "Estimer le nombre de mesures effectivement indépendantes."
+why: "Près du point critique, des domaines entiers persistent pendant plusieurs balayages."
+steps: ["Générez un processus autorégressif stationnaire après transitoire.", "Comparez l’estimation tronquée à 0,5 + 0,8/0,2 = 4,5."]
+action: "Variez la coupure de la somme entre 10 et 60 retards et surveillez sa stabilité."
+error: "Une coupure fixe peut omettre une longue queue. Estimez le temps pour chaque observable."
+exercise: "Pour 9 000 mesures et τ intégré de 4,5, combien d’échantillons effectifs ?"
+solution: "9 000 / 9 donne environ 1 000 mesures indépendantes équivalentes."
+correct: "Les corrélations positives augmentent l’erreur de la moyenne."
+wrong: "Tout balayage fournit un état indépendant."
+code: "import numpy as np\nr=np.random.default_rng(2)\nx=np.zeros(20000)\nfor i in range(1,len(x)): x[i]=.8*x[i-1]+r.normal()\nz=x[500:]; z=z-z.mean()\nrho=[z[k:]@z[:-k]/(z@z) for k in range(1,31)]\nprint(.5+sum(rho))"
+url: "https://alps.comp-phys.org/"
+recap: "Séparez thermalisation et mesure. Évaluez le temps de corrélation intégré sur la série stationnaire, puis utilisez N effectif pour quantifier la précision."
+run: true
+---
+
+Comparez des démarrages ordonnés et désordonnés. Écartez le régime initial après contrôle de la stationnarité. Pour une observable de corrélation normalisée $\rho$, $\tau_\mathrm{int}=1/2+\sum_{k\ge1}\rho(k)$ et $N_\mathrm{eff}\simeq N/(2\tau_\mathrm{int})$.

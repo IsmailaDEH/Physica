@@ -1,0 +1,21 @@
+---
+title: "Julia, Pluto et DifferentialEquations.jl"
+module: "Langages de calcul"
+minutes: 14
+lang: "julia"
+goal: "Résoudre un problème initial dans un notebook réactif."
+why: "Le calcul réactif met à jour une trajectoire quand le taux de relaxation change."
+steps: ["Placez les expressions dans des cellules distinctes.", "Comparez sol(1.0) à exp(-2)."]
+action: "Changez le paramètre final de ODEProblem à 1.0 et inspectez les cellules recalculées."
+error: "Une première exécution inclut compilation et téléchargement des paquets. Évitez les comparaisons à froid."
+exercise: "Quel est le temps de relaxation initial ?"
+solution: "Le taux vaut 2 par unité de temps. La constante de temps vaut 1/2."
+correct: "sol peut interpoler entre deux pas."
+wrong: "Le temps doit être le premier argument de f pour ce solveur Julia."
+code: "using DifferentialEquations, Plots\nf(u,p,t) = -p*u\npb = ODEProblem(f,1.0,(0.0,5.0),2.0)\nsol = solve(pb,Tsit5(),reltol=1e-8)\nplot(sol, label=\"Population\")"
+url: "https://docs.sciml.ai/ https://plutojl.org/"
+recap: "Le problème initial associe fonction, état de départ, durée et paramètres. Vérifiez la solution interpolée et séparez compilation et exécution."
+run: false
+---
+
+Dans Julia, installez Pluto via Pkg puis exécutez `import Pluto; Pluto.run()`. Dans un notebook, les cellules forment un graphe de dépendances. Plots.jl interprète directement les solutions SciML.

@@ -1,0 +1,21 @@
+---
+title: "Bell sur Qiskit Aer et Cirq"
+module: "Circuits et mesures"
+minutes: 18
+lang: "python"
+goal: "Exécuter le même circuit sur deux simulateurs locaux."
+why: "Les corrélations entre deux qubits fournissent un test de câblage logique."
+steps: ["Contrôlez les chaînes 00 et 11 dans Aer.", "Reliez les entiers 0 et 3 de Cirq aux mêmes chaînes."]
+action: "Ajoutez une porte X sur la cible juste avant la mesure. Recherchez les deux événements impairs."
+error: "Les conventions d’ordre des bits diffèrent. Étiquetez les fils explicitement."
+exercise: "La seule corrélation en Z prouve-t-elle l’intrication ?"
+solution: "Non. Un mélange classique de 00 et 11 produit le même histogramme. Testez aussi la base X."
+correct: "Les deux simulateurs peuvent fonctionner sans matériel distant."
+wrong: "Un histogramme Z suffit à reconstruire toutes les phases."
+code: "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\nq=QuantumCircuit(2); q.h(0); q.cx(0,1); q.measure_all()\nprint(AerSimulator().run(q,shots=1024).result().get_counts())\nimport cirq\na,b=cirq.LineQubit.range(2)\nc=cirq.Circuit(cirq.H(a),cirq.CNOT(a,b),cirq.measure(a,b,key=\"z\"))\nprint(cirq.Simulator().run(c,repetitions=1024).histogram(key=\"z\"))"
+url: "https://quantum.cloud.ibm.com/docs/ https://quantumai.google/cirq"
+recap: "Préparez H puis CX, mesurez les deux fils et explicitez l’ordre des bits. Pour caractériser l’intrication, confrontez des bases de mesure complémentaires."
+run: false
+---
+
+Installez qiskit, qiskit-aer et cirq dans un environnement local. Préparez 00, appliquez H au contrôle et une porte X conditionnelle à la cible. Mesurez dans la base de calcul sur un backend simulé.

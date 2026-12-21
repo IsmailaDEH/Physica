@@ -1,0 +1,25 @@
+---
+title: "Se repérer dans le terminal"
+module: "Premiers pas"
+minutes: 20
+lang: "bash"
+goal: "Lire un chemin et créer une arborescence de TD sans quitter le clavier."
+why: "Un programme qui enregistre spectre.csv utilise souvent le dossier courant. Savoir où démarre le calcul permet de retrouver ses résultats."
+steps: ["Relevez le chemin affiché par pwd avant tout changement.", "Créez les trois dossiers d’un coup. L’option -p crée aussi les parents manquants.", "Depuis td01, vérifiez les noms avec ls. Le dernier pwd doit finir par /td01/data."]
+action: "Tapez les commandes une par une. Remontez avec cd .. puis lancez ls -a pour révéler les entrées cachées. Comparez les deux chemins obtenus."
+error: "Linux distingue généralement Data de data. Les espaces séparent des arguments, donc entourez un chemin comme \"mes données\" de guillemets."
+exercise: "Depuis data, comment atteindre figures sans saisir le chemin absolu ?"
+solution: "Tapez cd ../figures puis pwd. Le premier segment remonte à td01, le second descend dans figures."
+correct: "Un chemin relatif dépend du dossier courant."
+wrong: "pwd déplace le shell dans le dossier personnel."
+code: "pwd\nmkdir -p ~/physique/td01/{data,src,figures}\ncd ~/physique/td01\nls -F\ncd data\npwd"
+url: "https://ubuntu.com/tutorials/command-line-for-beginners https://support.apple.com/guide/terminal/welcome/mac"
+recap: "pwd donne la position, cd la change et ls décrit le contenu. Séparez mesures, sources et résultats."
+run: false
+---
+
+Ouvrez Terminal sur macOS ou une console sur Linux. Le **shell** (souvent zsh ou bash) lit chaque ligne après validation par Entrée. Dans les livres, le signe `$` représente souvent l’invite. Ne le recopiez pas.
+
+Un chemin absolu part de la racine `/`. Un chemin relatif part du répertoire courant. Le tilde désigne votre dossier personnel et `..` le dossier parent.
+
+Faites du dossier de projet votre point de départ. Conservez les mesures brutes dans `data`, les programmes dans `src` et les images calculées dans `figures`. Ce découpage permet de régénérer les figures tout en protégeant les mesures originales.

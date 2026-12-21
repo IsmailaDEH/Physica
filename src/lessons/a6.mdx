@@ -1,0 +1,21 @@
+---
+title: "SSH, scp et tmux"
+module: "Poste de recherche"
+minutes: 14
+lang: "bash"
+goal: "Copier un script et retrouver une session distante."
+why: "Une déconnexion Wi-Fi peut interrompre un calcul interactif sur un serveur autorisé."
+steps: ["Remplacez moi et hote par vos identifiants institutionnels et comparez l’empreinte au canal officiel.", "Détachez tmux avec le raccourci indiqué, puis rattachez la session."]
+action: "Dans deux terminaux distants, vérifiez les sessions avec tmux ls. Réservez les longs calculs du cluster à l’ordonnanceur."
+error: "Une session tmux disparaît au redémarrage du serveur. Enregistrez vos sorties."
+exercise: "Comment rapatrier result.csv depuis le dossier personnel distant ?"
+solution: "Depuis le terminal local, scp moi@hote:~/result.csv . écrit dans le dossier courant."
+correct: "tmux permet de retrouver un shell détaché."
+wrong: "scp exige que les deux chemins soient distants."
+code: "scp scan.sh moi@hote:~/\nssh moi@hote\ntmux new -s td\nbash scan.sh\n# Ctrl+B puis D\ntmux attach -t td"
+url: "https://brew.sh/ https://code.visualstudio.com/docs"
+recap: "SSH ouvre une session, scp transfère des fichiers et tmux permet de reprendre une session nommée. Distinguez toujours machine locale et hôte distant."
+run: false
+---
+
+SSH ouvre un shell distant après vérification de l’identité de l’hôte. `scp` distingue la destination distante avec deux-points. Un serveur tmux maintient une session détachée tant que la machine et la politique du site le permettent.

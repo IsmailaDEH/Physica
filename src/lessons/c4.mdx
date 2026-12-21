@@ -1,0 +1,21 @@
+---
+title: "Transformée de Fourier discrète"
+module: "Calcul vectoriel"
+minutes: 13
+lang: "python"
+goal: "Retrouver une fréquence dans un signal échantillonné."
+why: "L’identification d’un pic de résonance dépend de la durée d’acquisition."
+steps: ["Échantillonnez pendant une seconde à 1 kHz.", "Cherchez le maximum du module et convertissez l’indice en hertz."]
+action: "Essayez 73,5 Hz et observez les valeurs voisines du maximum. Une fenêtre de Hann réduit la fuite lointaine."
+error: "Le remplissage par des zéros densifie les points sans allonger l’acquisition."
+exercise: "Quel pic donne une sinusoïde à 927 Hz ?"
+solution: "Le repliement donne 1000 − 927 = 73 Hz avec une phase inversée."
+correct: "Le pas dépend de la durée totale."
+wrong: "Nyquist vaut 1 000 Hz ici."
+code: "import numpy as np\nt = np.arange(1000)/1000\ns = np.sin(2*np.pi*73*t)\nf = np.fft.rfftfreq(len(t), 0.001)\nprint(f[np.abs(np.fft.rfft(s)).argmax()])"
+url: "https://numpy.org/doc/stable/ https://docs.python.org/fr/3/tutorial/"
+recap: "rfft fournit les coefficients et rfftfreq l’axe en Hz pour un pas en secondes. Distinguez pas spectral, fréquence maximale observable et fuite spectrale."
+run: true
+---
+
+Pour $N$ échantillons espacés de $\Delta t$, la grille fréquentielle a un pas $1/(N\Delta t)$. Pour un signal réel, rfft conserve les fréquences positives et zéro. La limite de Nyquist vaut la moitié de la fréquence d’échantillonnage.

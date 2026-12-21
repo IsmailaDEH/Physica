@@ -1,0 +1,29 @@
+---
+title: "Vectorisation, boucles et traduction Python"
+module: "Du script aux matrices"
+minutes: 14
+lang: "matlab"
+goal: "Distinguer produit de matrices et produit terme à terme."
+why: "Une intensité se calcule sur chaque pixel indépendamment."
+steps: ["Allouez u avant la boucle.", "Comparez le résultat vectorisé à celui de la boucle, élément par élément."]
+action: "Supprimez le point de .^ et interprétez l’erreur de dimension."
+error: "Une transposition avec apostrophe conjugue les complexes. Utilisez .' pour transposer sans conjuguer."
+exercise: "Comment écrire la colonne 3 en Python ?"
+solution: "A[:,2] sélectionne la troisième colonne. Pour préserver deux dimensions, utilisez A[:,2:3]."
+correct: "Les indices commencent à 1 dans MATLAB."
+wrong: "A*B est toujours un produit coefficient par coefficient."
+code: "x=1:5;\nu=zeros(size(x));\nfor k=1:numel(x)\n    u(k)=x(k)^2;\nend\nv=x.^2;\ndisp(norm(u-v))"
+url: "https://www.mathworks.com/help/matlab/ https://numpy.org/doc/stable/user/numpy-for-matlab-users.html"
+recap: "Vérifiez les dimensions avant de vectoriser. Dans MATLAB, le point distingue l’opération locale. Dans NumPy, @ signale le produit matriciel."
+run: false
+---
+
+La préallocation évite les redimensionnements successifs. Mesurez avec `timeit` sur des fonctions équivalentes.
+
+| Opération | MATLAB | Python avec NumPy |
+| --- | --- | --- |
+| Première colonne | A(:,1) | A[:,0] |
+| Produit matriciel | A*B | A@B |
+| Produit local | A.*B | A*B |
+| Adjoint | A' | A.conj().T |
+| Résolution | A\b | np.linalg.solve(A,b) |

@@ -1,0 +1,21 @@
+---
+title: "Couleurs accessibles dans Matplotlib et Seaborn"
+module: "Graphiques et interaction"
+minutes: 15
+lang: "python"
+goal: "Distinguer deux modèles en couleurs et en niveaux de gris."
+why: "Un lecteur daltonien ou une impression monochrome doit conserver le sens du tracé."
+steps: ["Repérez points, carrés et tirets dans la légende.", "Lisez l’écart à 3 s sans utiliser la couleur."]
+action: "Passez les deux séries en noir, puis comparez leur lisibilité."
+error: "Un couple rouge/vert de luminosité proche est difficile à distinguer pour de nombreux lecteurs."
+exercise: "Comment indiquer un point exclu de l’ajustement ?"
+solution: "Utilisez un symbole ouvert distinct et explicitez sa signification dans la légende."
+correct: "La forme constitue un codage visuel supplémentaire."
+wrong: "La couleur doit être le seul repère entre séries."
+code: "import matplotlib.pyplot as plt\nx=[0,1,2,3]\nplt.plot(x,[0,1,2,3],\"o-\",color=\"#0072B2\",label=\"Mesure\")\nplt.plot(x,[0,1,1.8,2.5],\"s--\",color=\"#B44700\",label=\"Modèle\")\nplt.xlabel(\"Temps (s)\"); plt.ylabel(\"Distance (m)\")\nplt.legend()"
+url: "https://matplotlib.org/stable/ https://seaborn.pydata.org/ https://colorbrewer2.org/"
+recap: "Combinez couleur, forme et trait. Indiquez unités et convention des symboles puis vérifiez le résultat en niveaux de gris à la taille de diffusion."
+run: true
+---
+
+Ajoutez une distinction de forme et de trait à la différence de teinte. Pour les cartes séquentielles, choisissez une luminosité ordonnée. Seaborn propose la palette colorblind. Vérifiez aussi l’épaisseur à taille de publication.

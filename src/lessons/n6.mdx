@@ -1,0 +1,21 @@
+---
+title: "pytest et intégration continue"
+module: "Flux de calcul"
+minutes: 14
+lang: "python"
+goal: "Automatiser une vérification d’invariant avant fusion."
+why: "Les erreurs d’unité réapparaissent facilement après réorganisation d’un projet."
+steps: ["Enregistrez test_unites.py et lancez python -m pytest -q.", "Vérifiez trois cas collectés puis introduisez un facteur dix erroné dans la conversion."]
+action: "Remplacez le calcul local par un appel à la fonction réelle. Ajoutez une étape run identique au workflow Actions du parcours B."
+error: "Un aller-retour peut cacher deux erreurs qui se compensent. Ajoutez une référence absolue."
+exercise: "Quel test ajouter pour 250 ms ?"
+solution: "Vérifiez que la conversion donne pytest.approx(0.25) en secondes."
+correct: "Une assertion en échec produit un code de sortie non nul."
+wrong: "pytest ignore les fonctions paramétrées."
+code: "import pytest\n@pytest.mark.parametrize(\"x\",[-2.,0.,3.])\ndef test_conversion(x):\n    secondes=x/1000\n    assert secondes*1000 == pytest.approx(x)"
+url: "https://snakemake.readthedocs.io/ https://www.nextflow.io/docs/latest/ https://cookiecutter.readthedocs.io/"
+recap: "Combinez cas limites, valeurs de référence et tolérances justifiées. Exécutez la même suite de tests en local et dans un environnement CI propre."
+run: false
+---
+
+pytest collecte les fonctions préfixées par test_ dans des fichiers de test. Utilisez des tolérances justifiées. En CI, installez le projet et les dépendances verrouillées sur un environnement neuf avant de lancer les tests.

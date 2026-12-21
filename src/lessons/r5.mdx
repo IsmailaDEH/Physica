@@ -1,0 +1,21 @@
+---
+title: "TikZ, PGFPlots et dessin vectoriel"
+module: "Mise en page"
+minutes: 17
+lang: "latex"
+goal: "Produire des axes cohérents avec la typographie du mémoire."
+why: "Un graphique issu du même moteur LaTeX garde des symboles et des dimensions homogènes."
+steps: ["Compilez avec PGFPlots installé puis ouvrez le PDF à fort zoom.", "Inspectez les textes et assurez-vous que les traits restent nets."]
+action: "Fixez width=85mm dans les options de axis. Vérifiez les dimensions finales dans le document cible."
+error: "Une police manquante lors de l’import peut changer l’alignement. Conservez un export témoin."
+exercise: "Comment corriger une valeur erronée sur la courbe ?"
+solution: "Corrigez la donnée source puis régénérez le tracé pour maintenir la traçabilité."
+correct: "Un chemin vectoriel reste net au zoom."
+wrong: "Une capture écran est toujours vectorielle."
+code: "\\documentclass{standalone}\n\\usepackage{pgfplots}\n\\pgfplotsset{compat=1.18}\n\\begin{document}\n\\begin{tikzpicture}\n\\begin{axis}[xlabel={$t$ (s)},ylabel={$x$ (m)}]\n\\addplot coordinates {(0,0) (1,1) (2,4)};\n\\end{axis}\n\\end{tikzpicture}\n\\end{document}"
+url: "https://tikz.dev/pgfplots/ https://inkscape.org/"
+recap: "Produisez les tracés quantitatifs depuis les données et le code. Assemblez les panneaux à leur taille finale sans déplacer les points ni déformer les axes."
+run: false
+---
+
+PGFPlots transforme les coordonnées en tracés TikZ. Inkscape, Illustrator et Affinity Designer permettent de composer les panneaux vectoriels. Dans Figma, Excalidraw ou draw.io, préparez un schéma de principe séparé des données quantitatives. Gardez les originaux modifiables.

@@ -1,0 +1,21 @@
+---
+title: "LabVIEW, PyVISA, QCoDeS et Qudi"
+module: "Acquisition"
+minutes: 14
+lang: "python"
+goal: "Identifier un instrument sans modifier ses sorties."
+why: "Une acquisition traçable commence par le modèle, le numéro de série et la configuration autorisée."
+steps: ["Installez pyvisa et pyvisa-sim puis listez les ressources fictives.", "Dans la description du simulateur, repérez les dialogues disponibles pour une ressource."]
+action: "Dessinez une séquence ouvrir, interroger, horodater, fermer. Prévoyez la fermeture dans un bloc finally pour toute exception."
+error: "Ne supposez pas que toutes les ressources parlent SCPI. Vérifiez le manuel et les limites matérielles avant un essai réel."
+exercise: "Quel avantage présente le backend simulé ?"
+solution: "Il permet de tester l’enchaînement logiciel sans envoyer de consigne à un appareil physique."
+correct: "Le simulateur peut fonctionner sans matériel connecté."
+wrong: "Tout pilote VISA impose le même jeu de commandes."
+code: "import pyvisa\nrm=pyvisa.ResourceManager(\"@sim\")\nprint(rm.list_resources())\nrm.close()"
+url: "https://www.originlab.com/ https://www.qtiplot.com/ https://www.wavemetrics.com/ https://gnuplot.info/"
+recap: "Testez sur simulateur le cycle connexion, lecture, horodatage et fermeture. Identifiez l’instrument et ses limites avant toute opération réelle."
+run: false
+---
+
+LabVIEW relie des blocs de données. PyVISA fournit une interface aux ressources VISA. QCoDeS organise pilotes, paramètres et jeux de données. Qudi sépare matériel, logique et interface. Travaillez d’abord avec un simulateur hors instrument.

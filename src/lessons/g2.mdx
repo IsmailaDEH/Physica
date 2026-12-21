@@ -1,0 +1,21 @@
+---
+title: "Chaînes de Markov et Metropolis-Hastings"
+module: "Échantillonnage"
+minutes: 16
+lang: "python"
+goal: "Construire une marche qui échantillonne une gaussienne."
+why: "Le facteur de partition est souvent inconnu alors que les rapports de poids restent accessibles."
+steps: ["Proposez un pas normal et comparez les logarithmes.", "Retirez un transitoire illustratif puis comparez l’écart-type à un."]
+action: "Réduisez la taille des pas à 0,01. Regardez la dispersion de plusieurs chaînes parties de points éloignés."
+error: "Une acceptation proche de 100 % peut cacher un déplacement très lent."
+exercise: "Pourquoi garder les états répétés ?"
+solution: "Sans les refus, la chaîne des sauts favorise les régions où la probabilité de départ est élevée."
+correct: "Un rapport de poids supérieur à un est toujours accepté pour une proposition symétrique."
+wrong: "Les refus doivent être retirés de la chaîne."
+code: "import numpy as np\nrng=np.random.default_rng(7)\nx=0.; chain=[]\nfor _ in range(12000):\n    y=x+rng.normal()\n    if np.log(rng.random()) < (x*x-y*y)/2:\n        x=y\n    chain.append(x)\nprint(np.std(chain[2000:]))"
+url: "https://numpy.org/doc/stable/reference/random/ https://docs.scipy.org/doc/scipy/reference/stats.html"
+recap: "Proposez, calculez le rapport de Hastings et acceptez ou répétez l’état courant. Conservez les répétitions et surveillez la mobilité de la chaîne."
+run: true
+---
+
+Pour une proposition q, acceptez avec probabilité $\min(1,\pi(y)q(x\mid y)/[\pi(x)q(y\mid x)])$. Une proposition symétrique annule le rapport de q. En cas de refus, l’état reste inchangé et doit compter dans la moyenne.

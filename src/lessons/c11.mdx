@@ -1,0 +1,21 @@
+---
+title: "QuTiP et oscillations cohérentes"
+module: "Bibliothèques spécialisées"
+minutes: 13
+lang: "python"
+goal: "Calculer une valeur moyenne avec un état quantique."
+why: "Un spin préparé selon z précesse sous un champ transverse."
+steps: ["Installez QuTiP 5 sur votre poste et créez la grille temporelle.", "Lisez la dernière espérance, proche de −1."]
+action: "Doublez le champ et observez la valeur à π."
+error: "Les matrices de Pauli ont pour valeurs propres ±1. Un spin physique introduit un facteur ℏ/2."
+exercise: "Quand l’espérance s’annule-t-elle pour la première fois ?"
+solution: "Le premier zéro de cos t est π/2. Vérifiez r.expect[0][25]."
+correct: "sesolve propage ici un état pur."
+wrong: "La précession conserve nécessairement la projection z."
+code: "import numpy as np, qutip as q\nt=np.linspace(0,np.pi,51)\nr=q.sesolve(q.sigmax()/2,q.basis(2,0),t,\n    e_ops=[q.sigmaz()])\nprint(r.expect[0][-1])"
+url: "https://qutip.readthedocs.io/"
+recap: "Qobj conserve les dimensions. sesolve propage l’état pur sous H, e_ops sélectionne les observables et expect contient leurs moyennes."
+run: false
+---
+
+Dans QuTiP, un Qobj porte aussi les dimensions des sous-systèmes. Avec $\hbar=1$ et $H=\sigma_x/2$, la valeur moyenne de $\sigma_z$ pour le premier état de base suit $\cos t$.

@@ -1,0 +1,21 @@
+---
+title: "ode45, fsolve et calcul symbolique"
+module: "Solveurs et acquisition"
+minutes: 13
+lang: "matlab"
+goal: "Comparer intégration, recherche de racine et solution exacte."
+why: "La demi-vie permet de contrôler trois méthodes sur un seul exemple."
+steps: ["Tracez la solution qui part de 1.", "Comparez la racine à log(2)/2."]
+action: "Remplacez fsolve par fzero avec l’intervalle [0 1]. Vérifiez que le résidu est presque nul."
+error: "Le second argument initial de fsolve peut sélectionner une autre racine pour un problème non linéaire."
+exercise: "Que devient la demi-vie si le taux double ?"
+solution: "Elle est divisée par deux et vaut log(2)/4."
+correct: "ode45 renvoie plusieurs instants."
+wrong: "fsolve intègre une équation différentielle."
+code: "[t,y]=ode45(@(t,y) -2*y,[0 3],1);\nplot(t,y)\nr=fsolve(@(x) exp(-2*x)-0.5,0.3)\nsyms x real\nsolve(exp(-2*x)==1/2,x)"
+url: "https://www.mathworks.com/help/matlab/ref/ode45.html https://www.mathworks.com/help/optim/"
+recap: "ode45 suit une trajectoire. fzero ou fsolve localise une racine. Le calcul formel fournit une référence quand la solution exacte existe."
+run: false
+---
+
+`ode45` adapte son pas pour une EDO non raide. `fsolve` recherche un zéro près d’une estimation avec Optimization Toolbox. Symbolic Math Toolbox résout le cas exact. Sur une installation de base, `fzero` convient à la racine scalaire.

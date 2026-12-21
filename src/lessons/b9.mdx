@@ -1,0 +1,21 @@
+---
+title: "Rapport, README, licence et Git LFS"
+module: "Publier son travail"
+minutes: 15
+lang: "bash"
+goal: "Séparer sources de thèse, produits de compilation et données lourdes."
+why: "Le lecteur doit pouvoir reconstruire les figures sans récupérer les fichiers temporaires."
+steps: ["Installez Git LFS et vérifiez les quotas du serveur.", "Créez les règles avant le premier ajout des données autorisées."]
+action: "Ajoutez un fichier test.aux puis lancez git check-ignore -v test.aux. Vérifiez les motifs dans .gitattributes."
+error: "Le fichier .gitignore laisse les fichiers déjà suivis dans l’historique. Respectez confidentialité et embargos."
+exercise: "Comment documenter une mesure trop lourde pour le dépôt ?"
+solution: "Référencez dans le README une archive versionnée autorisée, son identifiant, son empreinte et sa procédure de récupération."
+correct: "Les règles LFS doivent être partagées avec le projet."
+wrong: "Un dépôt public accorde automatiquement toutes les permissions."
+code: "printf '*.aux\\n*.log\\nbuild/\\n' >> .gitignore\ngit lfs install\ngit lfs track \"*.h5\"\ngit add .gitignore .gitattributes README.md\ngit status"
+url: "https://docs.github.com/fr/repositories https://git-lfs.com/"
+recap: "Versionnez les sources et la procédure de reconstruction. Excluez les produits de compilation, référencez les données lourdes et explicitez les droits de réutilisation."
+run: false
+---
+
+Placez dans README.md la question, l’environnement, la commande de génération et le résultat témoin. Une licence explicite cadre la réutilisation après accord des titulaires. Git LFS conserve dans Git des pointeurs vers les contenus volumineux hébergés séparément.

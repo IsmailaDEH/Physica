@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro'
+import { tracks, root, lessons } from '../catalog'
+---
+
+<Layout title="Ma progression">
+  <div class="narrow">
+    <div class="crumb">
+      <a href={root}>Accueil</a> / Progression
+    </div>
+    <h1>Ma progression</h1>
+    <div class="box flex gap-4 items-center my-7">
+      <span data-progress class="shrink-0"></span>
+      <div>
+        Avancement sur {lessons.length} leçons. Validez chaque leçon à la fin de la fiche pour mettre à
+        jour ce bilan sur votre appareil.
+      </div>
+    </div>
+    {tracks.map((t) => (
+      <a href={t.href} class="stats">
+        <strong>{t.name}</strong>
+        <progress data-track={t.id} max={t.items.length} value="0" aria-label={t.name}></progress>
+        <span />
+      </a>
+    ))}
+  </div>
+</Layout>

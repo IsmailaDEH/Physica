@@ -1,0 +1,21 @@
+---
+title: "Origin, Gnuplot et Fiji"
+module: "Boîte à outils"
+minutes: 13
+lang: "text"
+goal: "Transformer un profil d’intensité en courbe."
+why: "La largeur d’une tache optique se lit dans un profil extrait d’image."
+steps: ["Vérifiez que le CSV est séparé par des virgules.", "Exécutez ces lignes dans Gnuplot et comparez le maximum à Origin."]
+action: "Inversez le sens du segment dans Fiji puis relevez la position du pic."
+error: "Une image saturée sous-estime le maximum et déforme la largeur à mi-hauteur."
+exercise: "Comment convertir une distance si 20 px valent 5 µm ?"
+solution: "Utilisez using ($1*0.25):2 et indiquez µm sur l’axe."
+correct: "La calibration fixe la conversion spatiale."
+wrong: "La couleur affichée donne toujours le signal brut."
+code: "set datafile separator \",\"\nset xlabel \"Position (px)\"\nset ylabel \"Intensité (u.a.)\"\nplot \"profil.csv\" using 1:2 with lines"
+url: "https://jupyter.org/ https://code.visualstudio.com/docs/datascience/jupyter-notebooks"
+recap: "Fixez la direction du profil, l’étalonnage et les unités. Conservez le tableau intermédiaire et contrôlez les coordonnées du maximum dans deux outils."
+run: false
+---
+
+Dans Fiji, distribution d’ImageJ, ouvrez une image linéaire et tracez un segment. Analyze → Plot Profile puis List donne la distance et l’intensité. Exportez en CSV. Dans Origin, désignez les deux colonnes X et Y puis choisissez Line.

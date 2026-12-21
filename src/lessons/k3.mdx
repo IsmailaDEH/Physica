@@ -1,0 +1,21 @@
+---
+title: "PyTorch et dérivation automatique"
+module: "Apprentissage automatique"
+minutes: 13
+lang: "python"
+goal: "Vérifier le gradient d’une fonction de coût."
+why: "Le calcul inverse ajuste les paramètres d’un modèle différentiable."
+steps: ["Installez PyTorch CPU et fixez la pente initiale à un.", "Identifiez la perte 2,5 et la dérivée −5."]
+action: "Refaites le calcul avec a=2 et vérifiez les deux zéros."
+error: "Les gradients s’accumulent entre appels. Utilisez optimizer.zero_grad() dans une boucle."
+exercise: "Quelle pente donne un pas de descente de 0,1 ?"
+solution: "1 − 0,1 × (−5) = 1,5 rapproche du minimum."
+correct: "backward calcule un gradient."
+wrong: "backward met automatiquement à jour a."
+code: "import torch\na=torch.tensor(1.,requires_grad=True)\nx=torch.tensor([1.,2.])\nloss=((a*x-2*x)**2).mean()\nloss.backward()\nprint(loss.item(),a.grad.item())"
+url: "https://scikit-learn.org/stable/ https://pytorch.org/tutorials/"
+recap: "Effacez les gradients, évaluez la perte, rétropropagez puis appliquez le pas d’optimisation. Contrôlez le signe et la taille de la mise à jour."
+run: false
+---
+
+Un tenseur avec requires_grad enregistre ses opérations. backward propage la dérivée de la perte scalaire. Un optimiseur met ensuite à jour les paramètres. Réinitialisez les gradients avant l’itération suivante.

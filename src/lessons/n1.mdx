@@ -1,0 +1,21 @@
+---
+title: "SSH avancé, VS Code Remote et rsync"
+module: "Accès au cluster"
+minutes: 15
+lang: "text"
+goal: "Configurer un alias et synchroniser seulement les résultats utiles."
+why: "Un calcul distant peut générer plusieurs gigaoctets de sorties intermédiaires."
+steps: ["Adaptez puis inspectez la configuration avec ssh -G calcul.", "Après contrôle de l’empreinte officielle, choisissez Remote-SSH: Connect to Host et calcul."]
+action: "Prévisualisez rsync -avn calcul:resultats/ ./copie/ puis retirez n après relecture. Pour screen, détachez avec Ctrl+A puis D et reprenez avec screen -r."
+error: "Le slash final de la source distingue son contenu du dossier lui-même."
+exercise: "Comment limiter les transferts aux fichiers CSV du dossier racine ?"
+solution: "Utilisez rsync -avn 'calcul:resultats/*.csv' ./copie/ pour prévisualiser la sélection."
+correct: "L’option n de rsync simule la copie."
+wrong: "IdentityFile contient le mot de passe du serveur."
+code: "Host calcul\n    HostName login.example.org\n    User mon_identifiant\n    IdentityFile ~/.ssh/stage\n    IdentitiesOnly yes"
+url: "https://code.visualstudio.com/docs/remote/ssh https://www.openssh.com/manual.html"
+recap: "Utilisez un alias SSH, vérifiez l’empreinte officielle puis prévisualisez la synchronisation avec rsync -n. Documentez les chemins distants et locaux."
+run: false
+---
+
+Dans `/.ssh/config, associez un alias à l’hôte institutionnel et à une clé dédiée. Ajoutez ProxyJump uniquement si un bastion officiel est demandé. L’extension Remote SSH lit ce fichier. tmux ou screen maintient une session interactive selon la politique du site.

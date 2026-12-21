@@ -1,0 +1,21 @@
+---
+title: "Spectre et densité d’états"
+module: "Galerie physique"
+minutes: 15
+lang: "python"
+goal: "Comparer raies discrètes et histogramme normalisé."
+why: "Un système fini possède des niveaux séparés. Une densité lissée peut masquer un petit gap."
+steps: ["Placez une raie par niveau.", "Vérifiez l’aire de l’histogramme avec les largeurs de classe."]
+action: "Changez bins à 60 et comparez l’allure aux bords de bande."
+error: "Une classe vide dans un petit échantillon ne prouve pas l’existence d’un gap."
+exercise: "Comment inclure une dégénérescence de spin deux pour le comptage total ?"
+solution: "Multipliez la densité normalisée par 256. Son intégrale comptera 2 × 128 états."
+correct: "Une densité normalisée s’intègre à un."
+wrong: "Les hauteurs des classes doivent toujours sommer à un."
+code: "import numpy as np, matplotlib.pyplot as plt\nk=np.arange(128)*2*np.pi/128\nE=-2*np.cos(k)\nf,(a,b)=plt.subplots(2,1,sharex=True)\na.vlines(E,0,1)\nh,edges,_=b.hist(E,bins=24,density=True)\nb.set_xlabel(\"E / J\")\nprint(h @ np.diff(edges))"
+url: "https://matplotlib.org/stable/gallery/mplot3d/ https://numpy.org/doc/stable/"
+recap: "Les niveaux discrets deviennent une densité après choix d’une largeur de classe. Vérifiez l’intégrale et indiquez si elle vaut un ou le nombre d’états."
+run: true
+---
+
+Pour une chaîne périodique, $E(k)=-2\cos k$ en unités du saut. Un histogramme avec density=True donne une densité de probabilité dont l’intégrale vaut un. Multipliez-la par N pour compter les états.

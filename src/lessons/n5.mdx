@@ -1,0 +1,21 @@
+---
+title: "Make, Snakemake et Nextflow"
+module: "Flux de calcul"
+minutes: 14
+lang: "python"
+goal: "Déclarer les dépendances entre mesures et figure."
+why: "Une figure doit être reconstruite quand son script ou ses données changent."
+steps: ["Enregistrez le Snakefile et préparez un script acceptant entrée et sortie.", "Inspectez snakemake -n puis lancez snakemake --cores 1."]
+action: "Modifiez trace.py puis refaites un essai à blanc. Vérifiez la dépendance qui déclenche la tâche."
+error: "Un fichier de paramètres lu implicitement peut changer sans invalider la cible. Déclarez-le."
+exercise: "Comment ajouter un rapport dépendant de la figure ?"
+solution: "Créez une règle dont input inclut figure.pdf et demandez explicitement la cible rapport.pdf."
+correct: "Le graphe est déduit des entrées et sorties."
+wrong: "Un workflow exige de recalculer tous les produits à chaque lancement."
+code: "rule figure:\n    input: \"mesures.csv\", \"trace.py\"\n    output: \"figure.pdf\"\n    shell: \"python {input[1]} {input[0]} {output}\""
+url: "https://snakemake.readthedocs.io/ https://www.nextflow.io/docs/latest/ https://cookiecutter.readthedocs.io/"
+recap: "Déclarez données, paramètres, scripts et produits pour chaque tâche. Examinez le graphe avant lancement et testez la reconstruction partielle après modification."
+run: false
+---
+
+Cookiecutter crée une structure depuis un modèle de confiance. Make suit des cibles et prérequis. Snakemake généralise cette approche avec règles et motifs. Nextflow relie des processus par canaux de données et peut reprendre les tâches avec -resume.

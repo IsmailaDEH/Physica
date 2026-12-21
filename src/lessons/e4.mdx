@@ -1,0 +1,21 @@
+---
+title: "Import, FFT et App Designer"
+module: "Solveurs et acquisition"
+minutes: 13
+lang: "matlab"
+goal: "Construire un analyseur de fréquence élémentaire."
+why: "La cadence d’échantillonnage relie les indices de la FFT aux fréquences mesurées."
+steps: ["Générez un fichier de 1 000 mesures à 1 kHz.", "Relisez-le et vérifiez le pic à 40 Hz."]
+action: "Dans App Designer, reliez la sélection du CSV à uigetfile puis annulez proprement si le nom vaut 0."
+error: "L’indice 1 représente la composante continue. Vérifiez aussi l’uniformité des instants."
+exercise: "Comment retrouver le pic avec max ?"
+solution: "[~,i]=max(Y(1:501)) puis f=(i-1)*1000/length(Y) donne 40 Hz."
+correct: "Le premier coefficient code la moyenne à un facteur près."
+wrong: "Le premier coefficient vaut toujours 1 Hz."
+code: "t=(0:999)'/1000;\nV=cos(2*pi*40*t);\nwritetable(table(t,V),'signal.csv')\nd=readtable('signal.csv');\nY=abs(fft(d.V));\nplot(0:500,Y(1:501))"
+url: "https://www.mathworks.com/help/matlab/ref/ode45.html https://www.mathworks.com/help/optim/"
+recap: "Séparez lecture, transformation et affichage sur UIAxes. L’axe fréquentiel se déduit de la cadence, du nombre de points et de l’indexation à partir de un."
+run: false
+---
+
+Un tableau conserve les noms des canaux lors de l’échange CSV. Pour une application, déposez un bouton et un UIAxes dans App Designer. Placez la lecture et le tracé dans ButtonPushedFcn, avec `app.UIAxes` comme premier argument de plot.

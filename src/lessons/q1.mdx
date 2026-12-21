@@ -1,0 +1,21 @@
+---
+title: "Origin, QtiPlot, Igor Pro et Gnuplot"
+module: "Acquisition"
+minutes: 14
+lang: "text"
+goal: "Obtenir une pente et ses unités depuis un même CSV."
+why: "Une calibration doit donner le même coefficient quel que soit le logiciel."
+steps: ["Créez cal.csv avec les couples (0,1), (1,3), (2,5) et (3,7), une ligne par couple sans parenthèses.", "Lancez les commandes pour retrouver a=2 et b=1."]
+action: "Modifiez le dernier point à 7,2. Comparez résidus et poids par défaut avec un logiciel graphique."
+error: "Une droite forcée par l’origine absorbe à tort l’offset dans la pente."
+exercise: "Quelles unités porte a pour une tension en V et un courant en mA en abscisse ?"
+solution: "Le rapport V/mA équivaut au kΩ. Ici la résistance vaut 2 kΩ sur les valeurs initiales."
+correct: "L’ordonnée à l’origine révèle un décalage."
+wrong: "La pente ne dépend pas des unités choisies."
+code: "set datafile separator \",\"\nf(x)=a*x+b\na=1; b=0\nfit f(x) \"cal.csv\" using 1:2 via a,b\nplot \"cal.csv\" using 1:2, f(x)"
+url: "https://www.originlab.com/ https://www.qtiplot.com/ https://www.wavemetrics.com/ https://gnuplot.info/"
+recap: "Archivez les données, le modèle, les unités et les poids. Confrontez la pente et les résidus à un autre outil avec les mêmes conventions."
+run: false
+---
+
+Dans Origin et QtiPlot, importez le tableau, désignez l’abscisse et utilisez une régression linéaire. Igor Pro stocke les colonnes comme des waves et propose Curve Fitting. Dans Gnuplot, le modèle et la commande fit fournissent un journal reproductible.

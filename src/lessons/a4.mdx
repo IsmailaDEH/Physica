@@ -1,0 +1,21 @@
+---
+title: "Variables et scripts shell"
+module: "Chaînes de traitement"
+minutes: 14
+lang: "bash"
+goal: "Paramétrer un balayage de températures reproductible."
+why: "Un programme réutilisable permet de refaire le même calcul sur plusieurs nœuds."
+steps: ["Enregistrez le texte dans scan.sh avec un éditeur.", "Lancez bash scan.sh Spins et vérifiez les trois lignes préfixées par Spins."]
+action: "Rendez le fichier exécutable avec chmod u+x scan.sh et comparez ./scan.sh à ./scan.sh \"Spins 2D\"."
+error: "Les espaces autour du signe égal transforment une affectation en commande."
+exercise: "Comment lancer quatre valeurs en ajoutant 3 K ?"
+solution: "Ajoutez 3.0 avant le point-virgule de la boucle puis relancez. Chaque tour produit une ligne."
+correct: "export propage la valeur aux processus enfants."
+wrong: "Une variable exportée modifie le shell parent."
+code: "#!/usr/bin/env bash\nset -eu\nexport OMP_NUM_THREADS=1\nfor T in 1.5 2.0 2.5; do\n  printf '%s T=%s\\n' \"${1:-Ising}\" \"$T\"\ndone"
+url: "https://www.gnu.org/software/bash/manual/ https://www.gnu.org/software/gawk/manual/"
+recap: "for parcourt les valeurs. \"$1\" conserve les espaces du premier argument. export fournit un réglage aux programmes appelés par le script."
+run: false
+---
+
+Une variable exportée est transmise aux programmes enfants. Un script bash reçoit ses paramètres dans `$1`, `$2` et ainsi de suite. Les doubles guillemets conservent les espaces. La boucle substitue successivement chaque valeur à T.

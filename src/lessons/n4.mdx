@@ -1,0 +1,21 @@
+---
+title: "DVC et formats de données"
+module: "Reproductibilité"
+minutes: 15
+lang: "bash"
+goal: "Versionner une donnée lourde par une référence légère."
+why: "Une thèse doit permettre de retrouver exactement le jeu analysé."
+steps: ["Dans un dépôt d’essai, créez un petit fichier HDF5 valide puis installez DVC.", "Inspectez le fichier .dvc et vérifiez que le contenu lourd est ignoré."]
+action: "Configurez un stockage autorisé avec dvc remote add -d suivi du nom et de l’URL. Testez dvc push puis dvc pull sur une seconde copie."
+error: "Le pointeur seul ne suffit pas pour restaurer les octets. Vérifiez le stockage distant."
+exercise: "Quel format choisir pour lire trois colonnes d’une grande table analytique ?"
+solution: "Parquet permet de projeter les seules colonnes nécessaires et de réduire les lectures."
+correct: "NetCDF gère des dimensions nommées."
+wrong: "Un commit du pointeur contient tous les octets lourds."
+code: "dvc init\ndvc add mesures.h5\ngit add mesures.h5.dvc .gitignore .dvc .dvcignore\ngit commit -m \"Référence la campagne 01\"\ndvc status"
+url: "https://apptainer.org/docs/ https://python-poetry.org/docs/ https://mamba.readthedocs.io/"
+recap: "Choisissez le format selon la structure et le mode de lecture. Conservez les pointeurs DVC dans Git et vérifiez la restauration depuis le stockage autorisé."
+run: false
+---
+
+CSV échange des tables simples et JSON des métadonnées. HDF5 organise des tableaux hiérarchiques, NetCDF des variables avec dimensions nommées et Parquet des colonnes compressées. DVC associe les données à un fichier de suivi versionné par Git.

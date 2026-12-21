@@ -1,0 +1,21 @@
+---
+title: "Cython, JAX et CuPy sur GPU CUDA"
+module: "Accélération"
+minutes: 15
+lang: "python"
+goal: "Chronométrer un noyau en tenant compte des transferts."
+why: "Un calcul court peut coûter davantage en copies qu’en arithmétique."
+steps: ["Identifiez le périphérique avec jax.devices().", "Séparez le premier appel compilé de la mesure synchronisée."]
+action: "Avec CuPy sur GPU, testez cp.sum(cp.ones(1000000)**2) et synchronisez le flux avant le chronométrage final."
+error: "Sans synchronisation vous risquez de mesurer uniquement la soumission du noyau."
+exercise: "Que faut-il ajouter à une comparaison de bout en bout ?"
+solution: "Incluez les transferts vers le GPU et le retour du résultat ainsi que les mêmes types numériques."
+correct: "Un lancement GPU peut être asynchrone."
+wrong: "Tout calcul JAX s’exécute forcément sur GPU."
+code: "import jax, jax.numpy as jnp\nfrom time import perf_counter\nf=jax.jit(lambda x:jnp.sum(x*x))\nx=jnp.ones(1000000)\nf(x).block_until_ready()\nt=perf_counter()\nprint(f(x).block_until_ready(),perf_counter()-t)"
+url: "https://docs.jax.dev/ https://docs.cupy.dev/ https://cython.readthedocs.io/"
+recap: "Comparez deux charges identiques à précision égale. Mesurez séparément la compilation, les transferts, l’exécution synchronisée et le temps total."
+run: false
+---
+
+Cython compile des fonctions typées en extensions natives, utiles pour les boucles CPU. JAX trace et compile avec jit. CuPy reprend une interface proche de NumPy sur GPU. Pour CUDA, vérifiez pilote et version des paquets avant installation.

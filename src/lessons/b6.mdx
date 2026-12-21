@@ -1,0 +1,21 @@
+---
+title: "Reset, revert et reflog"
+module: "Récupération"
+minutes: 14
+lang: "bash"
+goal: "Annuler une erreur privée ou publique en conservant une voie de retour."
+why: "Un mauvais étalonnage peut être découvert après partage des figures."
+steps: ["Utilisez un dépôt d’essai propre avec deux commits au moins.", "Après reset, lisez la position précédente et protégez-la par une branche."]
+action: "Comparez git log retrouve et git log main puis inspectez git diff --cached."
+error: "Un reset --hard peut effacer du travail non enregistré. Le reflog expire et ne remplace pas une copie de secours."
+exercise: "Quelle commande utiliser pour corriger le dernier commit ordinaire déjà partagé ?"
+solution: "Sur une branche propre et à jour, git revert HEAD produit le changement inverse à relire puis à pousser."
+correct: "revert ajoute un nouveau commit."
+wrong: "Le reflog est automatiquement synchronisé sur GitHub."
+code: "git status\ngit branch securite\ngit reset --soft HEAD~1\ngit reflog -3\ngit branch retrouve 'HEAD@{1}'"
+url: "https://git-scm.com/docs/git-reflog https://git-scm.com/docs/git-reset"
+recap: "En local, créez un repère de sécurité avant reset. Sur une branche partagée, préférez revert. Après une erreur, consultez le reflog de la copie concernée."
+run: false
+---
+
+Un reset déplace la pointe locale. `--soft` garde l’index, tandis que `--mixed` le réaligne. Un revert ajoute un commit inverse à l’historique commun. Le reflog local mémorise temporairement les positions successives de HEAD.

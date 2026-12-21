@@ -1,0 +1,21 @@
+---
+title: "ASE, pymatgen et préparation DFT"
+module: "Du cristal aux bandes"
+minutes: 18
+lang: "python"
+goal: "Préparer une maille vérifiable et choisir un moteur électronique."
+why: "Une mauvaise convention de maille fausse les comparaisons d’énergie et de bandes."
+steps: ["Avec ASE et pymatgen installés, exportez Si.cif. Inspectez la coordination tétraédrique dans VESTA.", "Comparez le volume à 5,43³/4 en ångströms cubes."]
+action: "Refaites le calcul avec cubic=True et comparez le volume par atome. Pour un calcul DFT, convergez séparément la coupure puis les points k."
+error: "Une maille conventionnelle contient davantage d’atomes que la primitive ici. Ne comparez pas leurs énergies totales brutes."
+exercise: "Combien d’atomes dans la maille conventionnelle du silicium diamant ?"
+solution: "Huit contre deux dans la primitive. Les volumes sont dans un rapport quatre."
+correct: "Le volume par atome est invariant entre ces deux descriptions."
+wrong: "Le CIF suffit à fixer le pseudopotentiel."
+code: "from ase.build import bulk\nfrom ase.io import write\nfrom pymatgen.io.ase import AseAtomsAdaptor\nsi=bulk(\"Si\",\"diamond\",a=5.43)\nwrite(\"Si.cif\",si)\ns=AseAtomsAdaptor.get_structure(si)\nprint(len(s),s.volume,s.get_space_group_info())"
+url: "https://ase-lib.org/ https://pymatgen.org/ https://www.quantum-espresso.org/ https://www.abinit.org/"
+recap: "Contrôlez motif, volume par atome et symétrie. Archivez fonctionnelle, données atomiques, coupure, grille de points k et seuils de convergence."
+run: false
+---
+
+ASE génère des structures. pymatgen analyse leur symétrie. VESTA et XCrySDen permettent une inspection visuelle. Pour les calculs, Quantum ESPRESSO, ABINIT et VASP utilisent couramment les ondes planes. OpenMX propose des orbitales localisées. Comparez à fonctionnelle et précision contrôlées.

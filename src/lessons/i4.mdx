@@ -1,0 +1,21 @@
+---
+title: "Bruit et mitigation de lecture"
+module: "Systèmes non idéaux"
+minutes: 14
+lang: "python"
+goal: "Corriger un biais de mesure sur un bit."
+why: "Un appareil simulé permet d’isoler le bruit de lecture de la décohérence dynamique."
+steps: ["Vérifiez que chaque colonne somme à un.", "Retrouvez les poids 0,6 et 0,4 avant lecture."]
+action: "Rapprochez les deux colonnes et suivez le conditionnement. Perturbez obs de 0,001 à somme constante."
+error: "Une inversion mal conditionnée amplifie le bruit et peut produire des poids négatifs."
+exercise: "Que se passe-t-il pour deux colonnes identiques ?"
+solution: "Les observations ne dépendent plus de l’état préparé. La matrice est singulière."
+correct: "La mitigation exige une calibration."
+wrong: "Inverser la lecture annule aussi toute décohérence."
+code: "import numpy as np\nC=np.array([[.9,.2],[.1,.8]])\nobs=np.array([.62,.38])\nprint(np.linalg.solve(C,obs))\nprint(np.linalg.cond(C))"
+url: "https://qiskit-community.github.io/qiskit-dynamics/ https://qutip.readthedocs.io/"
+recap: "Calibrez chaque état de base, contrôlez le conditionnement et propagez les incertitudes de lecture. Traitez séparément les erreurs d’évolution."
+run: true
+---
+
+La colonne j de la matrice de confusion décrit les probabilités mesurées pour l’état préparé j. Résolvez $Cp_\mathrm{vrai}=p_\text{mesuré}$. Pour la dynamique avant lecture, QuTiP mesolve et le Solver de Qiskit Dynamics traitent les générateurs continus. Vérifiez la compatibilité des versions de ce dernier projet archivé.

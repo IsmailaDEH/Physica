@@ -1,0 +1,21 @@
+---
+title: "Pipes, grep, sed et awk"
+module: "Chaînes de traitement"
+minutes: 14
+lang: "bash"
+goal: "Filtrer un journal de simulation et en extraire une moyenne."
+why: "Une simulation longue produit des milliers de lignes dont certaines signalent des mesures invalides."
+steps: ["Gardez uniquement les deux lignes commençant par OK.", "Retirez le suffixe K, puis divisez la somme de la deuxième colonne par le nombre de lignes reçues."]
+action: "Exécutez successivement la première commande seule puis chaque étape du pipe. Comparez le dernier résultat à 4 K."
+error: "Une erreur envoyée sur stderr échappe au pipe. Ne mélangez pas les journaux d’erreur et les mesures."
+exercise: "Ajoutez une mesure valide à 10 K. Quelle moyenne obtenez-vous ?"
+solution: "Insérez OK 10K suivi de \\n dans printf. La somme atteint 18 K pour trois lignes, soit 6 K."
+correct: "NR compte les lignes lues par awk."
+wrong: "grep calcule la moyenne de la colonne."
+code: "printf 'OK 3K\\nERR 9K\\nOK 5K\\n' |\n  grep '^OK ' | sed 's/K$//' |\n  awk '{s+=$2} END{if(NR) print s/NR}'"
+url: "https://www.gnu.org/software/bash/manual/ https://www.gnu.org/software/gawk/manual/"
+recap: "L’ordre des filtres compte. Sélectionnez les mesures valides, retirez les unités et calculez le rapport somme/effectif seulement si l’effectif est positif."
+run: false
+---
+
+Le pipe transmet la sortie standard au processus suivant. `grep` sélectionne les lignes, `sed` remplace du texte et `awk` découpe les champs puis accumule une statistique. Une moyenne requiert au moins une mesure.

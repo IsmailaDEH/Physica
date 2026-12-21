@@ -1,0 +1,21 @@
+---
+title: "Tenseurs, données et export 3D"
+module: "Modèles interactifs"
+minutes: 14
+lang: "wolfram"
+goal: "Construire un opérateur de deux spins et archiver son spectre."
+why: "La base produit croît exponentiellement avec le nombre de sites."
+steps: ["Vérifiez les quatre valeurs ±1 et la moyenne nulle.", "Visualisez un produit de projections classiques sur la surface."]
+action: "Changez le second opérateur en IdentityMatrix[2]. Comparez les valeurs propres et les vecteurs de base associés."
+error: "Deux spectres identiques ne prouvent pas que les matrices sont égales."
+exercise: "Comment tester directement la dimension ?"
+solution: "Dimensions[h] renvoie une liste de deux entiers égaux à 4."
+correct: "Deux spins 1/2 engendrent quatre états de base."
+wrong: "Le produit de Kronecker conserve une matrice 2 × 2."
+code: "z=PauliMatrix[3];\nh=KroneckerProduct[z,z];\ne=Sort[Eigenvalues[h]]\nExport[\"niveaux.csv\",List /@ e];\nMean[Flatten[Import[\"niveaux.csv\"]]]\nPlot3D[Cos[x] Cos[y],{x,0,Pi},{y,0,Pi}]"
+url: "https://reference.wolfram.com/language/ref/NDSolve.html https://reference.wolfram.com/language/ref/Manipulate.html"
+recap: "Le produit de Kronecker construit la matrice en base produit. Contrôlez dimensions et trace avant de sauvegarder les niveaux et leurs unités."
+run: false
+---
+
+KroneckerProduct étend les opérateurs locaux à la base produit. TensorProduct conserve les indices séparés, utile avant TensorContract. Pour réutiliser les définitions, placez-les dans un package .wl accessible par Get.

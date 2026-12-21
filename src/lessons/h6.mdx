@@ -1,0 +1,21 @@
+---
+title: "Parallélisme et loi d’Amdahl"
+module: "Calcul haute performance"
+minutes: 12
+lang: "python"
+goal: "Évaluer le gain maximal avant de porter une boucle."
+why: "Une simulation lente peut rester limitée par la lecture des données malgré un noyau très rapide."
+steps: ["Fixez une charge constante et 10 % de temps série.", "Observez le plafonnement même sans coût de communication."]
+action: "Modifiez s à 0,01 en adaptant les deux termes. Comparez à 64 cœurs."
+error: "Changer la taille du problème entre deux mesures confond les mises à l’échelle forte et faible."
+exercise: "Quel gain maximal si s=0,25 ?"
+solution: "Quand p devient très grand, le gain tend vers 1/s, donc quatre."
+correct: "La partie série borne le gain à charge fixe."
+wrong: "Deux fois plus de cœurs divisent toujours le temps par deux."
+code: "for p in (1,2,4,8,64):\n    print(p,1/(.1+.9/p))"
+url: "https://docs.julialang.org/ https://www.openmp.org/"
+recap: "Décomposez le temps en parties série et parallèle. Estimez le plafond théorique puis mesurez le gain réel avec transferts et synchronisations."
+run: true
+---
+
+Avec fraction séquentielle s, le gain idéal à p cœurs est $1/(s+(1-s)/p)$. En Julia, ciblez d’abord les fonctions typées. C++ permet de contrôler les allocations et Fortran facilite le traitement contigu par colonnes. Mesurez aussi le coût des transferts.

@@ -1,0 +1,21 @@
+---
+title: "Plotly, Bokeh et Altair"
+module: "Graphiques et interaction"
+minutes: 15
+lang: "python"
+goal: "Mettre des données au survol sans masquer les unités."
+why: "Une figure interactive facilite l’inspection des points atypiques."
+steps: ["Installez Altair et pandas. Ouvrez energie.html avec accès aux bibliothèques requises.", "Survolez le point central et repérez le lot B."]
+action: "Ajoutez t_s à tooltip et exportez une version statique pour l’article."
+error: "Une exportation interactive peut appeler des scripts externes. Testez le support de diffusion sans connexion."
+exercise: "Pourquoi ne pas déclarer lot en Q ?"
+solution: "Les identifiants de lot n’ont pas d’ordre ni de distance physique."
+correct: "Altair sépare marques et encodages."
+wrong: "Les unités peuvent être omises si le graphique est interactif."
+code: "import pandas as pd, altair as alt\nd=pd.DataFrame({\"t_s\":[1,2,3],\"E_J\":[4,3,2],\"lot\":[\"A\",\"B\",\"A\"]})\nc=alt.Chart(d).mark_point(size=90).encode(\n    x=\"t_s:Q\", y=\"E_J:Q\", shape=\"lot:N\", tooltip=[\"lot\",\"E_J\"])\nc.save(\"energie.html\")"
+url: "https://matplotlib.org/stable/ https://seaborn.pydata.org/ https://colorbrewer2.org/"
+recap: "Explicitez le type des colonnes et la fonction des canaux visuels. Testez infobulles, export, dépendances externes et confidentialité des données embarquées."
+run: false
+---
+
+Plotly Express construit rapidement des figures, Bokeh expose des outils et sources de données, Altair décrit les encodages selon une grammaire déclarative. Distinguez les nombres quantitatifs Q des catégories nominales N.

@@ -1,0 +1,21 @@
+---
+title: "Installer Git et initialiser un dépôt"
+module: "Historique local"
+minutes: 14
+lang: "bash"
+goal: "Configurer son identité et créer une branche principale."
+why: "Un dépôt rend chaque étape de la construction d’un modèle identifiable."
+steps: ["Vérifiez que Git est au moins en version 2.28 pour -b.", "Adaptez l’auteur puis observez une branche main sans commit."]
+action: "Lisez git config --local --list et repérez les deux champs user."
+error: "Une identité Git renseigne les commits. L’accès à GitHub demande une authentification distincte."
+exercise: "Comment savoir où se trouve la racine du dépôt ?"
+solution: "Exécutez git rev-parse --show-toplevel dans un sous-dossier. Le chemin doit finir par spectre."
+correct: "Le dépôt local fonctionne sans serveur."
+wrong: "git init publie automatiquement les fichiers."
+code: "git --version\nmkdir spectre && cd spectre\ngit init -b main\ngit config user.name \"Camille Martin\"\ngit config user.email \"camille@example.org\"\ngit status"
+url: "https://git-scm.com/book/fr/v2"
+recap: "Initialisez le dépôt à la racine du projet, configurez l’auteur et vérifiez branche et fichiers avec git status avant le premier ajout."
+run: false
+---
+
+Installez Git avec `brew install git` ou `sudo apt install git`. Le dossier caché `.git` conserve objets et références. Configurez l’auteur localement pour séparer adresse universitaire et adresse personnelle.

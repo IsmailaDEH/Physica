@@ -1,0 +1,21 @@
+---
+title: "Syntaxe, listes et motifs"
+module: "Notebooks et expressions"
+minutes: 12
+lang: "wolfram"
+goal: "Définir une fonction et la mapper dans un notebook Mathematica."
+why: "Un même modèle peut être évalué symboliquement puis numériquement."
+steps: ["Calculez les niveaux en unités de ℏω.", "Lisez le second élément exact avant la conversion décimale."]
+action: "Évaluez energie[z] puis imposez le motif n_Integer et recommencez avec z libre."
+error: "Les fonctions intégrées commencent souvent par une majuscule. N et E ont un sens réservé."
+exercise: "Quel est le dernier niveau de la liste ?"
+solution: "niveaux[[-1]] vaut 7/2 pour n=3."
+correct: "/@ applique une fonction à chaque élément."
+wrong: "Les parenthèses appellent les fonctions."
+code: "ClearAll[energie, n]\nenergie[n_] := (n + 1/2)\nniveaux = energie /@ Range[0, 3]\nniveaux[[2]]\nN[niveaux]"
+url: "https://reference.wolfram.com/language/ https://www.wolfram.com/language/elementary-introduction/"
+recap: "Crochets pour les fonctions, accolades pour les listes et doubles crochets pour les parties. Gardez les rationnels exacts jusqu’à l’évaluation par N."
+run: false
+---
+
+Évaluez une cellule avec Maj + Entrée. Les arguments sont entre crochets, les listes entre accolades et les indices commencent à un. Le motif `x_` capture un argument. SetDelayed, écrit `:=`, réévalue le membre droit à chaque appel.

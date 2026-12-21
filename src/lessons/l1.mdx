@@ -1,0 +1,21 @@
+---
+title: "Jupyter dans VS Code"
+module: "Boîte à outils"
+minutes: 12
+lang: "bash"
+goal: "Relier un notebook au bon interpréteur."
+why: "Un mauvais noyau explique souvent un module importable au terminal et absent du notebook."
+steps: ["Créez un fichier td.ipynb puis sélectionnez labo.", "Dans la première cellule, évaluez import sys puis sys.executable."]
+action: "Redémarrez et exécutez tout. Comparez le chemin avec python -c \"import sys; print(sys.executable)\" dans le terminal."
+error: "Ne lancez pas automatiquement les cellules d’un notebook inconnu."
+exercise: "Comment identifier les noyaux obsolètes ?"
+solution: "Lancez jupyter kernelspec list et comparez les chemins déclarés aux environnements actifs."
+correct: "Un notebook garde des sorties après fermeture."
+wrong: "Le chemin du fichier fixe à lui seul le noyau."
+code: "python -m pip install ipykernel\npython -m ipykernel install --user --name labo\ncode ."
+url: "https://jupyter.org/ https://code.visualstudio.com/docs/datascience/jupyter-notebooks"
+recap: "Comparez le chemin de l’interpréteur du terminal et celui du noyau. La reproduction doit fonctionner après redémarrage et exécution ordonnée."
+run: false
+---
+
+Ajoutez les extensions Python et Jupyter dans VS Code. Dans l’environnement choisi, installez ipykernel. Le sélecteur en haut à droite du notebook permet de choisir ce noyau.

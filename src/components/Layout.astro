@@ -1,0 +1,111 @@
+---
+import { root, lessons } from '../catalog'
+import House from 'lucide-astro/House'
+import Layers from 'lucide-astro/Layers'
+import Flask from 'lucide-astro/FlaskConical'
+import Bookmark from 'lucide-astro/Bookmark'
+import Search from 'lucide-astro/Search'
+import Moon from 'lucide-astro/Moon'
+import Sun from 'lucide-astro/Sun'
+import Menu from 'lucide-astro/Menu'
+import Close from 'lucide-astro/X'
+import '../style.css'
+import sans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
+const {
+  title = 'Accueil',
+  active = title,
+  description = 'Apprenez les outils numériques du physicien en Master 2. Cours, exercices corrigés et simulations interactives en français.',
+} = Astro.props
+const nav: [string, string, typeof House][] = [
+  ['Accueil', '', House],
+  ['Parcours', '#parcours', Layers],
+  ['Laboratoire', 'laboratoire/', Flask],
+  ['Favoris', 'favoris/', Bookmark],
+]
+---
+
+<!doctype html>
+<html lang="fr" data-base={root} data-count={lessons.length}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title==='Accueil'?'Physica · La physique, par le code':title+' · Physica'}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#172750" />
+    <link rel="icon" href={root + 'atom.svg'} />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin="anonymous" />
+    {import.meta.env.PROD && <link rel="manifest" href={root + 'manifest.webmanifest'} />}
+    <script is:inline>
+      document.documentElement.classList.toggle(
+        'dark',
+        localStorage.getItem('physica.theme') === 'dark',
+      )
+    </script>
+  </head>
+  <body>
+    <a class="sr-only focus:not-sr-only" href="#main">
+      Aller au contenu
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a href={root} class="brand">
+          <img src={root + 'atom.svg'} alt="" width="42" height="42" />
+          Physica
+        </a>
+        <nav id="menu">
+          {nav.map(([label, link, Icon]) => (
+            <a href={root + link} aria-current={active === label ? 'page' : undefined}>
+              <Icon size={18} />
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <button id="search" aria-label="Rechercher">
+            <Search size={18} />
+            <span>Rechercher…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="round" id="theme" aria-label="Mode sombre" aria-pressed="false">
+            <Moon size={21} />
+            <Sun size={21} />
+          </button>
+          <button
+            class="round"
+            id="toggle"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <Menu />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap flex flex-wrap justify-between gap-4">
+      <span>Physica · Master 2 de physique</span>
+      <a href={root + 'progression/'}>Ma progression</a>
+      <span id="offline" role="status"></span>
+    </footer>
+    <dialog id="find" aria-label="Recherche">
+      <div class="flex items-center gap-3 p-5">
+        <Search />
+        <input
+          class="flex-1 min-w-0"
+          type="search"
+          aria-label="Rechercher dans les cours"
+          placeholder="Rechercher une leçon, un outil…"
+          autofocus
+        />
+        <button aria-label="Fermer">
+          <Close />
+        </button>
+      </div>
+      <div id="results"></div>
+    </dialog>
+    <script src="../scripts/global.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+title: "Eigen, Armadillo, BLAS et LAPACK"
+module: "Langages de calcul"
+minutes: 14
+lang: "cpp"
+goal: "Résoudre un problème symétrique sans calculer d’inverse."
+why: "Les routines spécialisées exploitent la structure des matrices physiques."
+steps: ["Compilez avec c++ -I/usr/include/eigen3 sim.cpp -o sim sur une installation Debian.", "Contrôlez les valeurs 1 et 3."]
+action: "Remplacez les deux couplages par zéro et vérifiez la dégénérescence."
+error: "Un solveur auto-adjoint lit un triangle. Vérifiez explicitement la symétrie des données."
+exercise: "Quels invariants simples tester ?"
+solution: "La somme des niveaux vaut la trace 4, leur produit vaut le déterminant 3."
+correct: "BLAS fournit des opérations sur vecteurs et matrices."
+wrong: "Toute matrice carrée est auto-adjointe."
+code: "#include <Eigen/Eigenvalues>\n#include <iostream>\nint main(){\n  Eigen::Matrix2d H; H << 2,1,1,2;\n  Eigen::SelfAdjointEigenSolver<Eigen::Matrix2d> s(H);\n  std::cout << s.eigenvalues();\n}"
+url: "https://docs.sciml.ai/ https://plutojl.org/"
+recap: "Exploitez la symétrie du modèle et choisissez la routine adaptée. Vérifiez résidus, somme et produit des valeurs propres sur une petite matrice."
+run: false
+---
+
+BLAS fournit notamment les produits de matrices. LAPACK apporte factorisations et problèmes spectraux. En C++, Armadillo expose `arma::eig_sym` et Eigen propose SelfAdjointEigenSolver. Installez les en-têtes Eigen puis adaptez le chemin de compilation.

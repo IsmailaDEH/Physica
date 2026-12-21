@@ -1,0 +1,21 @@
+---
+title: "Calcul symbolique avec SymPy"
+module: "Solveurs"
+minutes: 13
+lang: "python"
+goal: "Dériver et normaliser une gaussienne."
+why: "Une expression exacte fournit une référence pour tester les quadratures."
+steps: ["Créez deux symboles avec leurs domaines.", "Intégrez le carré réel et repérez le facteur 2 devant a."]
+action: "Évaluez la norme pour a=1/2 avec sp.Rational(1,2)."
+error: "Le symbole ^ est un XOR en Python. Utilisez ** pour les puissances."
+exercise: "Par quel facteur multiplier g pour obtenir une norme unité ?"
+solution: "Divisez par la racine de l’intégrale du carré. Le facteur est (2a/π) puissance 1/4."
+correct: "La norme au carré intègre le module au carré."
+wrong: "Une gaussienne quelconque est déjà normalisée."
+code: "import sympy as sp\nx = sp.Symbol(\"x\", real=True)\na = sp.Symbol(\"a\", positive=True)\ng = sp.exp(-a*x**2)\nprint(sp.diff(g,x))\nprint(sp.integrate(g**2,(x,-sp.oo,sp.oo)))"
+url: "https://docs.scipy.org/doc/scipy/ https://docs.sympy.org/"
+recap: "Travaillez avec des nombres exacts et des hypothèses explicites. Dérivez avec diff, intégrez avec integrate et vérifiez les limites avant de passer au numérique."
+run: true
+---
+
+Déclarez les hypothèses avant de simplifier. Pour $a>0$, l’intégrale de $\exp(-a x^2)$ vaut $\sqrt{\pi/a}$. Une fonction d’onde doit être normalisée via son module carré.

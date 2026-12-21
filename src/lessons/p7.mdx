@@ -1,0 +1,21 @@
+---
+title: "LAMMPS et GROMACS"
+module: "Optique et milieux continus"
+minutes: 14
+lang: "python"
+goal: "Extraire un coefficient de diffusion d’une trajectoire."
+why: "La moyenne du déplacement carré relie mouvement microscopique et transport."
+steps: ["Utilisez des nanosecondes et des nanomètres carrés.", "Divisez la pente par six et indiquez les unités."]
+action: "Refaites l’ajustement sans le premier point et comparez la pente. Sur une trajectoire réelle, déplacez les deux bornes de la fenêtre."
+error: "À temps court, le régime balistique donne une croissance quadratique."
+exercise: "Quelle valeur obtiendrait-on pour un mouvement plan avec la même pente ?"
+solution: "Divisez 0,6 par quatre en dimension deux, soit 0,15 nm²/ns."
+correct: "Le facteur géométrique vaut deux fois la dimension."
+wrong: "La MSD croît toujours linéairement dès le premier pas."
+code: "import numpy as np\nt=np.array([2.,3.,4.,5.])\nmsd=np.array([1.2,1.8,2.4,3.0])\na,b=np.polyfit(t,msd,1)\nprint(a/6)"
+url: "https://meep.readthedocs.io/ https://mpb.readthedocs.io/ https://www.ansys.com/products/optics"
+recap: "Après dépliement et correction de dérive, identifiez le régime diffusif. En dimension d, divisez la pente du déplacement carré moyen par 2d."
+run: true
+---
+
+LAMMPS traite de nombreux modèles de matériaux et GROMACS est fréquent en dynamique biomoléculaire. En dimension trois, le régime diffusif isotrope vérifie $\mathrm{MSD}(t)\sim 6Dt$. Dépliez les trajectoires périodiques et retirez la dérive globale.

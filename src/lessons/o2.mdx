@@ -1,0 +1,21 @@
+---
+title: "ITensor, TeNPy et ALPS"
+module: "Hamiltoniens de recherche"
+minutes: 14
+lang: "text"
+goal: "Préparer une étude de convergence DMRG sur une chaîne de Heisenberg."
+why: "L’énergie varie avec la taille de chaîne, le nombre de balayages et le rang maximal."
+steps: ["Sur deux sites, contrôlez le singulet à −3/4.", "À longueur fixée, augmentez la dimension de lien et surveillez la variance de H."]
+action: "Dans l’exemple DMRG de la bibliothèque choisie, reproduisez la suite de rangs avant de doubler L."
+error: "Remplacer chaque spin par une matrice de Pauli brute multiplie l’énergie par quatre."
+exercise: "Quelle énergie pour le triplet de deux spins ?"
+solution: "Avec S total égal à 1, la moitié de 2 − 3/4 − 3/4 vaut 1/4."
+correct: "La variance est nulle pour un état propre exact."
+wrong: "Le rang maximal fixe directement la longueur de la chaîne."
+code: "H = somme des produits S(i) · S(i+1)\nL = 2, 4, 8, 16\nDimension de lien = 8, 16, 32\nMesures = énergie, variance, corrélation centrale"
+url: "https://itensor.org/ https://tenpy.readthedocs.io/ https://alps.comp-phys.org/"
+recap: "Fixez les bords, le secteur et la convention de spin. Validez un système court avant de tester la convergence en rang et en nombre de balayages."
+run: false
+---
+
+ITensor en Julia et TeNPy en Python manipulent des MPS. ALPS fournit des algorithmes et des exemples de référence. Fixez des spins 1/2, des bords ouverts et J=1. Utilisez le secteur de projection totale nulle pour une longueur paire.

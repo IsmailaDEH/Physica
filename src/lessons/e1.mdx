@@ -1,0 +1,21 @@
+---
+title: "Interface, Live Scripts et fonctions"
+module: "Du script aux matrices"
+minutes: 14
+lang: "matlab"
+goal: "Organiser une analyse sans dépendre du Workspace."
+why: "Un ancien paramètre oublié dans l’espace de travail peut modifier une courbe."
+steps: ["Enregistrez le script avec la fonction locale en fin de fichier.", "Exécutez Run et repérez le passage par 1/e à 2 s."]
+action: "Dans un Live Script, ajoutez une section avec %% puis testez tau=1 en changeant le second argument."
+error: "Un fichier plot.m local peut masquer la fonction fournie. Vérifiez avec which plot -all."
+exercise: "Où apparaît tau pendant le calcul ?"
+solution: "Le paramètre appartient à signal. Arrêtez-vous à un point d’arrêt dans la fonction pour l’inspecter."
+correct: "La fonction dispose de son propre espace de variables."
+wrong: "Tout argument devient global."
+code: "t=0:0.1:4;\ny=signal(t,2);\nplot(t,y); xlabel('t (s)')\nfunction y=signal(t,tau)\n    y=exp(-t/tau);\nend"
+url: "https://www.mathworks.com/help/matlab/ https://numpy.org/doc/stable/user/numpy-for-matlab-users.html"
+recap: "Un script partage son espace de travail. Une fonction isole entrées et sorties. Le Live Script réunit code, commentaires et résultats pour la relecture."
+run: false
+---
+
+Dans MATLAB, Current Folder indique le répertoire actif, Command Window évalue une instruction et Workspace liste les variables. Un script .m partage ces variables. Une fonction reçoit ses arguments dans un espace distinct. Le Live Editor associe texte et sorties dans un .mlx.

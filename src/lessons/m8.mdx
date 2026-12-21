@@ -1,0 +1,21 @@
+---
+title: "perf, gprof, Valgrind et gdb"
+module: "Diagnostic"
+minutes: 16
+lang: "bash"
+goal: "Séparer profilage, erreurs mémoire et débogage."
+why: "Un indice hors limites peut produire un spectre plausible mais faux."
+steps: ["Reprenez la somme séquentielle sans OpenMP et inspectez la variable s.", "Vérifiez la production de gmon.out puis consultez le profil."]
+action: "Pour la mesure finale, recompilez sans -pg et comparez avec perf stat si le système autorise les compteurs."
+error: "Un programme de quelques microsecondes fournit trop peu d’échantillons. Répétez une charge représentative."
+exercise: "Pourquoi garder -g dans une version optimisée ?"
+solution: "Les symboles aident à rattacher les adresses chaudes au code source malgré les transformations du compilateur."
+correct: "Valgrind peut signaler une lecture invalide."
+wrong: "gprof certifie l’absence de fuite mémoire."
+code: "gcc -g -O0 somme.c -o debug\nvalgrind --leak-check=full ./debug\ngdb ./debug\n# dans gdb : break main, run, next, quit\ngcc -pg -O2 somme.c -o profil\n./profil && gprof profil gmon.out\nperf stat ./profil"
+url: "https://valgrind.org/docs/ https://sourceware.org/gdb/current/onlinedocs/gdb/"
+recap: "Testez la mémoire avec Valgrind et le déroulement avec gdb avant le profilage. Mesurez le programme optimisé sur une charge suffisamment longue."
+run: false
+---
+
+Sous Linux, compilez avec symboles. Valgrind Memcheck signale des accès invalides. Dans gdb, utilisez break, run, next et print pour suivre une valeur. Une fois le résultat correct, mesurez avec perf ou une construction instrumentée pour gprof.

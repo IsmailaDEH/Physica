@@ -1,0 +1,21 @@
+---
+title: "Figure, axes, styles et annotations"
+module: "Construire une figure"
+minutes: 17
+lang: "python"
+goal: "Produire une courbe légendée avec unités et formule."
+why: "Une fonction d’onde change de signe alors que sa densité reste positive."
+steps: ["Créez un axe puis tracez le premier état excité à un facteur près.", "Suivez la flèche vers le zéro central."]
+action: "Tracez également le carré de l’amplitude. Vérifiez sa parité."
+error: "Le rendu text.usetex nécessite une installation LaTeX locale. MathText suffit ici."
+exercise: "Comment désigner explicitement la densité dans la légende ?"
+solution: "Passez label=r\"$\\vert\\psi_1\\vert^2$\" au second tracé avant ax.legend()."
+correct: "Axes possède ses limites et ses étiquettes."
+wrong: "Figure désigne toujours une seule courbe."
+code: "import matplotlib.pyplot as plt\nimport numpy as np\nx=np.linspace(-4,4,300)\nwith plt.style.context(\"ggplot\"):\n    fig,ax=plt.subplots()\n    ax.plot(x,x*np.exp(-x*x/2),label=r\"$\\psi_1$\")\n    ax.annotate(\"nœud\",(0,0),xytext=(0.6,-.3),\n                arrowprops=dict(arrowstyle=\"->\"))\n    ax.set(xlabel=\"x / a\",ylabel=\"Amplitude\")\n    ax.legend()"
+url: "https://matplotlib.org/stable/users/explain/ https://matplotlib.org/stable/gallery/"
+recap: "Figure organise la page, Axes porte les données. Nommez les unités, reliez la légende aux artistes et ancrez les annotations sur les points mesurés."
+run: true
+---
+
+Figure contient la page, Axes la zone de données. Le moteur MathText reconnaît une partie de LaTeX entre dollars. Activez un style dans un contexte local pour isoler la mise en forme.

@@ -1,0 +1,44 @@
+---
+import Layout from '../../components/Layout.astro'
+import Items from '../../components/Items.astro'
+import Bookmark from '../../components/Bookmark.astro'
+import { tracks, root, duration } from '../../catalog'
+import Arrow from 'lucide-astro/ArrowRight'
+export function getStaticPaths() {
+  return tracks.map((t) => ({ params: { id: t.id }, props: { t } }))
+}
+const { t } = Astro.props
+---
+
+<Layout title={t.name} active="Parcours" description={t.desc}>
+  <div class="narrow">
+    <div class="crumb">
+      <a href={root}>Accueil</a> / <a href={root + '#parcours'}>Parcours</a> / {t.id.toUpperCase()}
+    </div>
+    <section class="overview" style={'--tint:' + t.tint + ';--ink:' + t.ink}>
+      <img src={root + 'art/' + t.id + '.svg'} alt="" width="210" height="160" />
+      <div class="mono">
+        Parcours {t.id} · {duration(t.minutes)} · {t.items.length} leçons
+      </div>
+      <h1>{t.name}</h1>
+      <p>{t.desc}</p>
+      <div class="flex items-center gap-4">
+        <a class="primary" data-start href={t.items[0]?.href}>
+          Commencer <Arrow size={18} />
+        </a>
+        <Bookmark id={t.id} name={t.name} />
+      </div>
+    </section>
+    <Items t={t} />
+  </div>
+  <script>
+    const start = document.querySelector<HTMLAnchorElement>('[data-start]')!
+    const lines = [...document.querySelectorAll<HTMLAnchorElement>('.line a')]
+    const done: string[] = JSON.parse(localStorage['physica.done'] || '[]')
+    const next = lines.find((a) => !done.includes(a.parentElement!.dataset.lesson!))
+    if (lines.some((a) => done.includes(a.parentElement!.dataset.lesson!))) {
+      start.href = (next || lines[0]).href
+      start.firstChild!.textContent = next ? 'Reprendre' : 'Revoir'
+    }
+  </script>
+</Layout>

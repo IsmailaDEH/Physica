@@ -1,0 +1,21 @@
+---
+title: "SQLite et PostgreSQL"
+module: "Stockage"
+minutes: 15
+lang: "sql"
+goal: "Créer une table de mesures qui interdit les doublons."
+why: "Une retransmission réseau peut ajouter deux fois le même échantillon."
+steps: ["Exécutez le SQL dans une base de test vide.", "Répétez l’insertion et observez le refus du doublon."]
+action: "Ajoutez un second échantillon indexé 2 à 0,58 V et relancez uniquement le SELECT."
+error: "Une valeur manquante diffère d’une tension nulle. Conservez une trace des échecs d’acquisition."
+exercise: "Quelle moyenne pour ces deux points ?"
+solution: "La somme vaut 1 V pour deux mesures, donc 0,50 V."
+correct: "Une clé composée peut identifier une mesure."
+wrong: "L’index numérique seul est unique entre toutes les campagnes."
+code: "CREATE TABLE mesure (\n campagne TEXT NOT NULL, i INTEGER NOT NULL,\n tension_v REAL NOT NULL,\n PRIMARY KEY(campagne,i));\nINSERT INTO mesure VALUES ('A',1,0.42);\nSELECT campagne, AVG(tension_v) FROM mesure GROUP BY campagne;"
+url: "https://www.sqlite.org/ https://www.postgresql.org/docs/"
+recap: "Utilisez une clé stable par échantillon, inscrivez les unités dans le schéma et contrôlez les doublons avant toute agrégation."
+run: false
+---
+
+SQLite convient à un fichier local. PostgreSQL gère un service multi-utilisateur. Une clé primaire composée identifie une mesure par campagne et index. Précisez l’unité dans le schéma et utilisez des paramètres liés dans les applications.

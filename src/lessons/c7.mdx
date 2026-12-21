@@ -1,0 +1,21 @@
+---
+title: "EDP de diffusion sur un anneau"
+module: "Solveurs"
+minutes: 13
+lang: "python"
+goal: "Construire un Laplacien périodique stable."
+why: "La conduction thermique conserve la chaleur totale sur un anneau isolé."
+steps: ["Déposez une impulsion au centre.", "Après 40 échanges entre voisins, contrôlez masse et positivité."]
+action: "Testez r=0,6. Observez les oscillations de signe même si la somme reste presque constante."
+error: "La conservation seule ne démontre ni stabilité ni précision."
+exercise: "Quel pas de temps choisir si on divise le pas spatial par deux ?"
+solution: "Divisez le pas temporel par quatre pour garder r constant."
+correct: "np.roll relie les bords opposés."
+wrong: "Un pas spatial plus fin autorise un pas temporel supérieur ici."
+code: "import numpy as np\nu = np.zeros(51); u[25] = 1\nfor k in range(40):\n    u += .4*(np.roll(u,1)-2*u+np.roll(u,-1))\nprint(u.sum(), u.max(), u.min())"
+url: "https://docs.scipy.org/doc/scipy/ https://docs.sympy.org/"
+recap: "Sur un anneau, les décalages circulaires fournissent les deux voisins. En diffusion explicite 1D, gardez DΔt/Δx² ≤ 1/2."
+run: true
+---
+
+Un pas d’Euler explicite ajoute le Laplacien discret multiplié par $r=D\Delta t/\Delta x^2$. En dimension un, la condition $r\leq 1/2$ empêche l’amplification des modes courts.

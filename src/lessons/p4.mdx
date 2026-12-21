@@ -1,0 +1,21 @@
+---
+title: "Cobaya, emcee et dynesty"
+module: "Cosmologie et inférence"
+minutes: 13
+lang: "python"
+goal: "Distinguer échantillonnage du posterior et calcul de l’évidence."
+why: "La comparaison bayésienne de modèles dépend de la largeur des a priori."
+steps: ["Combinez une loi a priori centrée réduite et une mesure 2 ± 1.", "Calculez l’espérance postérieure sur la grille et comparez à 1."]
+action: "Élargissez l’a priori à σ=3. Le résultat doit se rapprocher de la mesure."
+error: "L’évidence exige les constantes de normalisation omises dans un rapport de posterior."
+exercise: "Quelle variance analytique dans le premier cas ?"
+solution: "Les précisions s’ajoutent. Deux précisions unité donnent une variance de 1/2."
+correct: "Le posterior dépend de l’a priori."
+wrong: "Un histogramme MCMC normalisé fournit directement l’évidence."
+code: "import numpy as np\nx=np.linspace(-5,5,5001)\np=np.exp(-x*x/2-(x-2)**2/2)\np/=np.trapezoid(p,x)\nprint(np.trapezoid(x*p,x))"
+url: "https://docs.astropy.org/ https://healpy.readthedocs.io/ https://camb.readthedocs.io/ https://class-code.net/"
+recap: "La vraisemblance et l’a priori déterminent la distribution postérieure. Vérifiez les moments sur un cas analytique et les normalisations avant de calculer une évidence."
+run: true
+---
+
+Cobaya coordonne théorie et vraisemblances cosmologiques. emcee propose un MCMC en ensemble. dynesty utilise l’échantillonnage imbriqué pour estimer l’évidence. Validez d’abord un modèle gaussien résoluble à la main.

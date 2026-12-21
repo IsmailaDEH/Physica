@@ -1,0 +1,21 @@
+---
+title: "Slurm, PBS et modules"
+module: "Accès au cluster"
+minutes: 15
+lang: "bash"
+goal: "Soumettre une tâche avec une allocation cohérente."
+why: "Le nœud de connexion sert à préparer les tâches. L’ordonnanceur attribue les ressources de calcul."
+steps: ["Adaptez le module puis enregistrez job.sh. Soumettez avec sbatch job.sh.", "Notez l’identifiant et vérifiez la sortie slurm-ID.out."]
+action: "Pour PBS Pro, remplacez les directives par #PBS -l select=1:ncpus=4:mem=2gb et #PBS -l walltime=00:10:00, rejoignez PBS_O_WORKDIR et lancez python directement avec quatre threads."
+error: "Une directive placée après une première commande peut être ignorée. Consultez la documentation locale."
+exercise: "Comment annuler une soumission Slurm erronée ?"
+solution: "Contrôlez votre numéro avec squeue -u \"$USER\" puis lancez scancel suivi de votre identifiant de tâche."
+correct: "La mémoire réservée doit couvrir le pic réel."
+wrong: "Demander quatre CPU parallélise automatiquement Python."
+code: "#!/bin/bash\n#SBATCH --time=00:10:00\n#SBATCH --cpus-per-task=4\n#SBATCH --mem=2G\nmodule load python\nexport OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK\nsrun python analyse.py"
+url: "https://code.visualstudio.com/docs/remote/ssh https://www.openssh.com/manual.html"
+recap: "Réservez temps, mémoire et CPU dans le script. Chargez les modules du site et adaptez le nombre de threads à l’allocation réelle."
+run: false
+---
+
+Inspectez `module avail` et choisissez la version Python fournie. Sous Slurm, sbatch soumet et squeue affiche la file. Sous PBS Pro, utilisez qsub et qstat avec les directives PBS correspondantes.

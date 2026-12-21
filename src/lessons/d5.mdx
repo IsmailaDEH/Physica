@@ -1,0 +1,21 @@
+---
+title: "Barres d’erreur et export vectoriel"
+module: "Diffusion"
+minutes: 15
+lang: "python"
+goal: "Préparer une figure de 85 mm pour une revue."
+why: "Les barres rendent visibles les incertitudes sans masquer les points."
+steps: ["Fixez les dimensions puis renseignez les erreurs verticales.", "Vérifiez la place des libellés à taille finale."]
+action: "Exécutez localement pour récupérer mesure.pdf. Dans le laboratoire, inspectez la prévisualisation PNG."
+error: "bbox_inches=\"tight\" peut modifier la taille physique finale."
+exercise: "Quelle largeur choisir pour une double colonne de 170 mm ?"
+solution: "170/25,4 donne environ 6,69 pouces."
+correct: "yerr exprime les incertitudes en unités de y."
+wrong: "Augmenter le DPI épaissit automatiquement les traits PDF."
+code: "import matplotlib.pyplot as plt\nf,a=plt.subplots(figsize=(85/25.4,2.4),layout=\"constrained\")\na.errorbar([1,2,3],[2,4,5],yerr=[.2,.4,.3],\n    fmt=\"o\",capsize=3,label=\"± 1 σ\")\na.set(xlabel=\"I (mA)\",ylabel=\"U (V)\")\na.legend(); f.savefig(\"mesure.pdf\")"
+url: "https://matplotlib.org/stable/api/animation_api.html https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html"
+recap: "Fixez la largeur en pouces dès la création, explicitez les incertitudes et relisez le PDF à taille physique. Adaptez le DPI des éléments raster."
+run: true
+---
+
+Matplotlib exprime les dimensions en pouces. Divisez les millimètres par 25,4. PDF ou SVG préserve la géométrie des traits vectoriels. Les pixels restent pertinents pour les cartes raster.

@@ -1,0 +1,21 @@
+---
+title: "venv, conda, uv et Jupyter"
+module: "Environnement Python"
+minutes: 14
+lang: "bash"
+goal: "Installer et vérifier un noyau de calcul isolé."
+why: "Deux stages peuvent requérir des versions incompatibles de SciPy."
+steps: ["Créez un environnement dans un dossier vide puis activez-le.", "Ouvrez un notebook Python et exécutez import sys puis print(sys.executable)."]
+action: "Redémarrez le noyau, relancez les cellules dans l’ordre et repérez .venv dans le chemin."
+error: "Des cellules exécutées dans le désordre peuvent conserver des variables périmées."
+exercise: "Comment retrouver les dépendances installées avec pip ?"
+solution: "Lancez python -m pip freeze > requirements.txt dans l’environnement et notez aussi la version Python."
+correct: "Le noyau détermine quelles bibliothèques sont accessibles."
+wrong: "Chaque notebook crée automatiquement un environnement vierge."
+code: "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy jupyterlab\npython -m jupyterlab"
+url: "https://docs.python.org/fr/3/tutorial/venv.html https://docs.astral.sh/uv/ https://docs.conda.io/"
+recap: "Un projet, un environnement identifié et un noyau vérifié. Conservez les versions et relancez le notebook depuis un état vide."
+run: false
+---
+
+Un environnement associe un interpréteur à ses bibliothèques. Sous Linux ou macOS, partez de Python 3.12. Avec conda, utilisez `conda create -n td python=3.12` puis `conda activate td`. Avec uv, préférez `uv init`, `uv add numpy jupyterlab` puis `uv run jupyter lab`. Voici la voie standard venv.

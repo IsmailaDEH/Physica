@@ -1,0 +1,21 @@
+---
+title: "Optimisation et ajustement pondéré"
+module: "Solveurs"
+minutes: 16
+lang: "python"
+goal: "Estimer une constante de décroissance et son incertitude."
+why: "Des comptages ne possèdent pas tous la même précision."
+steps: ["Initialisez A et τ positifs près des échelles observées.", "Lisez τ autour de 2 puis l’erreur estimée sur ce paramètre."]
+action: "Doublez toutes les erreurs absolues. Vérifiez que les paramètres changent peu tandis que leurs erreurs doublent."
+error: "Une covariance locale est fragile près d’une borne ou avec des paramètres dégénérés."
+exercise: "Combien de degrés de liberté pour cinq mesures indépendantes et deux paramètres identifiables ?"
+solution: "Il en reste trois. Comparez le χ² à cette échelle avec prudence vu le faible effectif."
+correct: "Une grande incertitude diminue le poids du point."
+wrong: "sigma reçoit directement les variances."
+code: "import numpy as np\nfrom scipy.optimize import curve_fit\nt = np.arange(5.)\ny = [5.1,3.0,1.9,1.1,.7]\ndef f(t,A,tau): return A*np.exp(-t/tau)\np,C = curve_fit(f,t,y,p0=[5,2],bounds=(0,np.inf),\n    sigma=[.2]*5,absolute_sigma=True)\nprint(p, np.sqrt(np.diag(C)))"
+url: "https://docs.scipy.org/doc/scipy/ https://docs.sympy.org/"
+recap: "Donnez des écarts-types à curve_fit et contrôlez unités, bornes, résidus et covariance. Une bonne superposition graphique ne suffit pas à identifier chaque paramètre."
+run: true
+---
+
+`curve_fit` minimise la somme des résidus au carré pondérés par $1/\sigma_i^2$. Avec des écarts-types absolus connus, `absolute_sigma=True` garde leur échelle pour la covariance locale. Examinez aussi les résidus normalisés.

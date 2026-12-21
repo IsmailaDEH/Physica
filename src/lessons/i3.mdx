@@ -1,0 +1,21 @@
+---
+title: "PennyLane et gradients"
+module: "Circuits et mesures"
+minutes: 15
+lang: "python"
+goal: "Différencier une espérance paramétrée."
+why: "Les algorithmes variationnels ajustent des angles pour minimiser une énergie."
+steps: ["Installez PennyLane puis reliez la fonction au simulateur.", "Comparez le gradient à −sin(π/2)."]
+action: "Essayez θ=π puis vérifiez que le gradient s’annule au minimum."
+error: "Un gradient nul peut aussi correspondre à un maximum."
+exercise: "Que vaut la dérivée pour θ=0 ?"
+solution: "−sin(0)=0 alors que l’énergie vaut +1, son maximum."
+correct: "La règle de décalage évalue des circuits voisins."
+wrong: "Un minimum possède toujours une énergie nulle."
+code: "import pennylane as qml\nfrom pennylane import numpy as np\ndev=qml.device(\"default.qubit\",wires=1)\n@qml.qnode(dev,diff_method=\"parameter-shift\")\ndef cost(t):\n    qml.RY(t,wires=0)\n    return qml.expval(qml.PauliZ(0))\nprint(qml.grad(cost)(np.array(np.pi/2,requires_grad=True)))"
+url: "https://quantum.cloud.ibm.com/docs/ https://quantumai.google/cirq"
+recap: "Le QNode expose une espérance paramétrée. Vérifiez la dérivée par décalage sur une fonction analytique avant d’optimiser un circuit plus long."
+run: false
+---
+
+Un QNode lie une fonction de circuit à un périphérique. Sur default.qubit sans échantillonnage fini, la rotation Y donne $\langle Z\rangle=\cos\theta$. La règle de décalage utilise deux circuits décalés de ±π/2.

@@ -1,0 +1,21 @@
+---
+title: "FeynArts, FeynCalc et Cadabra"
+module: "Particules et champs"
+minutes: 14
+lang: "wolfram"
+goal: "Vérifier une conservation avant un calcul symbolique."
+why: "Un signe de métrique incohérent peut invalider une amplitude malgré une simplification correcte."
+steps: ["En quatre dimensions, comparez la première sortie à quatre fois la métrique.", "Contractez ensuite les métriques et vérifiez la dimension."]
+action: "Écrivez le même calcul avec indices covariants et contravariants explicites sur papier avant tout transfert vers Cadabra."
+error: "Les objets GA et GAD renvoient à des conventions dimensionnelles différentes."
+exercise: "Quelle est la trace de l’identité de Dirac en représentation usuelle 4D ?"
+solution: "La matrice identité possède quatre entrées diagonales unité. Sa trace vaut quatre."
+correct: "Une contraction dépend des conventions d’indices."
+wrong: "La trace de deux matrices gamma est toujours nulle."
+code: "Needs[\"FeynCalc`\"]\nDiracSimplify[DiracTrace[GA[mu,nu]]]\nContract[MT[mu,nu] MT[mu,nu]]"
+url: "https://madgraph.physics.illinois.edu/ https://pythia.org/ https://geant4.web.cern.ch/ https://root.cern/"
+recap: "Définissez convention métrique, dimension et orientation des quadrivecteurs. Contrôlez les traces et les contractions sur une identité simple."
+run: false
+---
+
+FeynArts génère des diagrammes et amplitudes. FeynCalc, dans Mathematica, simplifie notamment les traces de Dirac. Cadabra traite les indices et symétries tensorielles. Fixez toutes les impulsions et la signature avant de contracter.

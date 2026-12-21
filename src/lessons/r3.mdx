@@ -1,0 +1,21 @@
+---
+title: "PyVista, Mayavi et Blender"
+module: "Scènes et animation"
+minutes: 14
+lang: "python"
+goal: "Extraire une isosurface avant un rendu 3D."
+why: "Une densité volumique dépend fortement du seuil choisi pour la représenter."
+steps: ["Extrayez les points de rayon carré 100.", "Importez dans Blender et contrôlez que les bornes restent proches de ±10."]
+action: "Passez l’iso-valeur à 25 et comparez les diamètres."
+error: "Un lissage esthétique peut modifier les extrêmes d’une surface. Mesurez avant transformation."
+exercise: "Par quel facteur idéal varie l’aire ?"
+solution: "Diviser le rayon par deux divise l’aire par quatre."
+correct: "Le seuil détermine ici le rayon."
+wrong: "Le STL préserve toujours les valeurs scalaires de départ."
+code: "import pyvista as pv\ng=pv.ImageData(dimensions=(31,31,31),origin=(-15,-15,-15))\ng[\"r2\"]=(g.points**2).sum(axis=1)\ns=g.contour([100],scalars=\"r2\")\nprint(s.bounds)\ns.save(\"sphere.stl\")"
+url: "https://docs.pyvista.org/ https://docs.enthought.com/mayavi/mayavi/ https://www.blender.org/"
+recap: "Documentez grille, origine, unité et iso-valeur. Vérifiez les bornes du maillage avant et après export, puis distinguez rendu et mesure."
+run: false
+---
+
+PyVista et Mayavi reposent sur VTK pour visualiser des données scientifiques. Blender peut ensuite éclairer un maillage exporté. Conservez les unités, axes et niveaux d’iso-valeur dans la légende, car un fichier STL ne porte pas ces informations de façon fiable.

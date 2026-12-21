@@ -1,0 +1,21 @@
+---
+title: "Zotero, BibTeX et BibLaTeX"
+module: "Composer en LaTeX"
+minutes: 15
+lang: "latex"
+goal: "Citer une source primaire depuis une bibliothèque contrôlée."
+why: "Un rapport doit permettre de retrouver la méthode originale et son domaine de validité."
+steps: ["Remplacez ising1925 par la clé réelle du fichier.", "Exécutez pdflatex, biber main, puis deux fois pdflatex sur main.tex."]
+action: "Modifiez le style en ajoutant style=authoryear aux options de biblatex et recompilez."
+error: "Une clé valide peut référencer une mauvaise édition. Vérifiez les métadonnées et le texte cité."
+exercise: "Pourquoi une entrée reste-t-elle invisible ?"
+solution: "Une bibliographie filtre les sources non citées. Ajoutez une citation pertinente ou \\nocite{cle} pour une liste de lectures."
+correct: "Biber traite ici les références."
+wrong: "Le DOI est toujours la clé BibTeX."
+code: "\\documentclass{article}\n\\usepackage[backend=biber]{biblatex}\n\\addbibresource{refs.bib}\n\\begin{document}\nVoir \\cite{ising1925}.\n\\printbibliography\n\\end{document}"
+url: "https://www.overleaf.com/learn https://ctan.org/"
+recap: "Un identifiant bibliographique contrôlé devient une notice puis une clé locale. Sélectionnez un seul couple de traitement et conservez le fichier .bib."
+run: false
+---
+
+Ajoutez l’article dans Zotero par DOI, vérifiez auteurs et pages puis exportez refs.bib. BibLaTeX utilise souvent Biber. Avec BibTeX classique, choisissez plutôt `\bibliographystyle{plain}` et `\bibliography{refs}` en fin de document.

@@ -1,0 +1,21 @@
+---
+title: "Gmsh, FEniCS, COMSOL et OpenFOAM"
+module: "Optique et milieux continus"
+minutes: 14
+lang: "text"
+goal: "Spécifier un problème aux limites avant le maillage."
+why: "Une erreur d’étiquette de bord peut produire une solution régulière mais physiquement incorrecte."
+steps: ["Dessinez le carré et affectez quatre groupes physiques de bord distincts.", "Pour FEniCS, intégrez le produit des gradients de u et de la fonction test sur le domaine."]
+action: "Tracez la solution le long de la diagonale dans ParaView et comparez à la coordonnée x."
+error: "Des conditions de Neumann seules laissent ici une constante arbitraire."
+exercise: "Quelle solution satisfait toutes les conditions proposées ?"
+solution: "u(x,y)=x a un Laplacien nul, les bonnes valeurs aux extrémités et une dérivée y nulle."
+correct: "Le maillage doit préserver les groupes de bord."
+wrong: "Le flux vertical est imposé à un."
+code: "Domaine : carré unité\nÉquation : −Δu = 0\nu = 0 à gauche, u = 1 à droite\nFlux normal nul en haut et en bas"
+url: "https://meep.readthedocs.io/ https://mpb.readthedocs.io/ https://www.ansys.com/products/optics"
+recap: "Spécifiez l’équation, les groupes de bord et les conditions imposées. Validez sur une solution analytique avant de raffiner une géométrie réelle."
+run: false
+---
+
+Gmsh génère le maillage et ses groupes physiques. FEniCS et COMSOL permettent une approche par éléments finis. OpenFOAM utilise notamment les volumes finis en mécanique des fluides. Dans ParaView ou VisIt, vérifiez groupes et normales avant d’interpréter les champs.

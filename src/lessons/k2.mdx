@@ -1,0 +1,21 @@
+---
+title: "Régression avec scikit-learn"
+module: "Apprentissage automatique"
+minutes: 17
+lang: "python"
+goal: "Valider un modèle sur des données tenues à l’écart."
+why: "Des mesures d’un même échantillon peuvent créer une fuite entre entraînement et test."
+steps: ["Installez scikit-learn localement. Réservez les cinq abscisses extrêmes.", "Mesurez l’erreur absolue moyenne en extrapolation."]
+action: "Augmentez alpha à 100 et inspectez les prédictions sur les cinq valeurs réservées."
+error: "Une séparation aléatoire de points voisins peut surestimer la généralisation."
+exercise: "Comment traiter dix mesures par sujet ?"
+solution: "Gardez toutes les mesures d’un sujet dans un même groupe avec GroupKFold."
+correct: "Le test final doit rester indépendant du réglage."
+wrong: "Le test final sert à choisir alpha."
+code: "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nx=np.arange(20.).reshape(-1,1); y=2*x[:,0]+1\nm=make_pipeline(StandardScaler(),Ridge(alpha=.01))\nm.fit(x[:15],y[:15])\nprint(np.mean(abs(m.predict(x[15:])-y[15:])))"
+url: "https://scikit-learn.org/stable/ https://pytorch.org/tutorials/"
+recap: "Séparez les lots physiques avant le prétraitement. Ajustez toutes les transformations sur l’apprentissage et réservez une évaluation indépendante."
+run: false
+---
+
+Séparez les lots physiques avant tout ajustement. Un pipeline calcule les paramètres de standardisation sur le seul apprentissage. Réservez le test final et utilisez une validation interne pour régler la régularisation.

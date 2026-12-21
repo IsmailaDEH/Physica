@@ -1,0 +1,21 @@
+---
+title: "Compiler C et C++ avec Make et CMake"
+module: "Langages de calcul"
+minutes: 15
+lang: "cmake"
+goal: "Construire un exécutable et suivre ses dépendances."
+why: "Un résultat numérique doit rester associé aux options du compilateur."
+steps: ["Dupliquez le programme minimal dans sim.cpp. Enregistrez le bloc dans CMakeLists.txt.", "Lancez cmake -S . -B build puis cmake --build build."]
+action: "Modifiez uniquement sim.cpp puis reconstruisez en mode verbose. Identifiez la cible recompilée."
+error: "Compiler un fichier et lier l’exécutable sont deux étapes. Un symbole absent à l’édition de liens demande souvent une bibliothèque."
+exercise: "Comment construire seulement sim ?"
+solution: "cmake --build build --target sim demande cette cible et ses dépendances."
+correct: "Un répertoire séparé isole les fichiers de construction."
+wrong: "CMake remplace le compilateur."
+code: "cmake_minimum_required(VERSION 3.16)\nproject(calcul LANGUAGES C CXX)\nadd_executable(test test.c)\nadd_executable(sim sim.cpp)\ntarget_compile_features(sim PRIVATE cxx_std_17)"
+url: "https://docs.sciml.ai/ https://plutojl.org/"
+recap: "Conservez les options et versions du compilateur. Décrivez les dépendances et reconstruisez dans un dossier distinct des sources."
+run: false
+---
+
+Écrivez `int main(void){return 0;}` dans test.c. Compilez avec `cc -O2 -Wall test.c -o test`. Pour C++, utilisez c++ et une extension .cpp. Une cible Makefile s’écrit `test: test.c` suivie d’une ligne tabulée contenant la commande. CMake génère ce système de construction.

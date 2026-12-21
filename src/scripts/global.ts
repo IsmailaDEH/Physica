@@ -1,0 +1,181 @@
+const doc = document.documentElement
+const base = doc.dataset.base!
+const total = Number(doc.dataset.count) || 1
+const get = (key: string): string[] => {
+  try {
+    const arr = JSON.parse(localStorage.getItem('physica.' + key) || '[]')
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : []
+  } catch {
+    return []
+  }
+}
+const save = (key: string, data: string[]) =>
+  localStorage.setItem('physica.' + key, JSON.stringify(data))
+const el = (id: string) => document.getElementById(id)!
+const theme = el('theme')
+theme.ariaPressed = String(doc.classList.contains('dark'))
+theme.onclick = () => {
+  const dark = doc.classList.toggle('dark')
+  theme.ariaPressed = String(dark)
+  localStorage['physica.theme'] = dark ? 'dark' : 'light'
+  window.dispatchEvent(new Event('themechange'))
+}
+el('toggle').onclick = () => (el('toggle').ariaExpanded = String(el('menu').classList.toggle('open')))
+el('menu').onclick = () => {
+  el('menu').classList.remove('open')
+  el('toggle').ariaExpanded = 'false'
+}
+const dialog = el('find') as HTMLDialogElement
+const input = dialog.querySelector('input')!
+dialog.querySelector('button')!.onclick = () => dialog.close()
+dialog.onclick = (e) => {
+  if (e.target === dialog && e.clientY < dialog.getBoundingClientRect().top) dialog.close()
+}
+const normalize = (q: string) =>
+  q.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/c\+\+/g, 'cplusplus')
+async function makeIndex() {
+  const [{ Index }, res] = await Promise.all([import('flexsearch'), fetch(base + 'search.json')])
+  const index = new Index({ tokenize: 'forward' })
+  const docs: { label: string; href: string; text: string; track: string }[] = await res.json()
+  docs.forEach((d, i) => index.add(i, normalize(d.label + ' ' + d.track + ' ' + d.text)))
+  return { index, docs }
+}
+let db: ReturnType<typeof makeIndex> | undefined
+async function find() {
+  const target = el('results')
+  if (!db) target.innerText = 'Chargement…'
+  try {
+    const { index, docs } = await (db ??= makeIndex())
+    const q = normalize(input.value.trim())
+    const ids = q
+      ? index
+          .search(q, { limit: 30 })
+          .sort(
+            (a, b) =>
+              Number(normalize(docs[Number(b)].label).includes(q)) -
+              Number(normalize(docs[Number(a)].label).includes(q)),
+          )
+      : docs.map((_, i) => i).filter((i) => !docs[i].text)
+    target.replaceChildren()
+    if (!ids.length) target.innerText = 'Aucun résultat. Essayez un autre mot-clé.'
+    for (const id of ids) {
+      const { label, href, track } = docs[Number(id)]
+      const a = document.createElement('a')
+      a.href = href
+      a.innerText = label
+      const s = document.createElement('small')
+      s.innerText = track
+      a.append(s)
+      target.append(a)
+    }
+  } catch {
+    db = undefined
+    target.innerText = 'Index indisponible. Réessayez une fois connecté.'
+  }
+}
+el('search').onclick = () => {
+  dialog.showModal()
+  input.focus()
+  find()
+}
+input.oninput = find
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    el('search').click()
+  }
+  if (dialog.open) {
+    const links = [input, ...dialog.querySelectorAll('a')]
+    const i = links.indexOf(document.activeElement as HTMLAnchorElement)
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      links[(i + (e.key === 'ArrowUp' ? -1 : 1) + links.length) % links.length].focus()
+    }
+    if (e.key === 'Enter' && i === 0) links[1]?.click()
+  }
+})
+function update() {
+  const done = get('done'),
+    fav = get('fav')
+  const percent = Math.round((done.length / total) * 100)
+  document.querySelectorAll<HTMLElement>('[data-progress]').forEach((n) => {
+    n.style.setProperty('--progress', percent + '%')
+    n.innerText = percent + ' %'
+  })
+  document.querySelectorAll<HTMLElement>('[data-fav]').forEach((n) => {
+    const selected = fav.includes(n.dataset.fav!)
+    n.ariaPressed = String(selected)
+    n.title = selected ? 'Retirer des favoris' : 'Ajouter aux favoris'
+    n.setAttribute('aria-label', n.title + ' · ' + n.dataset.name)
+  })
+  document
+    .querySelectorAll<HTMLElement>('[data-saved]')
+    .forEach((n) => (n.hidden = !fav.includes(n.dataset.saved!)))
+  if (el('empty')) el('empty').hidden = !!fav.length
+  document
+    .querySelectorAll<HTMLElement>('[data-lesson]')
+    .forEach((n) => n.classList.toggle('done', done.includes(n.dataset.lesson!)))
+  document.querySelectorAll<HTMLProgressElement>('progress[data-track]').forEach((n) => {
+    n.value = done.filter((id) => id.startsWith(n.dataset.track!)).length
+    n.nextElementSibling!.textContent = n.value + ' / ' + n.max
+  })
+  const finish = el('finish')
+  if (finish) {
+    const id = finish.dataset.id!
+
+    const ok = done.includes(id)
+    finish.ariaPressed = String(ok)
+    finish.innerText = ok ? '✓ Leçon terminée · Annuler' : 'Marquer comme terminée'
+  }
+  const resume = el('resume') as HTMLAnchorElement
+  if (resume && localStorage['physica.last']) {
+    const order = resume.dataset.order!.split(',')
+    const last = localStorage['physica.last']
+    const next =
+      order.slice(order.indexOf(last)).find((id) => !done.includes(id)) ||
+      order.find((id) => !done.includes(id))
+    if (next) {
+      resume.href = base + 'cours/' + next + '/'
+      resume.querySelector('span')!.textContent = 'Reprendre'
+    } else {
+      resume.href = base + 'progression/'
+      resume.querySelector('span')!.textContent = 'Voir le bilan'
+    }
+  }
+}
+document.querySelectorAll<HTMLElement>('[data-fav],#finish').forEach(
+  (n) =>
+    (n.onclick = () => {
+      const key = n.dataset.fav ? 'fav' : 'done',
+        id = n.dataset.fav || n.dataset.id!
+      const old = get(key)
+      save(key, old.includes(id) ? old.filter((x) => x !== id) : [...old, id])
+      update()
+    }),
+)
+if (el('finish')) localStorage['physica.last'] = el('finish').dataset.id
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) update()
+})
+window.addEventListener('storage', update)
+update()
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  el('offline').innerText = 'Préparation du mode hors ligne…'
+  const install = () =>
+    navigator.serviceWorker
+      .register(base + 'sw.js')
+      .then(async (reg) => {
+        reg.installing?.addEventListener('statechange', (e) => {
+          if ((e.target as ServiceWorker).state === 'redundant' && !reg.active)
+            el('offline').innerText = 'Téléchargement incomplet. Rechargez en ligne.'
+        })
+        await navigator.serviceWorker.ready
+        el('offline').innerText = '✓ Disponible hors ligne'
+      })
+      .catch(() => (el('offline').innerText = 'Mode hors ligne indisponible'))
+  // Give the first screen priority over the precache queue.
+  const ready = () =>
+    window.requestIdleCallback ? window.requestIdleCallback(install, { timeout: 1000 }) : install()
+  if (document.readyState === 'complete') ready()
+  else window.addEventListener('load', ready, { once: true })
+}

@@ -1,0 +1,21 @@
+---
+title: "Jointures pandas et agrégations SQL"
+module: "Préparer des mesures"
+minutes: 16
+lang: "python"
+goal: "Relier des mesures à leur étalonnage sans dupliquer de lignes."
+why: "Un étalonnage absent peut biaiser silencieusement les moyennes."
+steps: ["Associez chaque ligne à un seul gain.", "Comparez les deux moyennes à 7 et 8."]
+action: "Dupliquez la ligne du second gain et vérifiez le rejet de la jointure."
+error: "AVG ignore les valeurs NULL. Une moyenne plausible peut masquer des absences."
+exercise: "Comment compter les lignes dont le gain manque ?"
+solution: "SELECT COUNT(*) FROM obs WHERE gain IS NULL donne leur nombre."
+correct: "Une jointure plusieurs vers un peut conserver le nombre de mesures."
+wrong: "GROUP BY impose l’unicité des lignes avant agrégation."
+code: "import pandas as pd, sqlite3\nd=pd.DataFrame(dict(id=[1,1,2],v=[3,4,8]))\nc=pd.DataFrame(dict(id=[1,2],gain=[2,1]))\nm=d.merge(c,on=\"id\",how=\"left\",validate=\"many_to_one\")\ndb=sqlite3.connect(\":memory:\")\nm.to_sql(\"obs\",db,index=False)\nprint(db.execute(\"SELECT id,avg(v*gain) FROM obs GROUP BY id\").fetchall())"
+url: "https://pandas.pydata.org/docs/user_guide/merging.html https://www.sqlite.org/lang_select.html"
+recap: "Vérifiez les clés et leur cardinalité avant la jointure. Comparez les effectifs bruts, appariés et non nuls avant de calculer les moyennes."
+run: true
+---
+
+Les clés relient les tables. Dans pandas, validez la cardinalité de la jointure. Une jointure gauche garde les points inconnus. SQL regroupe ensuite les valeurs corrigées avec GROUP BY. Vérifiez le nombre de valeurs valides avant toute moyenne.

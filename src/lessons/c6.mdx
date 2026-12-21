@@ -1,0 +1,21 @@
+---
+title: "EDO avec solve_ivp"
+module: "Solveurs"
+minutes: 13
+lang: "python"
+goal: "Intégrer un oscillateur et contrôler son invariant."
+why: "La conservation de l’énergie teste le solveur sur plusieurs périodes."
+steps: ["Fixez une élongation initiale unité à vitesse nulle.", "Mesurez l’écart maximal sur deux fois l’énergie."]
+action: "Remplacez rtol par 1e-3 et comparez la dérive au nombre d’appels r.nfev."
+error: "Une tolérance locale ne garantit pas la phase à temps long."
+exercise: "Comment ajouter un frottement de coefficient 0,1 ?"
+solution: "Remplacez -y[0] par -y[0]-0.1*y[1]. L’énergie décroît puisque sa dérivée vaut −0,1 v²."
+correct: "Le système numérique possède deux composantes."
+wrong: "t_eval impose chaque pas interne."
+code: "import numpy as np\nfrom scipy.integrate import solve_ivp\nr = solve_ivp(lambda t,y:[y[1],-y[0]],\n    (0,20), [1,0], rtol=1e-8, atol=1e-10)\nx,v = r.y\nprint(r.success, np.max(abs(x*x+v*v-1)))"
+url: "https://docs.scipy.org/doc/scipy/ https://docs.sympy.org/"
+recap: "Définissez les dérivées, les conditions initiales et la durée. Contrôlez le succès du solveur puis confrontez l’invariant et la phase à une référence."
+run: true
+---
+
+Écrivez $x''=-x$ comme le système du premier ordre $(x',v')=(v,-x)$. Le solveur adaptatif choisit ses pas internes. `t_eval` impose seulement les instants de sortie.

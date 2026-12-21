@@ -1,0 +1,21 @@
+---
+title: "Scripts, Docker et GitHub Actions"
+module: "Automatiser et contrôler"
+minutes: 15
+lang: "dockerfile"
+goal: "Rejouer le même calcul dans un conteneur et en CI."
+why: "Un changement de versions peut modifier un résultat même à graine fixée."
+steps: ["Créez analyse.py acceptant --seed, puis nommez le fichier ci-dessus Dockerfile.", "Exécutez docker build -t td . puis docker run --rm td."]
+action: "Ajoutez ces deux commandes comme étapes run après checkout dans le workflow du parcours GitHub. Comparez au résultat témoin."
+error: "Un fichier écrit dans un conteneur supprimé disparaît. Montez un répertoire de sortie pour les figures."
+exercise: "Comment récupérer le code d’un échec en CI ?"
+solution: "Le script doit terminer avec un code non nul en cas d’écart. Docker transmet ce code à l’étape run."
+correct: "Le conteneur isole les dépendances utilisateur."
+wrong: "Une graine garantit des calculs bit à bit identiques sur tout GPU."
+code: "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY analyse.py .\nCMD [\"python\",\"analyse.py\",\"--seed\",\"42\"]"
+url: "https://docs.docker.com/get-started/ https://docs.github.com/fr/actions"
+recap: "Conservez la référence de l’image, les dépendances, la version des mesures et la graine. Faites échouer automatiquement la CI si le résultat témoin change au-delà de la tolérance."
+run: false
+---
+
+Conservez analyse.py, un fichier requirements.txt verrouillé, une graine en argument et un identifiant des données. Dans Docker, les copies successives permettent de réutiliser la couche des bibliothèques. Pour une archive durable, fixez aussi le digest de l’image.

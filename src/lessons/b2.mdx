@@ -1,0 +1,21 @@
+---
+title: "Index, commit et différences"
+module: "Historique local"
+minutes: 14
+lang: "bash"
+goal: "Distinguer travail, index et instantané enregistré."
+why: "Une modification de pas temporel doit pouvoir être isolée d’une retouche de légende."
+steps: ["Depuis spectre, indexez le paramètre dt puis ajoutez n sans réindexer.", "Comparez les deux différences. Le commit ne doit contenir que dt."]
+action: "Lancez git status puis git show HEAD:modele.py. Indexez ensuite n et validez le second changement."
+error: "Un nouvel enregistrement dans l’éditeur ne met pas à jour l’index."
+exercise: "Quelle commande inclut aussi n avant le premier commit ?"
+solution: "Répétez git add modele.py avant git commit. Vérifiez le contenu préparé avec git diff --cached."
+correct: "git diff compare le travail avec l’index par défaut."
+wrong: "git commit inclut tous les fichiers non suivis."
+code: "echo 'dt=0.1' > modele.py\ngit add modele.py\necho 'n=100' >> modele.py\ngit diff\ngit diff --cached\ngit commit -m \"Fixe le pas initial à 0,1 s\"\ngit log --oneline"
+url: "https://git-scm.com/book/fr/v2"
+recap: "Travail → git add → index → git commit → historique. Relisez le contenu préparé avec git diff --cached puis retrouvez son identifiant dans git log."
+run: false
+---
+
+Le fichier visible est la copie de travail. `git add` en copie la version courante dans l’index. Un commit fige le contenu de cet index et pointe vers son parent. Rédigez une action précise avec une motivation mesurable.

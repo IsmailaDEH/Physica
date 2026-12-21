@@ -1,0 +1,21 @@
+---
+title: "Sphère de Bloch en 3D"
+module: "Galerie physique"
+minutes: 15
+lang: "python"
+goal: "Représenter un état pur par un vecteur unité."
+why: "Une superposition équilibrée se situe sur l’équateur."
+steps: ["Échantillonnez azimut et colatitude.", "Repérez la flèche sur l’axe x positif."]
+action: "Remplacez les trois dernières coordonnées par 0,0,1 et faites tourner la caméra avec a.view_init(25,40)."
+error: "La longueur unité caractérise ici un état pur. Le centre représente le mélange maximal."
+exercise: "Où placer une phase relative de π/2 avec poids égaux ?"
+solution: "Sur +y, donc a.quiver(0,0,0,0,1,0)."
+correct: "Une phase relative déplace le vecteur sur l’équateur à poids égaux."
+wrong: "Une phase globale fait tourner le vecteur."
+code: "import numpy as np, matplotlib.pyplot as plt\nu,v=np.mgrid[0:2*np.pi:32j,0:np.pi:16j]\na=plt.figure().add_subplot(projection=\"3d\")\na.plot_wireframe(np.cos(u)*np.sin(v),\n    np.sin(u)*np.sin(v),np.cos(v),alpha=.22)\na.quiver(0,0,0,1,0,0,color=\"red\")\na.set_box_aspect((1,1,1))"
+url: "https://matplotlib.org/stable/gallery/mplot3d/ https://numpy.org/doc/stable/"
+recap: "Le pôle nord représente l’état 0 et le pôle sud l’état 1. L’angle azimutal code la phase relative. Gardez les trois axes à la même échelle."
+run: true
+---
+
+Les angles polaires donnent le vecteur $(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$. Ajustez le rapport d’aspect pour éviter de convertir la sphère en ellipsoïde.

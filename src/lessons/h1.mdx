@@ -1,0 +1,21 @@
+---
+title: "Différences finies et convergence"
+module: "Dynamique numérique"
+minutes: 12
+lang: "python"
+goal: "Vérifier expérimentalement l’ordre d’une dérivée."
+why: "Le choix du maillage contrôle l’erreur d’un opérateur cinétique."
+steps: ["Utilisez la dérivée exacte du sinus en zéro.", "Divisez h par deux et relevez le facteur de réduction de l’erreur."]
+action: "Poursuivez jusqu’à 1e-10 et observez les limites de l’arithmétique flottante."
+error: "Un stencil centré au bord exige une condition limite ou un stencil adapté."
+exercise: "Comment calculer l’ordre observé p ?"
+solution: "p = log2(erreur(h)/erreur(h/2)). On attend environ 2 avant saturation."
+correct: "La différence centrée élimine le terme de degré deux du numérateur."
+wrong: "Réduire h garantit toujours plus de chiffres exacts."
+code: "import numpy as np\nfor h in [.2,.1,.05,.025]:\n    d=(np.sin(h)-np.sin(-h))/(2*h)\n    print(h,abs(1-d))"
+url: "https://docs.scipy.org/doc/scipy/reference/integrate.html https://numpy.org/doc/stable/"
+recap: "Une dérivée centrée utilise les deux voisins. Comparez trois grilles au minimum et recherchez un rapport des erreurs proche de quatre lors du raffinement."
+run: true
+---
+
+Les séries de Taylor en $x+h$ et $x-h$ annulent les termes pairs dans la différence. Le quotient centré approche $f'(x)$ avec une erreur en $h^2$ pour une fonction assez régulière.

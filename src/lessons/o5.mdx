@@ -1,0 +1,21 @@
+---
+title: "PySCF, Psi4, Sunny et SpinW"
+module: "Modèles spécialisés"
+minutes: 15
+lang: "python"
+goal: "Relier la nature des degrés de liberté au choix de méthode."
+why: "Un spectre moléculaire et une onde de spin requièrent des bases et des approximations différentes."
+steps: ["Sur une installation PySCF locale, contrôlez la convergence RHF de H₂.", "Comparez avec Psi4 en imposant même géométrie, même charge, même multiplicité et même base."]
+action: "Balayez les distances 0,6 à 1,2 Å et tracez les énergies en hartrees. Repérez le minimum discret."
+error: "Une base minimale limite la précision. RHF décrit mal la dissociation à grande distance."
+exercise: "Pourquoi comparer des différences d’énergie pour ajuster un modèle de spin ?"
+solution: "Une constante additive commune déplace tous les niveaux sans modifier les écarts."
+correct: "La base influence l’énergie variationnelle."
+wrong: "Un calcul RHF fournit automatiquement les magnons d’un cristal."
+code: "from pyscf import gto,scf\nm=gto.M(atom=\"H 0 0 0; H 0 0 0.74\",\n        unit=\"Angstrom\",basis=\"sto-3g\")\nhf=scf.RHF(m)\nprint(hf.kernel(),hf.converged)"
+url: "https://pyscf.org/ https://psicode.org/ https://sunnysuite.github.io/Sunny.jl/ https://spinw.org/"
+recap: "Une énergie moléculaire dépend de la géométrie, de la base et de la méthode. Pour ajuster des couplages magnétiques, explicitez aussi la convention de spin."
+run: false
+---
+
+PySCF et Psi4 décrivent les électrons moléculaires en bases atomiques. Sunny et SpinW traitent des modèles magnétiques effectifs. Un couplage de spin peut être ajusté à des différences d’énergie seulement après avoir fixé opérateurs, signes et espace de modèle.

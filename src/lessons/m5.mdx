@@ -1,0 +1,21 @@
+---
+title: "R, Octave et Scilab"
+module: "Langages de calcul"
+minutes: 12
+lang: "r"
+goal: "Comparer une statistique entre logiciels libres."
+why: "Une convention de normalisation différente suffit à faire diverger deux rapports."
+steps: ["Dans R, obtenez une moyenne de 4 et un écart-type de 2.", "Comparez avec std([2 4 6]) dans Octave et stdev([2 4 6]) dans Scilab."]
+action: "Ajoutez une constante aux trois valeurs et répétez les mesures."
+error: "Le séparateur décimal du code est le point. Une virgule sépare des arguments."
+exercise: "Que donne le dénominateur n au lieu de n−1 ?"
+solution: "La somme des carrés centrés vaut 8. L’écart-type population vaut √(8/3)."
+correct: "La variance d’échantillon utilise ici deux degrés de liberté."
+wrong: "L’erreur standard vaut nécessairement l’écart-type."
+code: "x <- c(2,4,6)\nmean(x)\nsd(x)\nsd(x)/sqrt(length(x))"
+url: "https://docs.sciml.ai/ https://plutojl.org/"
+recap: "Indiquez la taille de l’échantillon, le dénominateur de la variance et les unités. Vérifiez le calcul sur trois valeurs avant de transposer une analyse."
+run: false
+---
+
+R est adapté aux analyses statistiques. Octave reprend une grande partie de la syntaxe MATLAB. Scilab dispose de ses propres fonctions, dont stdev. Vérifiez par un exemple le choix entre échantillon et population.

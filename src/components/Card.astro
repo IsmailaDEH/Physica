@@ -1,0 +1,41 @@
+---
+import type { Track } from '../catalog'
+import { duration, root } from '../catalog'
+import Bookmark from './Bookmark.astro'
+interface Props {
+  t: Track
+  saved?: boolean
+}
+const { t, saved } = Astro.props
+---
+
+<article
+  class="card"
+  data-category={t.category}
+  hidden={saved}
+  data-saved={saved ? t.id : undefined}
+  style={'--tint:' + t.tint + ';--ink:' + t.ink}
+>
+  <a href={t.href}>
+    <div class="art">
+      <span class="mono">Parcours {t.id}</span>
+      <img
+        src={root + 'art/' + t.id + '.svg'}
+        width="200"
+        height="154"
+        fetchpriority={t.id === 'a' ? 'high' : 'auto'}
+        alt=""
+        loading={t.id < 'd' ? 'eager' : 'lazy'}
+      />
+    </div>
+    <div class="cardtext">
+      <h3>{t.name}</h3>
+      <div class="meta">
+        {t.items.length} leçons <i></i>
+        <span class="time-icon"></span>
+        {duration(t.minutes)}
+      </div>
+    </div>
+  </a>
+  <Bookmark id={t.id} name={t.name} />
+</article>

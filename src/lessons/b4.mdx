@@ -1,0 +1,21 @@
+---
+title: "Résoudre un conflit et rebaser"
+module: "Branches et intégration"
+minutes: 15
+lang: "bash"
+goal: "Rétablir une valeur cohérente quand deux branches éditent une ligne."
+why: "Choisir un pas de temps sur la seule date du commit peut déstabiliser le calcul."
+steps: ["Réservez l’essai à une branche locale privée.", "Contrôlez la stabilité du modèle puis retirez les marqueurs de conflit avant git add."]
+action: "Essayez git rebase --abort pendant un conflit, inspectez le graphe puis recommencez avec la valeur corrigée."
+error: "Réécrire une branche partagée désynchronise les autres copies. Pour un merge en conflit, terminez avec git merge --continue."
+exercise: "Comment vérifier qu’aucun marqueur nouveau ne reste dans les lignes indexées ?"
+solution: "Utilisez git diff --cached --check avant de poursuivre et relisez le diff."
+correct: "Un rebase peut changer les identifiants des commits."
+wrong: "Le rebase conserve toujours les parents initiaux."
+code: "git switch essai\ngit rebase main\ngit status\n# éditer modele.py\ngit add modele.py\ngit rebase --continue"
+url: "https://git-scm.com/docs/git-merge https://git-scm.com/docs/git-rebase"
+recap: "Un rebase rejoue des changements locaux sur une nouvelle base. Pour chaque conflit, corrigez, testez, indexez et continuez ou abandonnez la tentative."
+run: false
+---
+
+Faites deux commits différents sur la même ligne dt de modele.py, l’un sur essai et l’autre sur main. Un rebase rejoue les changements privés sur une base plus récente et crée de nouveaux identifiants. Pendant un arrêt, ouvrez le fichier et remplacez les zones balisées par la valeur validée.

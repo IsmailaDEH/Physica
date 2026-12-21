@@ -1,0 +1,21 @@
+---
+title: "Branches et fusion dans le graphe"
+module: "Branches et intégration"
+minutes: 15
+lang: "bash"
+goal: "Créer des historiques divergents et reconnaître leurs parents."
+why: "Une étude de convergence peut avancer en parallèle de la correction d’un modèle."
+steps: ["Ouvrez le simulateur puis saisissez une ligne à la fois. Il simule un changement indexé avant chaque commit.", "Repérez les deux arêtes qui arrivent au commit Merge essai."]
+action: "Réinitialisez et supprimez le commit Unités de la séquence. Comparez les deux graphes."
+error: "Dans un vrai dépôt, modifiez et indexez les fichiers avant chaque commit."
+exercise: "Combien de nouveaux commits crée la fusion sans divergence ?"
+solution: "Aucun. Main avance jusqu’à Pas fin, son descendant direct ou indirect."
+correct: "Deux branches peuvent pointer sur le même commit."
+wrong: "Chaque fusion crée nécessairement un commit."
+code: "git switch -c essai\ngit commit -m \"Pas fin\"\ngit switch main\ngit commit -m \"Unités\"\ngit merge essai\ngit log"
+url: "https://git-scm.com/docs/git-merge https://git-scm.com/docs/git-rebase"
+recap: "switch change de branche. Un merge après divergence relie les deux lignées avec un commit à deux parents."
+run: false
+---
+
+Une branche est un pointeur mobile. HEAD indique la branche active. Après divergence, une fusion ordinaire réussie crée un sommet à deux parents. Si une pointe descend déjà de l’autre, Git peut simplement avancer le pointeur.

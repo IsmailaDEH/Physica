@@ -1,0 +1,21 @@
+---
+title: "Objets, tests et profilage avec Numba"
+module: "Qualité et vitesse"
+minutes: 16
+lang: "python"
+goal: "Encapsuler un modèle, tester un invariant et repérer le coût dominant."
+why: "Une optimisation doit préserver les résultats numériques sur des cas connus."
+steps: ["Créez une instance avec raideur 4.", "Vérifiez la parité et l’énergie exacte pour une amplitude de 2."]
+action: "Remplacez un facteur x par 1. L’assertion doit échouer. Restaurez le code dans test_ressort.py puis exécutez pytest en local."
+error: "Le premier appel Numba inclut la compilation. Chronométrez séparément les appels chauds."
+exercise: "Quel test ajouter pour l’équilibre ?"
+solution: "assert Ressort(4).energie(0) == 0 vérifie l’origine choisie pour le potentiel."
+correct: "Un test peut détecter une régression physique."
+wrong: "Le temps du premier appel Numba mesure uniquement la boucle."
+code: "from dataclasses import dataclass\n@dataclass\nclass Ressort:\n    k: float\n    def energie(self,x): return self.k*x*x/2\ndef test_pair():\n    r=Ressort(4)\n    assert r.energie(-2)==r.energie(2)==8\ntest_pair()\nprint(\"Test validé\")"
+url: "https://docs.pytest.org/ https://numba.readthedocs.io/"
+recap: "Isolez les paramètres du modèle, écrivez un test physique, profilez la charge représentative puis accélérez uniquement les fonctions coûteuses."
+run: true
+---
+
+Une classe rassemble paramètres et méthodes. Un test automatise un exemple de référence. Commencez par `python -m cProfile -s cumulative modele.py` en local. Pour une boucle numérique coûteuse, extrayez une fonction puis essayez le décorateur `@numba.njit` sur votre poste.
